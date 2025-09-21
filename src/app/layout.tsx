@@ -12,8 +12,8 @@ const latoFont = Lato({
   display: 'swap'
 });
 export const metadata: Metadata = {
-  title: 'CAGS | Premium Rolling Papers, Cigarette Tubes & Tobacco Accessories',
-  description: 'Discover CAGS, a global tobacco company with 40+ years of expertise. Premium rolling papers, cigarette tubes, and waterpipe tobacco distributed worldwide.',
+  title: 'CAGS | Rolling Papers, Cigarette Tubes & Shisha Tobacco Accessories',
+  description: 'Discover CAGS, a global tobacco company with 40+ years of expertise. Premium rolling papers, cigarette tubes, waterpipe, and shisha tobacco distributed worldwide.',
   icons: {
     icon: '/fav.png',       // default
     shortcut: '/fav.png',   // optional

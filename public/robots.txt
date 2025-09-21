@@ -5,7 +5,8 @@ Disallow: /api/
 Disallow: /admin/
 
 # Host
-Host: https://cagsgrp.com
+Host: https://cags.com
 
 # Sitemaps
+Sitemap: https://cags.com/sitemap.xml
 Sitemap: https://cagsgrp.com/sitemap.xml

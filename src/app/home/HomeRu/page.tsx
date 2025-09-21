@@ -9,15 +9,10 @@ import FooterRu from '@/app/components/FooterRu';
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from "../../components/DiscoverCags.module.css";
-
 import CountUp from 'react-countup';
 import { useInView } from 'react-intersection-observer';
 import style from '@/app/components/StatsCounter.module.css';
-// ❌ wrong: "@/app/context/LanguageContext"
-// ✅ fixed:
 import { useLanguage } from "@/app/contexts/LanguageContext";
-
-// ✅ Translations
 const translations = {
   Russian: {
     countries: 'Страны',

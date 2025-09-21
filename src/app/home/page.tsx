@@ -9,7 +9,6 @@ import JourneySection from "@/app/components/JourneySection";
 import JoinNetwork from "@/app/components/JoinNetwork";
 import translations from "@/app/locales/en.json";
 import Footer from "@/app/components/Footer";
-
 export default function Homepage() {
   return (
     <LanguageProvider>
