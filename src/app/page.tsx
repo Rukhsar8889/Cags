@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import PageClient from "./PageClient"; // 👈 new client-only component
 
 export const metadata: Metadata = {
-  title: "CAGS | Rolling Papers, Cigarette Tubes, Shisha Tobacco, Assessories",
+  title: "Rolling Papers, Cigarette Tubes, Shisha Tobacco, Accessories | CAGS",
+  keywords: [ 'tobacco', 'rolling papers', 'cigarette tubes', 'shisha tobacco', 'waterpipe tobacco', 'accessories', 'wholesale', 'private label'],
+  publisher: "CAGS",
+  authors: [{ name: "Rukhsar Nasir", url: "https://www.linkedin.com/in/rukhsar-nasir" }],
   description:
-    "Discover CAGS, a global tobacco company with 40+ years of expertise. Premium rolling papers, cigarette tubes, waterpipe and shisha tobacco distributed worldwide.",
+    "Discover CAGS, a global tobacco company with 40+ years of expertise. Rolling papers, cigarette tubes, waterpipe and shisha tobacco distributed worldwide.",
   alternates: {
     canonical: "https://cagsgrp.com",
     languages: {

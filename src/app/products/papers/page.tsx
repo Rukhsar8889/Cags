@@ -4,9 +4,10 @@ import PapersClient from './PapersClients'; // <-- Import the new client compone
 
 // The metadata export is now in a Server Component, which is allowed.
 export const metadata: Metadata = {
+   publisher: "CAGS",
   title: 'Premium Rolling Papers | All Sizes & Brands',
-  description: 'Shop our extensive collection of high-quality Shisha rolling papers from top brands like CRP, Watson, and Sir Badger.',
-  keywords: ['Shisha rolling papers', 'smoking papers', 'king size papers', '1 1/4 papers', 'unbleached papers', 'CRP', 'Watson', 'Sir Badger', 'The Saint', 'Young Master'],
+  description: 'Shop our extensive collection of high-quality  rolling papers from top brands like CRP, Watson, and Sir Badger.',
+  keywords: [' Rolling papers', 'king size papers', 'unbleached papers' ,'CRP', 'Watson', 'Sir Badger', 'The Saint', 'Young Master'],
   
   // Canonical Tag for SEO
   alternates: {
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: 'summary_large_image',
-    title: 'Shop Premium Rolling Papers | Cagsgrp',
+    title: 'Premium Rolling Papers | Cagsgrp',
     description: 'Find the best rolling papers from CRP, Watson, Sir Badger, and more. All sizes available.',
     images: ['/Logo.jpg'], // <-- IMPORTANT: Replace with your image
   },

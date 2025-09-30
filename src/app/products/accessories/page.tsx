@@ -3,6 +3,7 @@ import AccessoriesClient from './AccessoriesClient'; // <-- Import the new clien
 
 // The metadata export is now in a Server Component, which is allowed.
 export const metadata: Metadata = {
+   publisher: "CAGS",
   title: 'Shisha Tobacco Accessories | Injectors & Paper Tips',
   description: 'Collection of Shisha tobacco accessories, including tube injectors and individual paper tips from leading brands like Watson, CRP, and Sir Badger.',
   keywords: ['Shisha tobacco accessories', 'tube injector', 'paper tips', 'Watson', 'CRP', 'Sir Badger', 'Young Master', 'smoking supplies'],
