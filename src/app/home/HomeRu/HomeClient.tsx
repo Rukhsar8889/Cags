@@ -1,20 +1,19 @@
 "use client";
 import React from 'react';
-
 // The LanguageProvider should wrap your component, similar to the English version
 import { LanguageProvider, useLanguage } from "@/app/contexts/LanguageContext";
 
 // Import Russian-specific and shared components
-import Slider from '../../components/Slider';
-import JourneySectionRu from '../../components/JourneySectionRu';
-import ProductGridRu from '../../components/ProductGridRu';
-import JoinNetworkRu from '../../components/JoinNetworkRu';
+import Slider from '@/app/components/Slider';
+import JourneySectionRu from '@/app/components/JourneySectionRu';
+import ProductGridRu from '@/app/components/ProductGridRu';
+import JoinNetworkRu from '@/app/components/JoinNetworkRu';
 import FooterRu from '@/app/components/FooterRu';
 import Image from 'next/image';
 import Link from 'next/link';
 
 // Import styles for the sections implemented directly on this page
-import styles from "../../components/DiscoverCags.module.css";
+import styles from "@/app/components/DiscoverCags.module.css";
 import style from '@/app/components/StatsCounter.module.css';
 
 // Import libraries for animations and interactions

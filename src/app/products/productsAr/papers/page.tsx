@@ -19,13 +19,13 @@ export const metadata: Metadata = {
   
   // Canonical Tag for SEO
   alternates: {
-    canonical: 'https://cagsgrp.com/papers', // <-- IMPORTANT: Replace with your actual domain
+    canonical: 'https://cagsgrp.com/productsAr/papers', // <-- IMPORTANT: Replace with your actual domain
   },
 
   openGraph: {
     title: 'ورق لف فاخر | كل المقاسات والماركات',
     description: 'تصفحوا تشكيلتنا الواسعة من ورق اللف عالي الجودة من أفضل الماركات مثل سي آر بي، واتسون، وسير بادجر.',
-    url: 'https://cagsgrp.com/papers', // <-- IMPORTANT: Replace with your actual domain
+    url: 'https://cagsgrp.com/productsAr/papers', // <-- IMPORTANT: Replace with your actual domain
     siteName: 'Cagsgrp',
     images: [
       {

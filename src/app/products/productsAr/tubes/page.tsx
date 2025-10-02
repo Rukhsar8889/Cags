@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'تيوبات سجائر عالية الجودة | كل المقاسات والماركات',
     description: 'تيوبات سجائر فاخرة، مصنوعة بفلاتر متينة وورق يضمن احتراقًا سلسًا. متوفرة بأشكال متعددة.',
-    url: 'https://www.cagsgrp.com/tubes', // IMPORTANT: Replace with your actual domain and URL
+    url: 'https://www.cagsgrp.com/productsAr/tubes', // IMPORTANT: Replace with your actual domain and URL
     type: 'website',
     images: [
       {

@@ -1,6 +1,5 @@
 import { Metadata } from 'next';
 import AccessoriesClient from './AccessoriesClient'; // <-- Import the new client component
-
 // The metadata export is now in a Server Component, which is allowed.
 export const metadata: Metadata = {
    publisher: "CAGS",
@@ -19,13 +18,13 @@ export const metadata: Metadata = {
    
   // START: Canonical Tag Addition
   alternates: {
-    canonical: 'https://cagsgrp.com/accessories',
+    canonical: 'https://cagsgrp.com/productsAr/accessories',
   },
   // END: Canonical Tag Addition
   openGraph: {
     title: 'اكسسوارات الشيشة والمعسل | كاجز جروب',
     description: 'استكشفوا تشكيلتنا من آلات حشو السجائر عالية الجودة والفلاتر الورقية.',
-    url: 'https://cagsgrp.com/accessories', // Replace with your actual domain
+    url: 'https://cagsgrp.com/productsAr/accessories', // Replace with your actual domain
     siteName: 'Cagsgrp',
     images: [
       {
