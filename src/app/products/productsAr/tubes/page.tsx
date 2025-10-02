@@ -6,6 +6,9 @@ import TubesClients from './TubesClients'; // <-- Import the client component yo
 export const metadata: Metadata = {
   title: 'تيوبات سجائر عالية الجودة | كل المقاسات والماركات',
   description: 'تيوبات سجائر فاخرة، مصنوعة بفلاتر متينة وورق يضمن احتراقًا سلسًا. متوفرة بأشكال متعددة.',
+   alternates: {
+    canonical: 'https://cagsgrp.com/productsAr/tubes', // <-- Confirm your domain
+  },
   keywords: [
    'أنابيب سجائر',
 'فارغات سجائر',

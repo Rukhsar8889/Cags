@@ -11,13 +11,13 @@ export const metadata: Metadata = {
    
   // START: Canonical Tag Addition
   alternates: {
-    canonical: 'https://cagsgrp.com/productsAr/accessories',
+    canonical: 'https://cagsgrp.com/home/HomeAr',
   },
   // END: Canonical Tag Addition
   openGraph: {
     title: 'اكسسوارات الشيشة والمعسل | كاجز جروب',
     description: 'استكشفوا تشكيلتنا من آلات حشو السجائر عالية الجودة والفلاتر الورقية.',
-    url: 'https://cagsgrp.com/productsAr/accessories', // Replace with your actual domain
+    url: 'https://cagsgrp.com/home/HomeAr', // Replace with your actual domain
     siteName: 'Cagsgrp',
     images: [
       {

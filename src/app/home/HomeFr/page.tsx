@@ -14,13 +14,13 @@ export const metadata: Metadata = {
    
   // START: Canonical Tag Addition
   alternates: {
-    canonical: 'https://cagsgrp.com/productsAr/accessories',
+    canonical: 'https://cagsgrp.com/home/HomeFr',
   },
   // END: Canonical Tag Addition
   openGraph: {
     title: 'CAGS | Papiers à rouler, tubes à cigarettes et tabac à chicha de qualité supérieure',
     description: "CAGS, une entreprise mondiale du tabac forte de plus de 40 ans d'expertise. Spécialisée dans les papiers à rouler haut de gamme, les tubes à cigarettes, les narguilés et le tabac à chicha, nos produits sont distribués dans le monde entier.",
-    url: 'https://cagsgrp.com/productsAr/accessories', // Replace with your actual domain
+    url: 'https://cagsgrp.com/home/HomeFr', // Replace with your actual domain
     siteName: 'Cagsgrp',
     images: [
       {

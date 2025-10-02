@@ -16,13 +16,13 @@ export const metadata: Metadata = {
    
   // START: Canonical Tag Addition
   alternates: {
-    canonical: 'https://cagsgrp.com/productsAr/accessories',
+    canonical: 'https://cagsgrp.com/home/HomeRu',
   },
   // END: Canonical Tag Addition
   openGraph: {
     title: 'CAGS | Бумага для самокруток, сигаретные гильзы и табак для кальяна',
     description: "CAGS – мировая табачная компания с 40-летним опытом. Мы поставляем по всему миру премиальную бумагу для самокруток, сигаретные гильзы и табак для кальяна.",
-    url: 'https://cagsgrp.com/productsAr/accessories', // Replace with your actual domain
+    url: 'https://cagsgrp.com/home/HomeRu', // Replace with your actual domain
     siteName: 'Cagsgrp',
     images: [
       {
