@@ -11,7 +11,7 @@ interface ProductCardProps {
   isExternal?: boolean;
 }
 
-const ProductCard = ({ title, subtitle, link,description, productImg, isExternal = false }: ProductCardProps) => {
+const ProductCard = ({ title, subtitle, link, description, productImg, isExternal = false }: ProductCardProps) => {
   // --- A NOTE ON IMAGE PATHS ---
   // The paths "/fav.png" and "/righticon.png" assume these images
   // are located directly inside your project's "public" folder.
