@@ -3,8 +3,8 @@ import HomeFr from './HomeClient'; // <-- Import the new client component
 // The metadata export is now in a Server Component, which is allowed.
 export const metadata: Metadata = {
    publisher: "CAGS",
-  title:  'CAGS | Papiers à rouler, tubes à cigarettes et tabac à chicha de qualité supérieure',
-  description: " CAGS, une entreprise mondiale du tabac forte de plus de 40 ans d'expertise. Spécialisée dans les papiers à rouler haut de gamme, les tubes à cigarettes, les narguilés et le tabac à chicha, nos produits sont distribués dans le monde entier.",
+  title:  'Papiers à rouler & Tubes à Cigarettes | CAGS',
+description: "CAGS : papiers à rouler premium, tubes, narguilés et tabac à chicha. Expert mondial avec plus de 40 ans d'expérience.",
   keywords: [
    'papier à rouler',
     'tubes à cigarettes',

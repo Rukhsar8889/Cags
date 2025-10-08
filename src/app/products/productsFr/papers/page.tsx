@@ -11,12 +11,12 @@ export const metadata: Metadata = {
   title: 'Papiers à rouler premium | Toutes tailles et toutes marques',
 description: "Découvrez notre vaste collection de papiers à rouler de haute qualité des plus grandes marques comme CRP, Watson, et Sir Badger.",
   alternates: {
-    canonical: 'https://cagsgrp.com/productsFr/papers', // <-- Confirm your domain
+    canonical: 'https://cagsgrp.com/products/productsFr/papers', // <-- Confirm your domain
   },
   openGraph: {
     title: "Papiers à rouler premium | Toutes tailles et toutes marques",
 description:"Découvrez notre vaste collection de papiers à rouler de haute qualité des plus grandes marques comme CRP, Watson, et Sir Badger.",
-    url: 'https://cagsgrp.com/productsFr/papers', // <-- Confirm your domain
+    url: 'https://cagsgrp.com/products/productsFr/papers', // <-- Confirm your domain
     siteName: 'Cagsgrp',
     images: [
       {

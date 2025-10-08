@@ -1,34 +1,36 @@
 import styles from './WeAreCagsSection.module.css';
 
 const textContent = [
+   
     {
-        title: "We are CAGS",
-        description: "CAGS is a distinguished family-owned tobacco company with a rich heritage and a strong commitment to excellence."
+        title: "Мы - CAGS",
+        description: "CAGS – это выдающаяся семейная табачная компания с богатым наследием и твердой приверженностью к совершенству."
     },
     {
-        title: "We are Committed",
-        description: "Our journey has been driven by our unwavering focus on customer satisfaction and the delivery of enduring quality. We take immense pride in our significant success."
+        title: "Мы преданы делу",
+        description: "Наш путь определяется неизменным вниманием к удовлетворению потребностей клиентов и обеспечению неизменного качества. Мы безмерно гордимся нашими значительными успехами."
     },
     {
-        title: "We are Capable",
-        description: "Located in Turkey, our state-of-the-art production facilities enable us to maintain the highest levels of quality in every aspect of our operations."
+        title: "Мы способны",
+        description: "Наши современные производственные мощности, расположенные в Турции, позволяют нам поддерживать высочайший уровень качества во всех аспектах нашей деятельности."
     },
     {
-        title: "We are Bounded by Our Heritage",
-        description: "From our establishment in 1982 to the expansion of our product range and international sales, we have continuously evolved and still evolving to meet the changing demands of the market."
+        title: "Мы верны нашему наследию",
+        description: "С момента нашего основания в 1982 году и до расширения ассортимента продукции и международных продаж, мы постоянно развивались и продолжаем развиваться, чтобы соответствовать меняющимся требованиям рынка."
     },
     {
-        title: "We are Passionate for Innovation",
-        description: "At CAGS, we recognize the power of development and innovation. We take great pride in pushing the boundaries of what is possible, always striving to be at the forefront of our industry."
+        title: "Мы увлечены инновациями",
+        description: "В CAGS мы осознаем силу развития и инноваций. Мы очень гордимся тем, что расширяем границы возможного, всегда стремясь быть в авангарде нашей отрасли."
     },
     {
-        title: "We are a Team",
-        description: "As a family-owned company, we value our workforce as our greatest asset. Together, we work towards a shared vision of success, constantly striving to exceed expectations and contribute to the growth and development of the tobacco sector."
+        title: "Мы - команда",
+        description: "Как семейная компания, мы ценим наших сотрудников как наш главный актив. Вместе мы работаем над общим видением успеха, постоянно стремясь превосходить ожидания и вносить вклад в рост и развитие табачного сектора."
     },
     {
-        title: "We are the Future",
-        description: "With a steadfast commitment to maintaining the highest standards, implementing cutting-edge production techniques, and prioritizing innovation, we continue to shape the future of the tobacco industry."
+        title: "Мы - будущее",
+        description: "С твердой приверженностью поддержанию высочайших стандартов, внедрению передовых технологий производства и приоритету инноваций, мы продолжаем формировать будущее табачной индустрии."
     }
+
 ];
 
 const WeAreCagsSection = () => {

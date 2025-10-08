@@ -9,16 +9,16 @@ export const metadata: Metadata = {
  'аксессуары для кальяна', 'машинка для набивки гильз', 'бумажные мундштуки', 'Watson', 'CRP', 'Sir Badger', 'Young Master', 'курительные принадлежности',
 ],
   title: '"Аксессуары для кальяна | Машинки для гильз и бумажные мундштуки"',
-description: "Коллекция аксессуаров для кальяна, включая машинки для набивки гильз и индивидуальные бумажные мундштуки от ведущих брендов, таких как Watson, CRP и Sir Badger.",
+description:"Аксессуары для кальяна от Watson, CRP и Sir Badger, включая машинки для набивки гильз и бумажные мундштуки.",
   alternates: {
-    canonical: 'https://cagsgrp.com/productsRu/accessories', // <-- Confirm your domain
+    canonical: 'https://cagsgrp.com/products/productsRu/accessories', // <-- Confirm your domain
   },
 
   openGraph: {
     title: "Аксессуары для кальяна | Машинки для гильз и бумажные мундштуки",
 description:"Коллекция аксессуаров для кальяна, включая машинки для набивки гильз и индивидуальные бумажные мундштуки от ведущих брендов, таких как Watson, CRP и Sir Badger.",
 
-    url: 'https://cagsgrp.com/productsRu/accessories', // <-- Confirm your domain
+    url: 'https://cagsgrp.com/products/productsRu/accessories', // <-- Confirm your domain
     siteName: 'Cagsgrp',
     images: [
       {

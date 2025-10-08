@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title:'Tubes à cigarettes premium | Toutes tailles et toutes marques',
   description: "Tubes à cigarettes de qualité supérieure, dotés de filtres résistants et d'un papier à combustion lente et régulière. Disponibles en plusieurs formats.",
   alternates: {
-    canonical: 'https://cagsgrp.com/productsFr/tubes', // <-- Confirm your domain
+    canonical: 'https://cagsgrp.com/products/productsFr/tubes', // <-- Confirm your domain
   },
   keywords: [
    'tubes à cigarettes',
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Tubes à cigarettes premium | Toutes tailles et toutes marques',
     description:"Tubes à cigarettes de qualité supérieure, dotés de filtres résistants et d'un papier à combustion lente et régulière. Disponibles en plusieurs formats.",
-    url: 'https://www.cagsgrp.com/productsFr/tubes', // IMPORTANT: Replace with your actual domain and URL
+    url: 'https://www.cagsgrp.com/products/productsFr/tubes', // IMPORTANT: Replace with your actual domain and URL
     type: 'website',
     images: [
       {

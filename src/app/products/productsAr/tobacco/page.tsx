@@ -17,13 +17,13 @@ export const metadata: Metadata = {
   title: 'معسّل شيشة بنكهات غنية | للبيع بالجملة والعلامات الخاصة',
   description: 'معسّل فاخر مُصنّع بحرفية ليمنحك تجربة فريدة من النكهة الغنية والدخان الكثيف. متوفر بكافة المقاسات.',
   alternates: {
-    canonical: 'https://cagsgrp.com/productsAr/tobacco', // <-- Confirm your domain
+    canonical: 'https://cagsgrp.com/products/productsAr/tobacco', // <-- Confirm your domain
   },
 
   openGraph: {
     title: 'معسّل شيشة بنكهات غنية',
     description: 'معسّل فاخر مُصنّع بحرفية ليمنحك تجربة فريدة من النكهة الغنية والدخان الكثيف. متوفر بكافة المقاسات.',
-    url: 'https://cagsgrp.com/productsAr/tobacco', // <-- Confirm your domain
+    url: 'https://cagsgrp.com/products/productsAr/tobacco', // <-- Confirm your domain
     siteName: 'Cagsgrp',
     images: [
       {

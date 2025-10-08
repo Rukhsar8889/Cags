@@ -20,14 +20,14 @@ export const metadata: Metadata = {
   title: 'Accessoires pour chicha | Tubeuses & Embouts en papier',
 description:"Collection d'accessoires pour chicha, comprenant des tubeuses (machines à tuber) et des embouts individuels en papier des plus grandes marques comme Watson, CRP, et Sir Badger.",
   alternates: {
-    canonical: 'https://cagsgrp.com/productsFr/accessories', // <-- Confirm your domain
+    canonical: 'https://cagsgrp.com/products/productsFr/accessories', // <-- Confirm your domain
   },
 
   openGraph: {
     title: "Accessoires pour chicha | Tubeuses & Embouts en papier",
 description:"Collection d'accessoires pour chicha, comprenant des tubeuses (machines à tuber) et des embouts individuels en papier des plus grandes marques comme Watson, CRP, et Sir Badger.",
 
-    url: 'https://cagsgrp.com/productsFr/accessories', // <-- Confirm your domain
+    url: 'https://cagsgrp.com/products/productsFr/accessories', // <-- Confirm your domain
     siteName: 'Cagsgrp',
     images: [
       {

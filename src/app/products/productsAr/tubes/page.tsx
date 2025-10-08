@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: 'تيوبات سجائر عالية الجودة | كل المقاسات والماركات',
   description: 'تيوبات سجائر فاخرة، مصنوعة بفلاتر متينة وورق يضمن احتراقًا سلسًا. متوفرة بأشكال متعددة.',
    alternates: {
-    canonical: 'https://cagsgrp.com/productsAr/tubes', // <-- Confirm your domain
+    canonical: 'https://cagsgrp.com/products/productsAr/tubes', // <-- Confirm your domain
   },
   keywords: [
    'أنابيب سجائر',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'تيوبات سجائر عالية الجودة | كل المقاسات والماركات',
     description: 'تيوبات سجائر فاخرة، مصنوعة بفلاتر متينة وورق يضمن احتراقًا سلسًا. متوفرة بأشكال متعددة.',
-    url: 'https://www.cagsgrp.com/productsAr/tubes', // IMPORTANT: Replace with your actual domain and URL
+    url: 'https://www.cagsgrp.com/products/productsAr/tubes', // IMPORTANT: Replace with your actual domain and URL
     type: 'website',
     images: [
       {

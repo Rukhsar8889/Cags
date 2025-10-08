@@ -11,12 +11,12 @@ export const metadata: Metadata = {
   title: "Бумага для самокруток премиум-класса | Все размеры и бренды",
 description: "Ознакомьтесь с нашей обширной коллекцией высококачественной бумаги для самокруток от ведущих брендов, таких как CRP, Watson и Sir Badger.",
   alternates: {
-    canonical: 'https://cagsgrp.com/productsRu/papers', // <-- Confirm your domain
+    canonical: 'https://cagsgrp.com/products/productsRu/papers', // <-- Confirm your domain
   },
   openGraph: {
     title: "Бумага для самокруток премиум-класса | Все размеры и бренды",
 description:"Ознакомьтесь с нашей обширной коллекцией высококачественной бумаги для самокруток от ведущих брендов, таких как CRP, Watson и Sir Badger.",
-    url: 'https://cagsgrp.com/productsRu/papers', // <-- Confirm your domain
+    url: 'https://cagsgrp.com/products/productsRu/papers', // <-- Confirm your domain
     siteName: 'Cagsgrp',
     images: [
       {

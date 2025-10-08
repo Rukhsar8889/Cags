@@ -10,13 +10,13 @@ const JourneySection = () => {
           {/* Left Column: Text Content */}
           <div className={styles.textContainer}>
             <h1>
-              <b>Follow</b><br />
-              <span className={styles.fontLight}>Our remarkable journey</span>
+              <b>Следуйте</b><br />
+              <span className={styles.fontLight}>Наш замечательный путь</span>
             </h1>
             <div className={styles.line}></div>
             <p className={styles.paragraph}>
-              Discover CAGS, a family-owned tobacco brand with a rich heritage and a commitment to excellence. Experience our state-of-the-art facilities, innovation, and customer satisfaction. Join our journey in shaping the future of the tobacco industry with a trusted and preferred brand.
-            </p>
+            Откройте для себя CAGS, семейный табачный бренд с богатым наследием и стремлением к совершенству. Оцените наши современные производственные мощности, инновации и удовлетворенность клиентов. Присоединяйтесь к нашему пути по формированию будущего табачной индустрии вместе с брендом, которому доверяют и который предпочитают.
+</p>
           </div>
 
           {/* Right Column: Image */}

@@ -18,13 +18,13 @@ export const metadata: Metadata = {
   title: 'Tabac à chicha riche en saveurs, pour la vente en gros et les marques blanches.',
   description: "Tabac à chicha premium, conçu pour une saveur riche et une fumée épaisse. Disponible dans toutes les tailles.",
   alternates: {
-    canonical: 'https://cagsgrp.com/productsFr/tobacco', // <-- Confirm your domain
+    canonical: 'https://cagsgrp.com/products/productsFr/tobacco', // <-- Confirm your domain
   },
 
   openGraph: {
     title: "Tabac à chicha riche en saveurs, pour la vente en gros et les marques blanches.",
     description: "Tabac à chicha premium, conçu pour une saveur riche et une fumée épaisse. Disponible dans toutes les tailles.",
-    url: 'https://cagsgrp.com/productsFr/tobacco', // <-- Confirm your domain
+    url: 'https://cagsgrp.com/products/productsFr/tobacco', // <-- Confirm your domain
     siteName: 'Cagsgrp',
     images: [
       {

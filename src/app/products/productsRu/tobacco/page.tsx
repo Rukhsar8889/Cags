@@ -15,16 +15,16 @@ export const metadata: Metadata = {
  'табак для набивки гильз',
 
 ],
-  title: 'Табак для кальяна с насыщенным вкусом, для оптовых продаж и частных торговых марок.',
-  description: "Премиальный табак для кальяна, созданный для насыщенного вкуса и густого дыма. Доступен во всех размерах.",
+title: "Насыщенный табак для кальяна оптом и для частных торговых марок",
+description: "Премиальный табак для кальяна, созданный для насыщенного вкуса и густого дыма. Доступен во всех размерах.",
   alternates: {
-    canonical: 'https://cagsgrp.com/productsRu/tobacco', // <-- Confirm your domain
+    canonical: 'https://cagsgrp.com/products/productsRu/tobacco', // <-- Confirm your domain
   },
 
   openGraph: {
-    title: "Табак для кальяна с насыщенным вкусом, для оптовых продаж и частных торговых марок.",
+title: "Насыщенный табак для кальяна оптом и для частных торговых марок",
     description:"Премиальный табак для кальяна, созданный для насыщенного вкуса и густого дыма. Доступен во всех размерах.",
-    url: 'https://cagsgrp.com/productsRu/tobacco', // <-- Confirm your domain
+    url: 'https://cagsgrp.com/products/productsRu/tobacco', // <-- Confirm your domain
     siteName: 'Cagsgrp',
     images: [
       {
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: 'summary_large_image',
-    title:"Табак для кальяна с насыщенным вкусом, для оптовых продаж и частных торговых марок.",
+title: "Насыщенный табак для кальяна оптом и для частных торговых марок",
     description: "Премиальный табак для кальяна, созданный для насыщенного вкуса и густого дыма. Доступен во всех размерах.",
     images: ['/social-image-tobacco.jpg'], // <-- Use the same image
   },

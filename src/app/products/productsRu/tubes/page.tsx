@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title:'Сигаретные гильзы премиум-класса | Все размеры и бренды',
   description: "Сигаретные гильзы премиум-класса с прочными фильтрами и бумагой, обеспечивающей равномерное тление. Доступны в различных форматах.",
    alternates: {
-    canonical: 'https://cagsgrp.com/productsRu/tubes', // <-- Confirm your domain
+    canonical: 'https://cagsgrp.com/products/productsRu/tubes', // <-- Confirm your domain
   },
   keywords: [
   'сигаретные гильзы', 
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Сигаретные гильзы премиум-класса | Все размеры и бренды',
     description:"Сигаретные гильзы премиум-класса с прочными фильтрами и бумагой, обеспечивающей равномерное тление. Доступны в различных форматах.",
-    url: 'https://www.cagsgrp.com/productsRu/tubes', // IMPORTANT: Replace with your actual domain and URL
+    url: 'https://www.cagsgrp.com/products/productsRu/tubes', // IMPORTANT: Replace with your actual domain and URL
     type: 'website',
     images: [
       {
