@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import styles from "@/app/products/products.module.css";
 import Footer from "@/app/components/Footer";
+import { Metadata } from 'next';
 
 
 export async function generateStaticParams() {
@@ -30,7 +31,6 @@ type Product = {
 };
 
 // This function now works correctly with the new flat data structure
-//function getProductById({ id }: { id: string; }): Product | undefined {
 function getProductById(id: string): Product | undefined {
   
 const product = allProducts.find(
@@ -48,16 +48,60 @@ const product = allProducts.find(
   };
 }
 
+// Dynamic Metadata for Cigarette Tubes
+export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
+  const product = getProductById(params.id);
+
+  if (!product) {
+    return {
+      title: "Product Not Found",
+      description: "The cigarette tube you are looking for does not exist.",
+    };
+  }
+
+  const pageUrl = `https://cagsgrp.com/products/tubes/${product.id}`;
+
+  return {
+    publisher: "CAGS",
+    title: `${product.name} | Premium Cigarette Tubes`,
+    description: `Shop high-quality ${product.name} cigarette tubes from top brand ${product.brand}. Perfect for a smooth, consistent smoke.`,
+    
+    keywords: ['cigarette tubes', 'king size tubes', product.name, product.brand],
+    
+    alternates: {
+      canonical: pageUrl,
+    },
+
+    openGraph: {
+      title: `${product.name} | Cigarette Tubes | CAGS`,
+      description: `Discover premium ${product.name} filter tubes by ${product.brand} for the perfect custom cigarette.`,
+      url: pageUrl,
+      siteName: 'Cagsgrp',
+      images: [
+        {
+          url: product.imageUrl,
+          width: 1200,
+          height: 630,
+          alt: `An image of ${product.name} cigarette tubes`,
+        },
+      ],
+      type: 'website',
+    },
+
+    twitter: {
+      card: 'summary_large_image',
+      title: `${product.name} | Premium Filter Tubes | CAGS`,
+      description: `Find the best filter tubes like ${product.name} from ${product.brand}.`,
+      images: [product.imageUrl],
+    },
+  };
+}
 
 
-//export default function tubesDetailPage({ params }: { params: { id: string } }) {
-  //const product = getProductById({ id: params.id });
-export default async function tubesDetailPage({ params }: { params: Promise<{ id: string }> }) {
-
-  const { id } = await params;
+export default function tubesDetailPage({ params }: { params: { id: string } }) {
+  const id = params.id;
   const product = getProductById(id);
 
-//const product = getProductById({ id });
   if (!product) {
     notFound();
   }
@@ -78,14 +122,14 @@ export default async function tubesDetailPage({ params }: { params: Promise<{ id
                   </div>
                 </div>
              <div className={styles.singleproductContainer}>
-                            <div className={styles.singleproductLeftContainer}>
-                                <Image src={product.imageUrl} alt={product.name} width={500} height={500} className="object-contain" />
+                        <div className={styles.singleproductLeftContainer}>
+                            <Image src={product.imageUrl} alt={product.name} width={500} height={500} className="object-contain" />
+                        </div>
+                        <div className={styles.rightcontainer} >
+                            <div className={styles.singleProductTextContainer}>
+                                <h3 className={styles.SingleproductName}
+                                >{product.name}</h3>
                             </div>
-                            <div className={styles.rightcontainer} >
-                                <div className={styles.singleProductTextContainer}>
-                                    <h3 className={styles.SingleproductName}
-                                   >{product.name}</h3>
-                                </div>
                     <div className={styles.branding}
                     >
                         <div className={styles.brandName}
@@ -99,17 +143,17 @@ export default async function tubesDetailPage({ params }: { params: Promise<{ id
                             </div>
                             <div  className={styles.tip}
                             >
-                        <p className={styles.rightsidedtip}
-                        >
-                             {product.tip}
-                             {/* Individual tubes Tip */}
-                        </p>
+                            <p className={styles.rightsidedtip}
+                            >
+                                 {product.tip}
+                                 {/* Individual tubes Tip */}
+                            </p>
                             </div>
                     </div>
                     <div>
                         {/* <h2 className="text-lg font-semibold text-gray-800 mb-2">Description</h2> */}
                         <p className={styles.description}
-                       >{product.description}</p>
+                        >{product.description}</p>
                     </div>
                     {/* {product.naturalGum && (
                         // <div>
@@ -127,11 +171,11 @@ export default async function tubesDetailPage({ params }: { params: Promise<{ id
                                     <div key={spec.label} className={styles.card}
                                     >
                                          <Image src={spec.imageUrl}
-                                             alt='specifications'
+                                              alt='specifications'
                                             //  {cert.name}
-                                              width={150   } 
-                                              height={150  }
-                                               />
+                                               width={150   } 
+                                               height={150  }
+                                                 />
                                         
                                         <dt className={styles.labelname}
                                         >{spec.label}</dt>
@@ -151,9 +195,9 @@ export default async function tubesDetailPage({ params }: { params: Promise<{ id
                                     <div key={cert.name} className="text-center">
                                         <div className=" rounded-full shadow-smw-20 h-20 flex items-center justify-center">
                                             <Image src={cert.imageUrl}
-                                             alt=''
+                                              alt=''
                                             //  {cert.name}
-                                              width={85} height={85} />
+                                               width={85} height={85} />
                                         </div>
                                         {/* <p className="text-xs text-gray-600 mt-2 font-medium">{cert.name}</p> */}
                                     </div>

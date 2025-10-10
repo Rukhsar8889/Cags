@@ -2,7 +2,41 @@ import Link from 'next/link';
 import Image from 'next/image';
 import styles from "@/app/distribution/distribution.module.css";
 import FooterRu from '@/app/components/FooterRu';
+import { Metadata } from 'next';
 
+export const metadata: Metadata = {
+    publisher: "CAGS",
+    keywords: [
+        'Бумага для самокруток', 'Дистрибьюторская сеть CAGS',
+        'Табак для кальяна', 'Сигаретные гильзы'
+    ],
+    title: "Дистрибьютор табака для кальяна, бумаги для самокруток и гильз | CAGS",
+    description: "Станьте официальным дистрибьютором CAGS и получите эксклюзивный доступ к нашему качественному табаку для кальяна.",
+    alternates: {
+        canonical: 'https://cagsgrp.com/distribution/distributionRu',
+    },
+    openGraph: {
+        title: 'Дистрибьютор табака для кальяна, бумаги для самокруток и гильз | CAGS',
+        description: "Станьте официальным дистрибьютором CAGS и получите эксклюзивный доступ к нашему качественному табаку для кальяна, бумаге для самокруток и сигаретным гильзам при нашей полной поддержке.",
+        url: 'https://cagsgrp.com/distribution/distributionRu',
+        siteName: 'Cagsgrp',
+        images: [
+            {
+                url: '/about/4204f3afad75491bb45f78b21a62dc6f.png',
+                width: 1200,
+                height: 630,
+                alt: "Дистрибьютор табака для кальяна, бумаги для самокруток и гильз | CAGS",
+            },
+        ],
+        type: 'website',
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'Станьте дистрибьютором CAGS | Свяжитесь с нами для подробностей',
+        description: "Станьте официальным дистрибьютором CAGS и получите эксклюзивный доступ к нашему качественному табаку для кальяна, бумаге для самокруток и сигаретным гильзам при нашей полной поддержке.",
+        images: ['/social-image-tobacco.jpg'],
+    },
+};
 const DistributionPageRu = () => {
   return (
     <>

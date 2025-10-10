@@ -1,4 +1,4 @@
-import { allProducts, Product } from './products'; 
+import { allProducts } from './products'; 
 // import { allProducts, Product } from "@/app/products/data/products";
 import Image from 'next/image';
 import Link from 'next/link';
@@ -8,7 +8,7 @@ import { FaChevronRight } from 'react-icons/fa';
 // import styles from './product.module.css';
 import styles from "@/app/products/products.module.css";
 import Footer from "@/app/components/Footer";
-
+import { Metadata } from 'next';
 
 export async function generateStaticParams() {
   return allProducts
@@ -30,12 +30,11 @@ type Product = {
   description: string;
   naturalGum?: string;
   specifications: {
-     imageUrl: string; label: string; value: string }[];
+      imageUrl: string; label: string; value: string }[];
   certifications: { name: string; imageUrl: string }[];
 };
 
 // This function now works correctly with the new flat data structure
-//function getProductById({ id }: { id: string; }): Product | undefined {
 function getProductById(id: string): Product | undefined {
 
   const product = allProducts.find(
@@ -53,12 +52,67 @@ function getProductById(id: string): Product | undefined {
   };
 }
 
-//export default function PaperDetailPage({ params }: { params: { id: string } }) {
-export default async function PaperDetailPage({ params }: { params: Promise<{ id: string }> }) {
+// Dynamic Metadata Function
+export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
+  // Fetch product data based on the id from the URL
+  const product = getProductById(params.id);
+
+  // Handle case where product is not found
+  if (!product) {
+    return {
+      title: "Product Not Found",
+      description: "The product you are looking for does not exist.",
+    };
+  }
+
+  // Construct the full URL for the current product page
+  const pageUrl = `https://cagsgrp.com/products/papers/${product.id}`;
+
+  return {
+    publisher: "CAGS",
+    title: `${product.name} | Premium Rolling Papers`,
+    description: `Shop high-quality ${product.name} rolling papers from top brand ${product.brand}`,
+    
+    // Combine base keywords with product-specific keywords
+    keywords: ['Rolling papers', 'king size papers', 'unbleached papers', product.name, product.brand],
+    
+    // Dynamic Canonical Tag for SEO
+    alternates: {
+      canonical: pageUrl,
+    },
+
+    openGraph: {
+      title: `${product.name} | Cagsgrp`,
+      description: `Explore our ${product.name} rolling papers in various sizes and materials for the perfect smoke.`,
+      url: pageUrl,
+      siteName: 'Cagsgrp',
+      images: [
+        {
+          url: product.imageUrl, // Use the dynamic product image
+          width: 1200,
+          height: 630,
+          alt: `An image of ${product.name} rolling papers`,
+        },
+      ],
+      type: 'website',
+    },
+
+    twitter: {
+      card: 'summary_large_image',
+      title: `${product.name} | Premium Rolling Papers | Cagsgrp`,
+      description: `Find the best ${product.name} rolling papers from ${product.brand}. All sizes available.`,
+      images: [product.imageUrl], // Use the dynamic product image
+    },
+  };
+}
+
+
+export default function PaperDetailPage({ params }: { params: { id: string } }) {
   
-//const product = getProductById({ id: params.id });
-const { id } = await params;
-const product = getProductById(id);
+  // Correctly get the id from params
+  const id = params.id;
+  const product = getProductById(id);
+
   if (!product) {
     notFound();
   }
@@ -87,7 +141,7 @@ const product = getProductById(id);
                 <div className={styles.rightcontainer} >
                     <div className={styles.singleProductTextContainer}>
                         <h3 className={styles.SingleproductName}
-                       >{product.name}</h3>
+                        >{product.name}</h3>
                     </div>
                     <div className={styles.branding}>
                         <div className={styles.brandName}>
@@ -95,15 +149,15 @@ const product = getProductById(id);
                          <p className={styles.itemprice}>{product.brand}</p>
                         </div>
                             <div  className={styles.tip}>
-                        <p className={styles.rightsidedtip}>
-                          {product.tip}
-                          {/* Individual Paper Tip */}
-                          </p>
+                            <p className={styles.rightsidedtip}>
+                              {product.tip}
+                              {/* Individual Paper Tip */}
+                              </p>
                             </div>
                     </div>
                     <div>
                         <p className={styles.description}
-                       >{product.description}</p>
+                        >{product.description}</p>
                     </div>
                     {product.specifications && product.specifications.length > 0 && (
                         <div>
@@ -113,11 +167,11 @@ const product = getProductById(id);
                                     <div key={spec.label} className={styles.card}
                                     >
                                          <Image src={spec.imageUrl}
-                                             alt=''
+                                              alt=''
                                             //  {cert.name}
-                                              width={160   } 
-                                              height={160  }
-                                               />
+                                               width={160   } 
+                                               height={160  }
+                                                 />
                                         
                                         <dt className={styles.labelname}
                                         >{spec.label}</dt>
@@ -137,9 +191,9 @@ const product = getProductById(id);
                                     <div key={cert.name} className="text-center">
                                         <div className=" rounded-full shadow-smw-20 h-20 flex items-center justify-center">
                                             <Image src={cert.imageUrl}
-                                             alt=''
+                                              alt=''
                                             //  {cert.name}
-                                              width={85} height={85} />
+                                               width={85} height={85} />
                                         </div>
                                         {/* <p className="text-xs text-gray-600 mt-2 font-medium">{cert.name}</p> */}
                                     </div>

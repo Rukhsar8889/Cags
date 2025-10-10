@@ -2,6 +2,44 @@ import Link from 'next/link';
 import Image from 'next/image';
 import styles from './distribution.module.css';
 import Footer from '@/app/components/Footer';
+import { Metadata } from 'next';
+export const metadata: Metadata = {
+   publisher: "CAGS",
+   keywords: [
+'Rolling Papers','CAGS distribution network',
+'Sisha Tobacco', 'Cigarette Tubes'
+ ],
+   
+title:"Sisha Tobacco, Rolling Papers & Tubes Distributor | CAGS",
+description:"Become an official CAGS distributor and get exclusive access to our quality Sisha Tobacco, Rolling Papers, and Cigarette Tubes with our full support.",
+  alternates: {
+    canonical: 'https://cagsgrp.com/distribution', // <-- Confirm your domain
+  },
+  openGraph: {
+     title:'Sisha Tobacco, Rolling Papers & Tubes Distributor | CAGS',
+description:"Become an official CAGS distributor and get exclusive access to our quality Sisha Tobacco, Rolling Papers, and Cigarette Tubes with our full support.",
+
+    url: 'https://cagsgrp.com/distribution', // <-- Confirm your domain
+    siteName: 'Cagsgrp',
+    images: [
+      {
+        url: '/about/4204f3afad75491bb45f78b21a62dc6f.png', // You need to create this image in /public
+        width: 1200,
+        height: 630,
+        alt: "Sisha Tobacco, Rolling Papers & Tubes Distributor | CAGS",
+      },
+    ],
+    type: 'website',
+  },
+    twitter: {
+    card: 'summary_large_image',
+     title:'Become a CAGS Distributor | Contact Us for Details',
+description:"Become an official CAGS distributor and get exclusive access to our quality Sisha Tobacco, Rolling Papers, and Cigarette Tubes with our full support.",
+    images: ['/social-image-tobacco.jpg'], // <-- Use the same image
+  },
+};
+
+
 const DistributionPage = () => {
   return (
     <>

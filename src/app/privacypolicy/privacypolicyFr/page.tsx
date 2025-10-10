@@ -1,8 +1,48 @@
+import FooterFr from '@/app/components/FooterFr';
 import styles from '../terms.module.css';
+import { Metadata } from 'next';
 
+export const metadata: Metadata = {
+  publisher: "CAGS",
+  keywords: [
+    'Tabac à chicha en ligne',
+    'Feuilles à rouler CAGS',
+    'Accessoires pour narguilé et chicha',
+    'Acheter des tubes à cigarettes avec filtre',
+  ],
+  
+  title: "Tabac à Chicha | Feuilles à Rouler | Tubes à Cigarettes | Accessoires pour Narguilé",
+  description: "CAGS propose du tabac à chicha de haute qualité, des feuilles à rouler, des tubes à cigarettes et une large gamme d'accessoires pour narguilé.",
+  
+  alternates: {
+    canonical: 'https://cagsgrp.com/privacypolicy/privacypolicyFr',
+  },
+  openGraph: {
+    title: "Tabac à Chicha | Feuilles à Rouler | Tubes à Cigarettes | Accessoires pour Narguilé | CAGS",
+    description: "CAGS propose du tabac à chicha de haute qualité, des feuilles à rouler, des tubes à cigarettes et une large gamme d'accessoires pour narguilé.",
+    url: 'https://cagsgrp.com/privacypolicy/privacypolicyFr',
+    siteName: 'Cagsgrp',
+    images: [
+      {
+        url: '/about/4204f3afad75491bb45f78b21a62dc6f.png',
+        width: 1200,
+        height: 630,
+        alt: "Tabac à Chicha | Feuilles à Rouler | Tubes à Cigarettes | Accessoires pour Narguilé",
+      },
+    ],
+    type: 'website',
+    locale: 'fr_FR',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "Tabac à Chicha | Feuilles à Rouler | Tubes à Cigarettes | Accessoires pour Narguilé | CAGS",
+    description: "CAGS propose du tabac à chicha de haute qualité, des feuilles à rouler, des tubes à cigarettes et une large gamme d'accessoires pour narguilé.",
+    images: ['/social-image-tobacco.jpg'],
+  },
+};
 export default function TermsPage() {
   return (
-    
+    <section>
     <div className={styles.container}>
       {/* Breadcrumbs Section */}
       <div className={styles.pageTitleContainer}>
@@ -135,5 +175,7 @@ Your requests regarding your personal data will be evaluated, and a response wil
       </div>
     </div>
     
+             <FooterFr />
+                </section>
   );
 }

@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import { FaChevronRight } from 'react-icons/fa';
 import styles from "@/app/products/products.module.css";
 import Footer from "@/app/components/Footer";
+import { Metadata } from 'next';
 
 
 export async function generateStaticParams() {
@@ -28,7 +29,7 @@ type Product = {
   description: string;
   naturalGum?: string;
   specifications: {
-     imageUrl: string; label: string; value: string }[];
+      imageUrl: string; label: string; value: string }[];
   certifications: { name: string; imageUrl: string }[];
 };
 
@@ -39,12 +40,61 @@ function getProductById(id: string): Product | undefined {
     (product) => product.category === 'accessories' && product.id.toString() === id
   );
 }
-export default async function PaperDetailPage({ params }: { params: Promise<{ id: string }> }) {
 
-//export default function PaperDetailPage({ params }: { params: { id: string } }) {
-//const product = getProductById({ id: params.id });
-const { id } = await params;
-const product = getProductById(id);
+// Dynamic Metadata for Accessories
+export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
+  const product = getProductById(params.id);
+
+  if (!product) {
+    return {
+      title: "Accessory Not Found",
+      description: "The accessory you are looking for does not exist.",
+    };
+  }
+
+  const pageUrl = `https://cagsgrp.com/products/accessories/${product.id}`;
+
+  return {
+    publisher: "CAGS",
+    title: `${product.name} | Premium Tobacco Accessories`,
+    description: `Discover the ${product.name} by ${product.brand}. A high-quality tobacco accessory to enhance your experience.`,
+    
+    keywords: ['smoking accessories', 'premium accessories', product.name, product.brand],
+    
+    alternates: {
+      canonical: pageUrl,
+    },
+
+    openGraph: {
+      title: `${product.name} | Smoking Accessories | CAGS`,
+      description: `Shop for the ${product.name}, a premium smoking accessory from ${product.brand}.`,
+      url: pageUrl,
+      siteName: 'Cagsgrp',
+      images: [
+        {
+          url: product.imageUrl,
+          width: 1200,
+          height: 630,
+          alt: `An image of the smoking accessory: ${product.name}`,
+        },
+      ],
+      type: 'website',
+    },
+
+    twitter: {
+      card: 'summary_large_image',
+      title: `${product.name} | Premium Accessories | CAGS`,
+      description: `Find the best smoking accessories like the ${product.name} from ${product.brand}.`,
+      images: [product.imageUrl],
+    },
+  };
+}
+
+
+export default function PaperDetailPage({ params }: { params: { id: string } }) {
+  const id = params.id;
+  const product = getProductById(id);
+
   if (!product) {
     notFound();
   }
@@ -72,7 +122,7 @@ const product = getProductById(id);
                 <div className={styles.rightcontainer} >
                     <div className={styles.singleProductTextContainer}>
                         <h3 className={styles.SingleproductName}
-                       >{product.name}</h3>
+                        >{product.name}</h3>
                     </div>
                     <div className={styles.branding}
                     >
@@ -87,16 +137,16 @@ const product = getProductById(id);
                             </div>
                             <div  className={styles.tip}
                             >
-                        <p className={styles.rightsidedtip}
-                        >
-                           {product.tip}
-                            {/* Individual Paper Tip */}
-                        </p>
+                            <p className={styles.rightsidedtip}
+                            >
+                               {product.tip}
+                                {/* Individual Paper Tip */}
+                            </p>
                             </div>
                     </div>
                     <div>
                         <p className={styles.description}
-                       >{product.description}</p>
+                        >{product.description}</p>
                     </div>
                     {product.specifications && product.specifications.length > 0 && (
                         <div>
@@ -106,11 +156,11 @@ const product = getProductById(id);
                                     <div key={spec.label} className={styles.card}
                                     >
                                          <Image src={spec.imageUrl}
-                                             alt=''
+                                              alt=''
                                             //  {cert.name}
-                                              // width={150   } 
-                                              // height={150  }
-                                               />
+                                               // width={150   } 
+                                               // height={150  }
+                                                 />
                                         
                                         <dt className={styles.labelname}
                                         >{spec.label}</dt>
@@ -130,9 +180,9 @@ const product = getProductById(id);
                                     <div key={cert.name} className="text-center">
                                         <div className=" rounded-full shadow-smw-20 h-20 flex items-center justify-center">
                                             <Image src={cert.imageUrl}
-                                             alt=''
+                                              alt=''
                                             //  {cert.name}
-                                              width={85} height={85} />
+                                               width={85} height={85} />
                                         </div>
                                         {/* <p className="text-xs text-gray-600 mt-2 font-medium">{cert.name}</p> */}
                                     </div>

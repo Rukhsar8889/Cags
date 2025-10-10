@@ -1,8 +1,48 @@
+import FooterRu from '@/app/components/FooterRu';
 import styles from '../terms.module.css';
+import { Metadata } from 'next';
 
+export const metadata: Metadata = {
+  publisher: "CAGS",
+  keywords: [
+    'Табак для кальяна онлайн',
+    'Бумага для самокруток CAGS',
+    'Аксессуары для кальяна',
+    'Купить сигаретные гильзы с фильтром',
+  ],
+  
+  title: "Табак для Кальяна | Бумага для Самокруток | Сигаретные Гильзы | Аксессуары для Кальяна",
+  description: "CAGS предлагает высококачественный табак для кальяна, бумагу для самокруток, сигаретные гильзы и широкий ассортимент аксессуаров для кальяна.",
+  
+  alternates: {
+    canonical: 'https://cagsgrp.com/privacypolicy/privacypolicyRu',
+  },
+  openGraph: {
+    title: "Табак для Кальяна | Бумага для Самокруток | Сигаретные Гильзы | Аксессуары для Кальяна | CAGS",
+    description: "CAGS предлагает высококачественный табак для кальяна, бумагу для самокруток, сигареретные гильзы и широкий ассортимент аксессуаров для кальяна.",
+    url: 'https://cagsgrp.com/privacypolicy/privacypolicyRu',
+    siteName: 'Cagsgrp',
+    images: [
+      {
+        url: '/about/4204f3afad75491bb45f78b21a62dc6f.png',
+        width: 1200,
+        height: 630,
+        alt: "Табак для Кальяна | Бумага для Самокруток | Сигаретные Гильзы | Аксессуары для Кальяна",
+      },
+    ],
+    type: 'website',
+    locale: 'ru_RU',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "Табак для Кальяна | Бумага для Самокруток | Сигаретные Гильзы | Аксессуары для Кальяна | CAGS",
+    description: "CAGS предлагает высококачественный табак для кальяна, бумагу для самокруток, сигаретные гильзы и широкий ассортимент аксессуаров для кальяна.",
+    images: ['/social-image-tobacco.jpg'],
+  },
+};
 export default function TermsPage() {
   return (
-    
+    <section>
     <div className={styles.container}>
       {/* Breadcrumbs Section */}
       <div className={styles.pageTitleContainer}>
@@ -369,5 +409,7 @@ export default function TermsPage() {
       </div>
     </div>
     
+         <FooterRu />
+            </section>
   );
 }

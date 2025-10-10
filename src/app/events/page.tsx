@@ -2,6 +2,43 @@ import Link from 'next/link';
 import Image from 'next/image';
 import React from 'react';
 import styles from './EventsPage.module.css';
+import { Metadata } from 'next';
+export const metadata: Metadata = {
+   publisher: "CAGS",
+   keywords: [
+'Rolling Papers','CAGS events',
+'Sisha Tobacco', 'Cigarette Tubes',
+ ],
+   
+title:"CAGS Events: Sisha Tobacco, Rolling Papers and Cigarette Tubes",
+description:"Stay tuned for upcoming events where you can explore the finest quality Sisha Tobacco and Rolling Papers from CAGS.",
+  alternates: {
+    canonical: 'https://cagsgrp.com/events', // <-- Confirm your domain
+  },
+  openGraph: {
+     title:'CAGS Events: Sisha Tobacco, Rolling Papers and Cigarette Tubes',
+description:"Stay tuned for upcoming events where you can explore the finest quality Sisha Tobacco and Rolling Papers from CAGS.",
+
+    url: 'https://cagsgrp.com/events', // <-- Confirm your domain
+    siteName: 'Cagsgrp',
+    images: [
+      {
+        url: '/about/4204f3afad75491bb45f78b21a62dc6f.png', // You need to create this image in /public
+        width: 1200,
+        height: 630,
+        alt: "CAGS Events: Sisha Tobacco, Rolling Papers and Cigarette Tubes",
+      },
+    ],
+    type: 'website',
+  },
+    twitter: {
+    card: 'summary_large_image',
+     title:'CAGS Events: Sisha Tobacco, Rolling Papers and Cigarette Tubes',
+description:"Stay tuned for upcoming events where you can explore the finest quality Sisha Tobacco and Rolling Papers from CAGS.",
+    images: ['/social-image-tobacco.jpg'], // <-- Use the same image
+  },
+};
+
 
 // --- Define the structure for a single event ---
 interface Event {

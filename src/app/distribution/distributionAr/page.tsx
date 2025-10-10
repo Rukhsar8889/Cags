@@ -2,7 +2,41 @@ import Link from 'next/link';
 import Image from 'next/image';
 import styles from "@/app/distribution/distribution.module.css";
 import FooterAr from '@/app/components/FooterAr';
+import { Metadata } from 'next';
 
+export const metadata: Metadata = {
+    publisher: "CAGS",
+    keywords: [
+        'ورق لف السجائر', 'شبكة توزيع CAGS',
+        'تبغ الشيشة', 'أنابيب السجائر'
+    ],
+    title: "موزع تبغ الشيشة، ورق لف وأنابيب السجائر | CAGS",
+    description: "كن موزعًا رسميًا لـ CAGS واحصل على وصول حصري إلى تبغ الشيشة وورق لف السجائر وأنابيب السجائر عالية الجودة مع دعمنا الكامل.",
+    alternates: {
+        canonical: 'https://cagsgrp.com/distribution/distributionAr',
+    },
+    openGraph: {
+        title: 'موزع تبغ الشيشة، ورق لف وأنابيب السجائر | CAGS',
+        description: "كن موزعًا رسميًا لـ CAGS واحصل على وصول حصري إلى تبغ الشيشة وورق لف السجائر وأنابيب السجائر عالية الجودة مع دعمنا الكامل.",
+        url: 'https://cagsgrp.com/distribution/distributionAr',
+        siteName: 'Cagsgrp',
+        images: [
+            {
+                url: '/about/4204f3afad75491bb45f78b21a62dc6f.png',
+                width: 1200,
+                height: 630,
+                alt: "موزع تبغ الشيشة، ورق لف وأنابيب السجائر | CAGS",
+            },
+        ],
+        type: 'website',
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'كن موزعًا لـ CAGS | اتصل بنا للحصول على التفاصيل',
+        description: "كن موزعًا رسميًا لـ CAGS واحصل على وصول حصري إلى تبغ الشيشة وورق لف السجائر وأنابيب السجائر عالية الجودة مع دعمنا الكامل.",
+        images: ['/social-image-tobacco.jpg'],
+    },
+};
 const DistributionPageAr = () => {
   return (
     <>

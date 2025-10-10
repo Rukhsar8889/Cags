@@ -3,7 +3,41 @@ import Image from 'next/image';
 import React from 'react';
 import styles from "@/app/events/EventsPage.module.css";
 import FooterRu from '@/app/components/FooterRu';
+import { Metadata } from 'next';
 
+export const metadata: Metadata = {
+    publisher: "CAGS",
+    keywords: [
+      'События CAGS', 'Табак для кальяна', 
+      'Бумага для самокруток', 'Сигаретные гильзы',
+    ],
+    title: "События CAGS: Табак для кальяна, бумага для самокруток и сигаретные гильзы",
+    description: "Следите за предстоящими событиями, где вы сможете познакомиться с табаком для кальяна и бумагой для самокруток высочайшего качества от CAGS.",
+    alternates: {
+        canonical: 'https://cagsgrp.com/events/eventsRu',
+    },
+    openGraph: {
+        title: 'События CAGS: Табак для кальяна, бумага для самокруток и сигаретные гильзы',
+        description: "Следите за предстоящими событиями, где вы сможете познакомиться с табаком для кальяна и бумагой для самокруток высочайшего качества от CAGS.",
+        url: 'https://cagsgrp.com/events/eventsRu',
+        siteName: 'Cagsgrp',
+        images: [
+            {
+                url: '/about/4204f3afad75491bb45f78b21a62dc6f.png',
+                width: 1200,
+                height: 630,
+                alt: "События CAGS: Табак для кальяна, бумага для самокруток и сигаретные гильзы",
+            },
+        ],
+        type: 'website',
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'События CAGS: Табак для кальяна, бумага для самокруток и сигаретные гильзы',
+        description: "Следите за предстоящими событиями, где вы сможете познакомиться с табаком для кальяна и бумагой для самокруток высочайшего качества от CAGS.",
+        images: ['/social-image-tobacco.jpg'],
+    },
+};
 // --- Define the structure for a single event ---
 interface Event {
   name: string;

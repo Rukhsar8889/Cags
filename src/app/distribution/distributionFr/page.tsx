@@ -2,7 +2,41 @@ import Link from 'next/link';
 import Image from 'next/image';
 import styles from "@/app/distribution/distribution.module.css";
 import FooterFr from '@/app/components/FooterFr';
+import { Metadata } from 'next';
 
+export const metadata: Metadata = {
+    publisher: "CAGS",
+    keywords: [
+        'Papiers à rouler', 'Réseau de distribution CAGS',
+        'Tabac à chicha', 'Tubes à cigarettes'
+    ],
+    title: "Distributeur de Tabac à Chicha, Papiers à Rouler & Tubes | CAGS",
+    description: "Devenez distributeur officiel CAGS et obtenez un accès exclusif à notre tabac à chicha, nos papiers à rouler et nos tubes à cigarettes de qualité.",
+    alternates: {
+        canonical: 'https://cagsgrp.com/distribution/distributionFr',
+    },
+    openGraph: {
+        title: 'Distributeur de Tabac à Chicha, Papiers à Rouler & Tubes | CAGS',
+        description: "Devenez distributeur officiel CAGS et obtenez un accès exclusif à notre tabac à chicha, nos papiers à rouler et nos tubes à cigarettes de qualité avec notre soutien complet.",
+        url: 'https://cagsgrp.com/distribution/distributionFr',
+        siteName: 'Cagsgrp',
+        images: [
+            {
+                url: '/about/4204f3afad75491bb45f78b21a62dc6f.png',
+                width: 1200,
+                height: 630,
+                alt: "Distributeur de Tabac à Chicha, Papiers à Rouler & Tubes | CAGS",
+            },
+        ],
+        type: 'website',
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'Devenez Distributeur CAGS | Contactez-nous pour plus de détails',
+        description: "Devenez distributeur officiel CAGS et obtenez un accès exclusif à notre tabac à chicha, nos papiers à rouler et nos tubes à cigarettes de qualité avec notre soutien complet.",
+        images: ['/social-image-tobacco.jpg'],
+    },
+};
 const DistributionPageFr = () => {
   return (
     <>

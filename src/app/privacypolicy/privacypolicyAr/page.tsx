@@ -1,8 +1,48 @@
+import FooterAr from '@/app/components/FooterAr';
 import styles from '../terms.module.css';
+import { Metadata } from 'next';
 
+export const metadata: Metadata = {
+  publisher: "CAGS",
+  keywords: [
+    'شراء تبغ الشيشة عبر الإنترنت',
+    'ورق لف CAGS',
+    'اكسسوارات النارجيلة والشيشة',
+    'شراء أنابيب فلاتر السجائر'
+  ],
+  
+  title: "تبغ الشيشة | ورق لف | أنابيب سجائر | اكسسوارات النارجيلة | CAGS",
+  description: "تقدم CAGS تبغ شيشة عالي الجودة، ورق لف، أنابيب سجائر، ومجموعة واسعة من اكسسوارات النارجيلة.",
+  
+  alternates: {
+    canonical: 'https://cagsgrp.com/privacypolicy/privacypolicyAr',
+  },
+  openGraph: {
+    title: "تبغ الشيشة | ورق لف | أنابيب سجائر | اكسسوارات النارجيلة | CAGS",
+    description: "تقدم CAGS تبغ شيشة عالي الجودة، ورق لف، أنابيب سجائر، ومجموعة واسعة من اكسسوارات النارجيلة.",
+    url: 'https://cagsgrp.com/privacypolicy/privacypolicyAr',
+    siteName: 'Cagsgrp',
+    images: [
+      {
+        url: '/about/4204f3afad75491bb45f78b21a62dc6f.png',
+        width: 1200,
+        height: 630,
+        alt: "تبغ الشيشة | ورق لف | أنابيب سجائر | اكسسوارات النارجيلة",
+      },
+    ],
+    type: 'website',
+    locale: 'ar_AR',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "تبغ الشيشة | ورق لف | أنابيب سجائر | اكسسوارات النارجيلة | CAGS",
+    description: "تقدم CAGS تبغ شيشة عالي الجودة، ورق لف، أنابيب سجائر، ومجموعة واسعة من اكسسوارات النارجيلة.",
+    images: ['/social-image-tobacco.jpg'],
+  },
+};
 export default function TermsPage() {
   return (
-    
+    <section>
     <div className={styles.container}>
       {/* Breadcrumbs Section */}
       <div className={styles.pageTitleContainer}>
@@ -134,6 +174,7 @@ How Long Does It Take to Respond to Your Requests Regarding the Processing of Yo
 Your requests regarding your personal data will be evaluated, and a response will be provided within a maximum of 30 days from the date of receipt. If your request is rejected, the reasoned rejection will be sent to the address specified in your application through electronic mail or postal services, or by any other means chosen from the options in the Data Subject Application Form.</p>
       </div>
     </div>
-    
+    <FooterAr />
+                    </section>
   );
 }

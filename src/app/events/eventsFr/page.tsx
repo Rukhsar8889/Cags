@@ -3,7 +3,41 @@ import Image from 'next/image';
 import React from 'react';
 import styles from "@/app/events/EventsPage.module.css";
 import FooterFr from '@/app/components/FooterFr';
+import { Metadata } from 'next';
 
+export const metadata: Metadata = {
+    publisher: "CAGS",
+    keywords: [
+      'Événements CAGS', 'Tabac à chicha', 
+      'Papiers à rouler', 'Tubes à cigarettes'
+    ],
+    title: "Événements CAGS : Tabac à chicha, Papiers à rouler et Tubes à cigarettes",
+    description: "Restez à l'écoute des prochains événements où vous pourrez découvrir la qualité supérieure du tabac à chicha et des papiers à rouler de CAGS.",
+    alternates: {
+        canonical: 'https://cagsgrp.com/events/eventsFr',
+    },
+    openGraph: {
+        title: 'Événements CAGS : Tabac à chicha, Papiers à rouler et Tubes à cigarettes',
+        description: "Restez à l'écoute des prochains événements où vous pourrez découvrir la qualité supérieure du tabac à chicha et des papiers à rouler de CAGS.",
+        url: 'https://cagsgrp.com/events/eventsFr',
+        siteName: 'Cagsgrp',
+        images: [
+            {
+                url: '/about/4204f3afad75491bb45f78b21a62dc6f.png',
+                width: 1200,
+                height: 630,
+                alt: "Événements CAGS : Tabac à chicha, Papiers à rouler et Tubes à cigarettes",
+            },
+        ],
+        type: 'website',
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'Événements CAGS : Tabac à chicha, Papiers à rouler et Tubes à cigarettes',
+        description: "Restez à l'écoute des prochains événements où vous pourrez découvrir la qualité supérieure du tabac à chicha et des papiers à rouler de CAGS.",
+        images: ['/social-image-tobacco.jpg'],
+    },
+};
 // --- Define the structure for a single event ---
 interface Event {
   name: string;

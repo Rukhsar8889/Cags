@@ -3,7 +3,41 @@ import Image from 'next/image';
 import React from 'react';
 import styles from "@/app/events/EventsPage.module.css";
 import FooterAr from '@/app/components/FooterAr';
+import { Metadata } from 'next';
 
+export const metadata: Metadata = {
+    publisher: "CAGS",
+    keywords: [
+      'فعاليات CAGS', 'تبغ الشيشة', 
+      'ورق لف السجائر', 'أنابيب السجائر'
+    ],
+    title: "فعاليات CAGS: تبغ الشيشة، ورق لف السجائر وأنابيب السجائر",
+    description: "ترقبوا الفعاليات القادمة حيث يمكنكم استكشاف أجود أنواع تبغ الشيشة وورق لف السجائر من CAGS.",
+    alternates: {
+        canonical: 'https://cagsgrp.com/events/eventsAr',
+    },
+    openGraph: {
+        title: 'فعاليات CAGS: تبغ الشيشة، ورق لف السجائر وأنابيب السجائر',
+        description: "ترقبوا الفعاليات القادمة حيث يمكنكم استكشاف أجود أنواع تبغ الشيشة وورق لف السجائر من CAGS.",
+        url: 'https://cagsgrp.com/events/eventsAr',
+        siteName: 'Cagsgrp',
+        images: [
+            {
+                url: '/about/4204f3afad75491bb45f78b21a62dc6f.png',
+                width: 1200,
+                height: 630,
+                alt: "فعاليات CAGS: تبغ الشيشة، ورق لف السجائر وأنابيب السجائر",
+            },
+        ],
+        type: 'website',
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'فعاليات CAGS: تبغ الشيشة، ورق لف السجائر وأنابيب السجائر',
+        description: "ترقبوا الفعاليات القادمة حيث يمكنكم استكشاف أجود أنواع تبغ الشيشة وورق لف السجائر من CAGS.",
+        images: ['/social-image-tobacco.jpg'],
+    },
+};
 // --- Define the structure for a single event ---
 interface Event {
   name: string;
