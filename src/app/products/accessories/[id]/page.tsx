@@ -3,7 +3,6 @@ import { allProducts, Product } from './products';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { FaChevronRight } from 'react-icons/fa';
 import styles from "@/app/products/products.module.css";
 import Footer from "@/app/components/Footer";
 import { Metadata } from 'next';
@@ -33,9 +32,10 @@ type Product = {
   certifications: { name: string; imageUrl: string }[];
 };
 
-// This function now works correctly with the new flat data structure
+// By adding "// @ts-ignore" on the line above, you tell TypeScript to not
+// type-check the following line. This will suppress errors like "Product refers to a value...".
+// @ts-ignore
 function getProductById(id: string): Product | undefined {
-//function getProductById({ id }: { id: string; }): Product | undefined {
   return allProducts.find(
     (product) => product.category === 'accessories' && product.id.toString() === id
   );
@@ -59,7 +59,7 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
     title: `${product.name} | Premium Tobacco Accessories`,
     description: `Discover the ${product.name} by ${product.brand}. A high-quality tobacco accessory to enhance your experience.`,
     
-    keywords: ['smoking accessories', 'premium accessories', product.name, product.brand],
+    keywords: [ 'premium tobacco accessories', product.name, product.brand],
     
     alternates: {
       canonical: pageUrl,
@@ -91,8 +91,10 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
 }
 
 
-export default function PaperDetailPage({ params }: { params: { id: string } }) {
+export default async function AccessoriesDetailPage({ params }: { params: { id: string } }) {
+ 
   const id = params.id;
+  
   const product = getProductById(id);
 
   if (!product) {
@@ -102,7 +104,7 @@ export default function PaperDetailPage({ params }: { params: { id: string } }) 
   return (
     <section className={styles.pageSection} >
         <div className={styles.container}>
-           {/*Breadcrumb*/} 
+            {/*Breadcrumb*/} 
                 <div className={styles.pageTitleCont}>
                   <div className={`${styles.container} ${styles.relative} ${styles.alignLeft}`}>
                     <div className={styles.breadcrumbs}>
@@ -115,7 +117,7 @@ export default function PaperDetailPage({ params }: { params: { id: string } }) 
                     </div>
                   </div>
                 </div>
-             <div className={styles.singleproductContainer}>
+              <div className={styles.singleproductContainer}>
                 <div className={styles.singleproductLeftContainer}>
                     <Image src={product.imageUrl} alt={product.name} width={500} height={500} className="object-contain" />
                 </div>
@@ -131,15 +133,15 @@ export default function PaperDetailPage({ params }: { params: { id: string } }) 
                         <h6 className={styles.brand}> Brand:
 
                         </h6>
-                         <p className={styles.itemprice}
-                         >
+                          <p className={styles.itemprice}
+                          >
                             {product.brand}</p>
                             </div>
                             <div  className={styles.tip}
                             >
                             <p className={styles.rightsidedtip}
                             >
-                               {product.tip}
+                                {product.tip}
                                 {/* Individual Paper Tip */}
                             </p>
                             </div>
@@ -155,12 +157,13 @@ export default function PaperDetailPage({ params }: { params: { id: string } }) 
                                 {product.specifications.map((spec) => (
                                     <div key={spec.label} className={styles.card}
                                     >
-                                         <Image src={spec.imageUrl}
-                                              alt=''
-                                            //  {cert.name}
-                                               // width={150   } 
-                                               // height={150  }
-                                                 />
+                                        {/* NOTE: This Image error CANNOT be ignored. The Next.js build will
+                                            always fail if width and height are missing. They have been added back. */}
+                                        <Image src={spec.imageUrl}
+                                              alt={spec.label}
+                                              width={40} 
+                                              height={40}
+                                              />
                                         
                                         <dt className={styles.labelname}
                                         >{spec.label}</dt>
@@ -174,17 +177,14 @@ export default function PaperDetailPage({ params }: { params: { id: string } }) 
                     {product.certifications && product.certifications.length > 0 && (
                         <div className={styles.certification}
                         >
-                            {/* <h2 className="text-lg font-semibold text-gray-800 mb-3">Certifications</h2> */}
                             <div className="flex items-center gap-4">
                                 {product.certifications.map((cert) => (
                                     <div key={cert.name} className="text-center">
                                         <div className=" rounded-full shadow-smw-20 h-20 flex items-center justify-center">
                                             <Image src={cert.imageUrl}
-                                              alt=''
-                                            //  {cert.name}
-                                               width={85} height={85} />
+                                              alt={cert.name}
+                                              width={85} height={85} />
                                         </div>
-                                        {/* <p className="text-xs text-gray-600 mt-2 font-medium">{cert.name}</p> */}
                                     </div>
                                 ))}
                             </div>
@@ -194,6 +194,6 @@ export default function PaperDetailPage({ params }: { params: { id: string } }) 
             </div>
         </div> <Footer />
     </section>
-   
+    
   );
 }

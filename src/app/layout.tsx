@@ -12,6 +12,7 @@ const latoFont = Lato({
   display: 'swap'
 });
 export const metadata: Metadata = {
+ metadataBase: new URL('https://cagsgrp.com'), 
   title: 'CAGS | Rolling Papers, Cigarette Tubes & Shisha Tobacco Accessories',
   description: 'Discover CAGS, a global tobacco company with 40+ years of expertise. Premium rolling papers, cigarette tubes, waterpipe, and shisha tobacco distributed worldwide.',
   icons: {
@@ -19,13 +20,14 @@ export const metadata: Metadata = {
     shortcut: '/fav.png',   // optional
     apple: '/fav.png', // optional (for iOS)
   },
-};
+ };
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
-}>) {
+}>) 
+{
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={latoFont.className} suppressHydrationWarning>

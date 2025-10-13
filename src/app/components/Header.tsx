@@ -68,6 +68,7 @@ type Translations = {
 };
 
 export default function TranslatedHeader() {
+  <script src="https://analytics.ahrefs.com/analytics.js" data-key="H2CaOJViOWP0I+FgEIjBBg" async></script>
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -320,6 +321,7 @@ export default function TranslatedHeader() {
   };
 
   return (
+   
     <header className={`w-full mb-0 top-0 z-[1000] transition-shadow duration-300 ${isScrolled ? 'shadow-lg bg-white/95 backdrop-blur-sm' : 'bg-white'}`}>
        <div className="border-b border-black">
         <div className="container-fluid mx-auto px-4 sm:px-6 lg:px-8">

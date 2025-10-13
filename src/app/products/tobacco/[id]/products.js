@@ -8,7 +8,7 @@ export const allProducts = [
     "tip":"MYO",
     "naturalGum": "N/A",
     "description": "Watson Red MYO cigarette tobacco is designed with a gram weight of 50. The tobacco blend is an American Blend, delivering a strong and flavorful smoking experience. The tobacco is packed in Doypack Packaging, providing convenience and freshness. The number of pieces per mastercase can be customized according to the customer's requirements. Elevate your rolling experience with Watson MYO tobacco. ",
-    "imageUrl": "/products/tobacco/7c926eba441c4ab387484dbca7317b9d.png",
+    "imageUrl": "/products/images/000275.png",
     "detailUrl": "/tobacco/2",
     "specifications": [],
     "certifications": []
@@ -21,7 +21,7 @@ export const allProducts = [
     "tip":"MYO",
     "naturalGum": "N/A",
     "description": "Watson Red MYO cigarette tobacco is designed with a gram weight of 100. The tobacco blend is an American Blend, delivering a strong and flavorful smoking experience. The tobacco is packed in Doypack Packaging, providing convenience and freshness. The number of pieces per mastercase can be customized according to the customer's requirements. ",
-    "imageUrl": "/products/tobacco/ab333f45fbe64611a74e6920d31ee1ee.png",
+    "imageUrl": "/products/images/000276.png",
     "detailUrl": "/tobacco/3",
     "specifications": [],
     "certifications": []
@@ -34,7 +34,7 @@ export const allProducts = [
     "tip":"MYO",
     "naturalGum": "N/A",
     "description": "Watson Red MYO cigarette tobacco is designed with a gram weight of 200. The tobacco blend is an American Blend, delivering a strong and flavorful smoking experience. The tobacco is packed in Doypack Packaging, providing convenience and freshness. The number of pieces per mastercase can be customized according to the customer's requirements. ",
-    "imageUrl": "/products/tobacco/09600a6210344fc0a23c98e9c29df687.png",
+    "imageUrl": "/products/images/000277.png",
     "detailUrl": "/tobacco/4",
     "specifications": [],
     "certifications": []
@@ -47,7 +47,7 @@ export const allProducts = [
     "tip":"MYO",
     "naturalGum": "N/A",
     "description": "Watson Red MYO cigarette tobacco is designed with a gram weight of 1000. The tobacco blend is an American Blend, delivering a strong and flavorful smoking experience. The tobacco is packed in Doypack Packaging, providing convenience and freshness. The number of pieces per mastercase can be customized according to the customer's requirements. ",
-    "imageUrl": "/products/tobacco/fdeb57c5665244bc8c3012a53aee1d03.png",
+    "imageUrl": "/products/images/000278.png",
     "detailUrl": "/tobacco/5",
     "specifications": [],
     "certifications": []
@@ -60,7 +60,7 @@ export const allProducts = [
     "tip":"MYO",
     "naturalGum": "N/A",
     "description": "Watson Blue MYO cigarette tobacco is designed with a gram weight of 50. The tobacco blend is an American Blend, delivering a medium-strength and flavorful smoking experience. The tobacco is packed in Doypack Packaging, providing convenience and freshness. The number of pieces per mastercase can be customized according to the customer's requirements. ",
-    "imageUrl": "/products/tobacco/17dab4e256454a3c86de85448cc8819a.png",
+    "imageUrl": "/products/images/000279.png",
     "detailUrl": "/tobacco/6",
     "specifications": [],
     "certifications": []
@@ -73,7 +73,7 @@ export const allProducts = [
     "tip":"MYO",
     "naturalGum": "N/A",
     "description": "Watson MYO Blue cigarette tobacco is designed with a gram weight of 100. The tobacco blend is an American Blend, delivering a medium-strength and flavorful smoking experience. The tobacco is packed in Doypack Packaging, providing convenience and freshness. The number of pieces per mastercase can be customized according to the customer's requirements. ",
-    "imageUrl": "/products/tobacco/1d1637a5615e4bfba7f2c9106e4fb587.png",
+    "imageUrl": "/products/images/000280.png",
     "detailUrl": "/tobacco/7",
     "specifications": [],
     "certifications": []
@@ -86,7 +86,7 @@ export const allProducts = [
     "tip":"MYO",
     "naturalGum": "N/A",
     "description": "Watson MYO Blue cigarette tobacco is designed with a gram weight of 200. The tobacco blend is an American Blend, delivering a medium-strength and flavorful smoking experience. The tobacco is packed in Doypack Packaging, providing convenience and freshness. The number of pieces per mastercase can be customized according to the customer's requirements. ",
-    "imageUrl": "/products/tobacco/1e1c60b25f6c4fc59391cb1afe1fc0d8.png",
+    "imageUrl": '/products/images/000281.png',
     "detailUrl": "/tobacco/8",
     "specifications": [],
     "certifications": []
@@ -99,7 +99,7 @@ export const allProducts = [
     "tip":"MYO",
     "naturalGum": "N/A",
     "description": "Watson MYO Blue cigarette tobacco is designed with a gram weight of 1000. The tobacco blend is an American Blend, delivering a medium-strength and flavorful smoking experience. The tobacco is packed in Doypack Packaging, providing convenience and freshness. The number of pieces per mastercase can be customized according to the customer's requirements. ",
-    "imageUrl": "/products/tobacco/5213d17924d348179aebfd744e63d64f.png",
+    "imageUrl": "/products/images/000282.png",
     "detailUrl": "/tobacco/9",
     "specifications": [],
     "certifications": []
@@ -112,7 +112,7 @@ export const allProducts = [
     "tip":"MYO",
     "naturalGum": "N/A",
     "description": "Watson MYO Gray cigarette tobacco is designed with a gram weight of 50. The tobacco blend is an American Blend, delivering a soft and flavorful smoking experience. The tobacco is packed in Doypack Packaging, providing convenience and freshness. The number of pieces per mastercase can be customized according to the customer's requirements. ",
-    "imageUrl": "/products/tobacco/4ae2f81979514e18af6433f4d96bed5c.png",
+    "imageUrl": "products/images/000283.png",
     "detailUrl": "/tobacco/10",
     "specifications": [],
     "certifications": []
@@ -125,7 +125,7 @@ export const allProducts = [
     "tip":"MYO",
     "naturalGum": "N/A",
     "description": "Watson MYO Gray cigarette tobacco is designed with a gram weight of 100. The tobacco blend is an American Blend, delivering a soft and flavorful smoking experience. The tobacco is packed in Doypack Packaging, providing convenience and freshness. The number of pieces per mastercase can be customized according to the customer's requirements. ",
-    "imageUrl": "/products/tobacco/473902a91bba46a4aa65e24403f5d0f1.png",
+    "imageUrl": "/products/images/000284.png",
     "detailUrl": "/tobacco/11",
     "specifications": [],
     "certifications": []
@@ -138,7 +138,7 @@ export const allProducts = [
     "tip":"MYO",
     "naturalGum": "N/A",
     "description": "Watson MYO Gray cigarette tobacco is designed with a gram weight of 200. The tobacco blend is an American Blend, delivering a soft and flavorful smoking experience. The tobacco is packed in Doypack Packaging, providing convenience and freshness. The number of pieces per mastercase can be customized according to the customer's requirements. ",
-    "imageUrl": "/products/tobacco/5acc4d8a99bc4455aec7f6184abb97ae.png",
+    "imageUrl": "/products/images/000285.png",
     "detailUrl": "/tobacco/12",
     "specifications": [],
     "certifications": []
@@ -151,7 +151,7 @@ export const allProducts = [
     "tip":"MYO",
     "naturalGum": "N/A",
     "description": "Watson MYO Gray cigarette tobacco is designed with a gram weight of 1000. The tobacco blend is an American Blend, delivering a soft and flavorful smoking experience. The tobacco is packed in Doypack Packaging, providing convenience and freshness. The number of pieces per mastercase can be customized according to the customer's requirements. ",
-    "imageUrl": "/products/tobacco/503292a9122e45a8a37e592415933ad7.png",
+    "imageUrl": "/products/images/000286.png",
     "detailUrl": "/tobacco/13",
     "specifications": [],
     "certifications": []
@@ -164,7 +164,7 @@ export const allProducts = [
     "tip":"RYO",
     "naturalGum": "N/A",
     "description": "Watson RYO tobacco is available in a 25g pouch. It features a rich and flavorful American Blend. The packaging is a convenient pouch with a zip closure. The number of pieces per packaging can be customized and is available upon request. ",
-    "imageUrl": "/products/tobacco/2bbcd0cd96ba4ee59b156f6478850b15.png",
+    "imageUrl": "/products/images/000287.png",
     "detailUrl": "/tobacco/14",
     "specifications": [],
     "certifications": []
@@ -177,7 +177,7 @@ export const allProducts = [
     "tip":"RYO",
     "naturalGum": "N/A",
     "description": "Watson RYO tobacco is available in a 25g pouch. It features a smooth and flavorful American Blend in a vibrant blue color. The packaging is a convenient pouch with a zip closure. The number of pieces per packaging can be customized and is available upon request. ",
-    "imageUrl": "/products/tobacco/b57f59066c4845e2a563869d0fe4c66d.png",
+    "imageUrl": "/products/images/000288.png",
     "detailUrl": "/tobacco/15",
     "specifications": [],
     "certifications": []
@@ -190,7 +190,7 @@ export const allProducts = [
     "tip":"RYO",
     "naturalGum": "N/A",
     "description": "Watson RYO tobacco is available in a 25g pouch. It features a smooth and flavorful American Blend in a sophisticated gray color. The packaging is a convenient pouch with a zip closure. The number of pieces per packaging can be customized and is available upon request. ",
-    "imageUrl": "/products/tobacco/5b0a26426ef243dfb77bdc2cf9b58e66.png",
+    "imageUrl": "products/images/000289.png",
     "detailUrl": "/tobacco/16",
     "specifications": [],
     "certifications": []
@@ -203,7 +203,7 @@ export const allProducts = [
     "tip":"RYO",
     "naturalGum": "N/A",
     "description": "Watson RYO tobacco is available in a 25g pouch. It features a smooth and flavorful American Blend in a vibrant yellow color. The packaging is a convenient pouch with a zip closure. The number of pieces per packaging can be customized and is available upon request.",
-    "imageUrl": "/products/tobacco/a9527294f2f44ea2bd1f85f83104df61.png",
+    "imageUrl": "/products/images/000290.png",
     "detailUrl": "/tobacco/17",
     "specifications": [],
     "certifications": []
@@ -216,7 +216,7 @@ export const allProducts = [
     "tip":"RYO",
     "naturalGum": "N/A",
     "description": "Watson RYO tobacco is available in a 25g pouch. It features a smooth and flavorful American Blend in a sophisticated beige color. The packaging is a convenient pouch with a zip closure. The number of pieces per packaging can be customized and is available upon request. ",
-    "imageUrl": "/products/tobacco/1d37419170a941e4bd25da16678614d1.png",
+    "imageUrl": "/products/images/000291.png",
     "detailUrl": "/tobacco/18",
     "specifications": [],
     "certifications": []
@@ -229,7 +229,7 @@ export const allProducts = [
     "tip":"RYO",
     "naturalGum": "N/A",
     "description": "Watson RYO tobacco is available in a 25g pouch. It features a smooth and flavorful American Blend in an attractive green color. The packaging is a convenient pouch with a zip closure. The number of pieces per packaging can be customized and is available upon request. ",
-    "imageUrl": "/products/tobacco/aff2cc68e67745f18b941c3cf33a5a76.png",
+    "imageUrl": "/products/images/000292.png",
     "detailUrl": "/tobacco/19",
     "specifications": [],
     "certifications": []
@@ -242,7 +242,7 @@ export const allProducts = [
     "tip":"RYO",
     "naturalGum": "N/A",
     "description": "Watson RYO tobacco is available in a 25g pouch. It features a smooth and flavorful American Blend in an attractive white color. The packaging is a convenient pouch with a zip closure. The number of pieces per packaging can be customized and is available upon request.",
-    "imageUrl": "/products/tobacco/21e60afcef6b4047a2e32f9ad377b32c.png",
+    "imageUrl": "/products/images/000293.png",
     "detailUrl": "/tobacco/20",
     "specifications": [],
     "certifications": []
@@ -255,7 +255,7 @@ export const allProducts = [
     "tip":"RYO",
     "naturalGum": "N/A",
     "description": "Watson RYO tobacco is available in a 25g pouch. It features a smooth and flavorful American Blend in an elegant black color. The packaging is a convenient pouch with a zip closure. The number of pieces per packaging can be customized and is available upon request. ",
-    "imageUrl": "/products/tobacco/d035325ca0cd46dd89c0b03b7a3c7917.png",
+    "imageUrl": "/products/images/000294.png",
     "detailUrl": "/tobacco/21",
     "specifications": [],
     "certifications": []
@@ -268,7 +268,7 @@ export const allProducts = [
     "tip":"RYO",
     "naturalGum": "N/A",
     "description": "Watson RYO tobacco is available in a 25g pouch. It features a unique Semi Oriental blend in a dark blue color, offering a distinct and flavorful smoking experience. The packaging is a convenient pouch with a zip closure. The number of pieces per packaging can be customized and is available upon request. ",
-    "imageUrl": "/products/tobacco/1e23e4c3cc57432791d3b44c9ab2bc97.png",
+    "imageUrl": "/products/images/000295.png",
     "detailUrl": "/tobacco/22",
     "specifications": [],
     "certifications": []
@@ -281,7 +281,7 @@ export const allProducts = [
     "tip":"RYO",
     "naturalGum": "N/A",
     "description": "Watson RYO tobacco is available in a 50g pouch. It features a classic American Blend in a rich red color, offering a satisfying and flavorful smoking experience. The packaging is a convenient pouch with a zip closure. The number of pieces per packaging can be customized and is available upon request. ",
-    "imageUrl": "/products/tobacco/b737bcec73ff4c1691939ceb4644ebff.png",
+    "imageUrl": "/products/images/000296.png",
     "detailUrl": "/tobacco/23",
     "specifications": [],
     "certifications": []
@@ -294,7 +294,7 @@ export const allProducts = [
     "tip":"RYO",
     "naturalGum": "N/A",
     "description": "Watson RYO tobacco is available in a 50g pouch. It features a smooth and flavorful American Blend in a refreshing blue color. The packaging is a convenient pouch with a zip closure. The number of pieces per packaging can be customized and is available upon request.",
-    "imageUrl": "/products/tobacco/77452c7a001444f4a2f289859a6bb2f0.png",
+    "imageUrl": "/products/images/000297.png",
     "detailUrl": "/tobacco/24",
     "specifications": [],
     "certifications": []
@@ -307,7 +307,7 @@ export const allProducts = [
     "tip":"RYO",
     "naturalGum": "N/A",
     "description": "Watson RYO tobacco is available in a 50g pouch. It features a smooth and flavorful American Blend in an elegant gray color. The packaging is a convenient pouch with a zip closure. The number of pieces per packaging can be customized and is available upon request. ",
-    "imageUrl": "/products/tobacco/bcc9e27deb7546ffa191f22f634c0607.png",
+    "imageUrl": "/products/images/000298.png",
     "detailUrl": "/tobacco/25",
     "specifications": [],
     "certifications": []
@@ -320,7 +320,7 @@ export const allProducts = [
     "tip":"RYO",
     "naturalGum": "N/A",
     "description": "Watson RYO tobacco is available in a 50g pouch. It features a smooth and flavorful American Blend in a vibrant yellow color. The packaging is a convenient pouch with a zip closure. The number of pieces per packaging can be customized and is available upon request. ",
-    "imageUrl": "/products/tobacco/5f6ce8f273ca449c9a9f65db3512c10b.png",
+    "imageUrl": "/products/images/000299.png",
     "detailUrl": "/tobacco/26",
     "specifications": [],
     "certifications": []
@@ -333,7 +333,7 @@ export const allProducts = [
     "tip":"RYO",
     "naturalGum": "N/A",
     "description": "Watson RYO tobacco is available in a 50g pouch. It features a smooth and flavorful American Blend in a sophisticated beige color. The packaging is a convenient pouch with a zip closure. The number of pieces per packaging can be customized and is available upon request.",
-    "imageUrl": "/products/tobacco/fbf2339428c0478e9e067c7caa8f4cb9.png",
+    "imageUrl": "/products/images/000300.png",
     "detailUrl": "/tobacco/27",
     "specifications": [],
     "certifications": []
@@ -346,7 +346,7 @@ export const allProducts = [
     "tip":"RYO",
     "naturalGum": "N/A",
     "description": "Watson RYO tobacco is available in a 50g pouch. It features a smooth and flavorful American Blend in an enticing green color. The packaging is a convenient pouch with a zip closure. The number of pieces per packaging can be customized and is available upon request. ",
-    "imageUrl": "/products/tobacco/cab15279db034e2e82f90d7eb36f4447.png",
+    "imageUrl": "/products/images/000301.png",
     "detailUrl": "/tobacco/28",
     "specifications": [],
     "certifications": []
@@ -359,7 +359,7 @@ export const allProducts = [
     "tip":"RYO",
     "naturalGum": "N/A",
     "description": "Watson RYO tobacco is available in a 50g pouch. It features a smooth and flavorful American Blend in a clean and classic white color. The packaging is a convenient pouch with a zip closure. The number of pieces per packaging can be customized and is available upon request. ",
-    "imageUrl": "/products/tobacco/87d0789a4c2244579e32000a642dfb30.png",
+    "imageUrl": "/products/images/000302.png",
     "detailUrl": "/tobacco/29",
     "specifications": [],
     "certifications": []
@@ -372,7 +372,7 @@ export const allProducts = [
     "tip":"RYO",
     "naturalGum": "N/A",
     "description": "Watson RYO tobacco is available in a 50g pouch. It features a rich and flavorful American Blend in a sleek and bold black color. The packaging is a convenient pouch with a zip closure. The number of pieces per packaging can be customized and is available upon request.",
-    "imageUrl": "/products/tobacco/6bba2df290cc4c778f65e4fdff9743a5.png",
+    "imageUrl": "/products/images/000303.png",
     "detailUrl": "/tobacco/30",
     "specifications": [],
     "certifications": []
@@ -385,7 +385,7 @@ export const allProducts = [
     "tip":"RYO",
     "naturalGum": "N/A",
     "description": "Watson RYO tobacco is available in a 50g pouch. It features a unique and distinctive Semi Oriental blend in a deep and captivating dark blue color. The packaging is a convenient pouch with a zip closure. The number of pieces per packaging can be customized and is available upon request. ",
-    "imageUrl": "/products/tobacco/3e368dc00bc240f6b41f68b2fae43a9f.png",
+    "imageUrl": "/products/images/000304.png",
     "detailUrl": "/tobacco/31",
     "specifications": [],
     "certifications": []
