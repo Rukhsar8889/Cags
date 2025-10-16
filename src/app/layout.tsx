@@ -30,6 +30,18 @@ export default function RootLayout({
 {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+{/*<!-- Google tag (gtag.js) -->*/}
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WW96XFSD2F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ 
+  (window as any).dataLayer.push(arguments)
+}
+  gtag('js', new Date());
+  gtag('config', 'G-WW96XFSD2F');
+</script>
+      </head>
       <body className={latoFont.className} suppressHydrationWarning>
         <LanguageProvider>   {/* ✅ wrap here */}
           <ClientLayout>
