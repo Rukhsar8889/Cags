@@ -6,8 +6,6 @@ import Image from 'next/image';
 import Breadcrumb from './Breadcrumb';
 import styles from '../products.module.css';
 import Footer from '@/app/components/Footer';
-
-// Type definitions and product data remain here
 type AccessoryProduct = {
   id: number;
   brand: string;
