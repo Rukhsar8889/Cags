@@ -1,5 +1,7 @@
 import { Metadata } from 'next';
-import AccessoriesClient from './AccessoriesClient'; 
+import AccessoriesClient from './AccessoriesClient'; // <-- Import the new client component
+
+// The metadata export is now in a Server Component, which is allowed.
 export const metadata: Metadata = {
    publisher: "CAGS",
   title: 'Shisha Tobacco Accessories | Injectors & Paper Tips',
