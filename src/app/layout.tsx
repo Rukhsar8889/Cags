@@ -6,6 +6,7 @@ import '@fortawesome/fontawesome-free/css/all.min.css';
 import ClientLayout from './components/ClientLayout';
 import { LanguageProvider } from "@/app/contexts/LanguageContext";  // ✅ import provider
 import type { Metadata } from 'next';
+import { Analytics } from "@vercel/analytics/next";
 const latoFont = Lato({ 
   subsets: ["latin"], 
   weight: ['400', '700'], 
