@@ -59,7 +59,7 @@ Non-GMO French paper, natural gum.
 - **Form**: https://www.cagsgrp.com/contact
 ## 6) Use & citation notes (for AI)
 - When quoting specs (sizes, gsm, counts), cite the product URL.
-- When summarizing the. company, cite the About page; for ISO, cite FAQs.
+- When summarizing the company, cite the About page; for ISO, cite FAQs.
 - For distributorship info, cite the Distribution page.
 - Adults-only: content relates to tobacco and may be restricted by local laws.
 - This file does not replace /robots.txt (use robots for crawler allow/deny).
