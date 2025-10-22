@@ -334,12 +334,12 @@ const ContactPage = () => {
     // MODIFICATION 3: Update hidden fields for the new email template
     submissionData.append('_subject', 'Query submitted from Contact Us page');
     submissionData.append('_template', 'table');
-    submissionData.append('_cc', 'info@cagstobacco.com,webcagstobacco@gmail.com');
+    submissionData.append('_cc', 'info@cagstobacco.com');
     // Access the email using the new key
     submissionData.append('_replyto', formData['Email']);
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/sales@cagstobacco.com', {
+      const response = await fetch('https://formsubmit.co/ajax/webcagstobacco@gmail.com', {
         method: 'POST',
         body: submissionData,
         headers: {
