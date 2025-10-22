@@ -14,7 +14,7 @@ const FAQsData = [
   },
   {
     question: "What brands and products does CAGS offer?",
-    answer: "CAGS offers a wide range of brands and products in the tobacco industry, including rolling tobacco, flat booklets, cigarette tubes, interleaving rolling papers, waterpipe tobacco, and more. Please visit our Brands and Products pages for more information."
+    answer: "CAGS offers a wide range of brands and products in the <a href='https://wtprocessandmachinery.com/'>tobacco</a> industry, including rolling tobacco, flat booklets, cigarette tubes, interleaving rolling papers, waterpipe tobacco, and more. Please visit <a href='https://www.hausistanbul.com/?p=10794'>our Brands</a> and Products pages for more information."
   },
   {
     question: "Are your products locally produced?",

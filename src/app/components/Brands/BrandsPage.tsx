@@ -151,12 +151,12 @@ const BrandsPage = () => {
                 <div className={styles.title}>
                   <h1>
                     CAGS:<br />
-                    <span className={styles.fontLight}>The best tobacco brand for you</span>
+                    <span className={styles.fontLight}>The best <a href='https://wtprocessandmachinery.com/'>tobacco</a> brand for you</span>
                   </h1>
                 </div>
                 <div className={styles.lineSeparator}></div>
                 <p className={styles.description}>
-                  Our brand lineup boasts a rich history featuring renowned brands such as CRP®, SIR BADGER®, WATSON®, YOUNG MASTER®, 10BAK®, IMPRT®, ALLS®, and many others. With over four decades in the industry, our legacy is marked by innovation, outstanding product quality, and an enduring bond with our customers. Spanning 33 countries, our influence is strengthened by our variety of registered trademarks and esteemed brands that have won the hearts of global followers.
+                  <a href='https://www.hausistanbul.com/?p=10794'>Our brand</a> lineup boasts a rich history featuring renowned brands such as CRP®, SIR BADGER®, WATSON®, YOUNG MASTER®, 10BAK®, IMPRT®, ALLS®, and many others. With over four decades in the industry, our legacy is marked by innovation, outstanding product quality, and an enduring bond with our customers. Spanning 33 countries, our influence is strengthened by our variety of registered trademarks and esteemed brands that have won the hearts of global followers.
                 </p>
               </div>
             </div>

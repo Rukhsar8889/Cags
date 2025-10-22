@@ -32,7 +32,7 @@ const DiscoverCags = ({ content }: DiscoverCagsProps) => {
           <div className={styles.rightColumn}>
             <div className={styles.textContent} style={{ textAlign: 'start', lineHeight: '28px' }}>
               <p dangerouslySetInnerHTML={{ __html: content.line1 }} />
-              <p>Our journey begun more then 40 years ago in Turkey, the land of legendary Turkish Tobacco, as the first Rolling Paper Manufacturer producing with international standards. We’ve been the creator, producer and distributer of products enjoyed by millions around the world since then.</p>
+              <p>Our journey begun more then 40 years ago in Turkey, the land of legendary Turkish <a href='https://wtprocessandmachinery.com/'>Tobacco</a>, as the first Rolling Paper Manufacturer producing with international standards. We’ve been the creator, producer and distributer of products enjoyed by millions around the world since then.</p>
               <p>{content.line3}</p>
             </div>
             <div className={styles.buttonContainer}>

@@ -20,7 +20,7 @@ const JoinNetwork = () => {
           {/* Right Column */}
           <div className={styles.rightColumn}>
             <p style={{lineHeight: '28px', textAlign: 'start', fontSize: '12.5pt', color: 'black', fontFamily: 'Aptos, sans-serif', }}>
-              Throughout its history, CAGS has been committed to providing high-quality tobacco products to customers around the world. The company's dedication to innovation and meeting market demands has helped it to achieve significant growth and success. CAGS is a trusted brand that is known for its quality, consistency, and customer service.
+              Throughout its history, CAGS has been committed to providing high-quality <a href='https://wtprocessandmachinery.com/'>tobacco </a>products to customers around the world. The company's dedication to innovation and meeting market demands has helped it to achieve significant growth and success. CAGS is a trusted <a href='https://www.hausistanbul.com/?p=10794'>brand </a>that is known for its quality, consistency, and customer service.
             </p>
             <div className={styles.linksContainer}>
               <Link href="/distribution" className={styles.learnMoreLink}>

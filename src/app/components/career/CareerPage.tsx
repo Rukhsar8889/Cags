@@ -37,7 +37,7 @@ const CareerPage = () => {
                 </div>
                 <div className={styles.lineSeparator}></div>
                 <p className={styles.description}>
-                  We are a renowned brand dedicated to delivering exceptional products and prioritizing customer satisfaction and perpetual quality. We are looking for talented individuals to join our team and help us continue our remarkable success.
+                  We are a <a href='https://www.hausistanbul.com/?p=10794'>renowned brand</a> dedicated to delivering exceptional products and prioritizing customer satisfaction and perpetual quality. We are looking for talented individuals to join our team and help us continue our remarkable success.
                 </p>
               </div>
             </div>
@@ -63,7 +63,7 @@ const CareerPage = () => {
            <div className={styles.closingBanner}>
               <h2 className={styles.h2}>There are currently no open positions.</h2>
               <p>As a CAGS employee, you will be part of a passionate and innovative workforce. You will have the opportunity to grow and develop your skills in a supportive and inclusive environment. We offer various career advancement opportunities and the resources you need to excel.</p>
-              <p>We believe in the power of development and innovation, constantly striving to be industry leaders. Join us on our journey to shape the future of the tobacco sector.</p>
+              <p>We believe in the power of development and innovation, constantly striving to be industry leaders. Join us on our journey to shape the future of the <a href='https://wtprocessandmachinery.com/'>tobacco</a> sector.</p>
               <p>Explore our current openings and join CAGS today. Together, we can achieve remarkable milestones and create a successful future.</p>
            </div>
          </div>

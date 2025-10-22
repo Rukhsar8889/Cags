@@ -110,7 +110,7 @@ const EventsPage = () => {
                 </h1>
                 <div className={styles.lineSeparator}></div>
                 <p className={styles.description}>
-                  Stay tuned for details on upcoming events, industry conferences, and trade shows where you can connect with us, explore our latest creations, and immerse yourself in the world of CAGS. Whether you are a tobacco enthusiast, industry professional, or simply curious about our brand, the events we attend provide a platform to engage, learn, and experience the finest quality tobacco products.
+                  Stay tuned for details on upcoming events, industry conferences, and trade shows where you can connect with us, explore our latest creations, and immerse yourself in the world of CAGS. Whether you are a tobacco enthusiast, industry professional, or simply curious about <a href='https://www.hausistanbul.com/?p=10794'>our brand,</a> the events we attend provide a platform to engage, learn, and experience the finest quality tobacco products.
                 </p>
               </div>
             </div>
@@ -172,7 +172,7 @@ const EventsPage = () => {
         <div className={styles.container}>
           <div className={styles.closingBox}>
             <p>
-              Keep an eye out for more info about our upcoming meetups, presentations, and showcases. It's a chance to chat with us, see what we've been working on, and try out our top-notch tobacco products. Whether you're a long-time fan, someone in the business, or just interested in what we do, these events are a great place to chat, learn, and sample some of the best tobacco products around.
+              Keep an eye out for more info about our upcoming meetups, presentations, and showcases. It's a chance to chat with us, see what we've been working on, and try out our top-notch <a href='https://wtprocessandmachinery.com/'>tobacco</a> products. Whether you're a long-time fan, someone in the business, or just interested in what we do, these events are a great place to chat, learn, and sample some of the best tobacco products around.
             </p>
           </div>
         </div>

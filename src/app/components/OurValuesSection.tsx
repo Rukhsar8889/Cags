@@ -12,7 +12,7 @@ const featuresData = [
   {
     image: '/bulb.jpg',
     title: 'Our Vision',
-    description: 'To be the best and fastest growing producer of high-quality tobacco and tobacco related products while taking into account our overall responsibilities. Build joint, solid, and long-term value relationships with our customers/brand stakeholders.',
+    description: "To be the best and fastest growing producer of high-quality <a href='https://wtprocessandmachinery.com/'>tobacco</a> and tobacco related products while taking into account our overall responsibilities. Build joint, solid, and long-term value relationships with our customers/brand stakeholders.",
   },
   {
     image: '/cta.jpg',
