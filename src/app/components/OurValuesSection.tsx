@@ -1,8 +1,6 @@
 import React from 'react';
 import styles from './OurValuesSection.module.css';
 import '@fortawesome/fontawesome-free/css/all.min.css';
-
-// Features data using images
 const featuresData = [
   {
     image: '/gear.jpg',
@@ -12,7 +10,7 @@ const featuresData = [
   {
     image: '/bulb.jpg',
     title: 'Our Vision',
-    description: "To be the best and fastest growing producer of high-quality <a href='https://wtprocessandmachinery.com/'>tobacco</a> and tobacco related products while taking into account our overall responsibilities. Build joint, solid, and long-term value relationships with our customers/brand stakeholders.",
+    description: "To be the best and fastest growing producer of high-quality <a href='https://www.tabakcrimea.com/manufacturers/cags-tobacco'>tobacco</a> and tobacco related products while taking into account our overall responsibilities. Build joint, solid, and long-term value relationships with our customers/brand stakeholders.",
   },
   {
     image: '/cta.jpg',
@@ -35,7 +33,7 @@ const OurValuesSection = () => {
               </div>
               <div className={styles.contentBox}>
                 <h3 className={styles.titles}>{feature.title}</h3>
-                <p className={styles.desription}>{feature.description}</p>
+                <p className={styles.description} dangerouslySetInnerHTML={{ __html: feature.description }} />
               </div>
             </div>
           ))}

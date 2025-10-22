@@ -3,6 +3,7 @@ import Image from 'next/image';
 import React from 'react';
 import styles from './EventsPage.module.css';
 import { Metadata } from 'next';
+import Footer from '../components/Footer';
 export const metadata: Metadata = {
    publisher: "CAGS",
    keywords: [
@@ -69,7 +70,7 @@ const eventsData: Event[] = [
     name: 'TPE International',
     imageUrl: '/events/2d704fa0bb834c10ab22ad90a4c7b47c.png',
     eventUrl: 'https://totalproductexpo.com/',
-    description: 'Mark your calendars and join us at TPE in Las Vegas. Experience the passion, tradition, and exceptional craftsmanship of CAGS tobacco products. We look forward to welcoming you and sharing the joy of fine tobacco at this prestigious event.',
+    description: "Mark your calendars and join us at TPE in Las Vegas. Experience the passion, tradition, and exceptional craftsmanship of <a href='https://www.tabakcrimea.com/manufacturers/cags-tobacco'> CAGS tobacco</a> products. We look forward to welcoming you and sharing the joy of fine tobacco at this prestigious event.",
     details: ['31 Jan – 2 Feb 2023'],
   },
   {
@@ -150,7 +151,8 @@ const EventsPage = () => {
                 {/* Right Column: Event Details */}
                 <div className={styles.eventDetailsColumn}>
                   <h2 className={styles.eventTitle}>{event.name}</h2>
-                  <p className={styles.description}>{event.description}</p>
+                 {/* <p className={styles.description}>{event.description}</p>*/}
+                  <p className={styles.description} dangerouslySetInnerHTML={{ __html: event.description }}></p>
                   <div className={styles.eventMeta}>
                     {event.details.map((detail, i) => (
                       <React.Fragment key={i}>
@@ -177,6 +179,9 @@ const EventsPage = () => {
           </div>
         </div>
       </section>
+      <div>
+        <Footer />
+      </div>
     </>
   );
 };

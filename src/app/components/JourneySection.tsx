@@ -22,7 +22,7 @@ const JourneySection = () => {
             <span className={styles.fontLight}>Follow Our remarkable journey</span>
           </h2>
           <p className={styles.mb60}>
-            Discover CAGS, a family-owned tobacco brand with a rich heritage and a commitment to excellence. Experience our state-of-the-art facilities, innovation, and customer satisfaction. Join our journey in shaping the future of the tobacco industry with a trusted and preferred brand.
+            Discover CAGS, a family-owned <a href='https://wtprocessandmachinery.com/'>tobacco</a> <a href='https://www.hausistanbul.com/?p=10794'>brand</a> with a rich heritage and a commitment to excellence. Experience our state-of-the-art facilities, innovation, and customer satisfaction. Join our journey in shaping the future of the tobacco industry with a trusted and preferred brand.
           </p>
         </div>
       </div>

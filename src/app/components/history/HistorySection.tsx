@@ -17,7 +17,7 @@ const HistorySection = () => {
               </h1>
               <div className={styles.line}></div>
               <p>
-                At CAGS, we take pride in being a prominent worldwide tobacco brand with a captivating legacy. Since our establishment in 1982, we have accomplished remarkable milestones that have played a pivotal role in shaping our distinguished brand standing today.
+                At CAGS, we take pride in being a prominent worldwide <a href='https://wtprocessandmachinery.com/'>tobacco</a> <a href='https://www.hausistanbul.com/?p=10794'>brand</a> with a captivating legacy. Since our establishment in 1982, we have accomplished remarkable milestones that have played a pivotal role in shaping our distinguished brand standing today.
               </p>
             </div>
           </div>
