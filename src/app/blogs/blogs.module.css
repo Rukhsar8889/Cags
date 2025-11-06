@@ -318,3 +318,178 @@
     max-height: 250px;
   }
 }
+
+
+
+/* app/blogs.module.css */
+
+/* --- Base & Container --- */
+.singlepostContainer {
+  width: 100%;
+  max-width: 1050px; /* Max width for readability on desktops */
+  margin: 0 auto; /* Center the container */
+  padding: 1.5rem 1rem; /* Padding for mobile */
+  background-color: #ffffff;
+  box-sizing: border-box;
+}
+
+/* --- Header --- */
+.singlepostHeader {
+  margin-bottom: 2rem;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 1.5rem;
+}
+
+.singlepostImage {
+  width: 100%;
+  height: auto; /* Maintain aspect ratio */
+  max-height: 450px; /* Max height for large images */
+  object-fit: cover; /* Prevents image stretching */
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+/*H1*/
+.singlepostTitle {
+  font-size: 1.8rem; /* 36px for mobile */
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 0.5rem 0;
+  color: #111827;
+}
+/*H1*/
+.postDate {
+  font-size: 0.9rem; /* 14.4px */
+  color: #6b7280;
+  margin: 0;
+}
+
+/* --- Main Content & Typography --- */
+.singlepostContent {
+  font-size: 1.125rem; /* 18px */
+  line-height: 1.7;
+  color: #374151;
+  margin-bottom: 2rem;
+}
+
+.singlepostParagraph {
+  font-size: 1.1rem; /* 17.6px */
+  line-height: 1.75;
+  color: #374151;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+/* --- Headings Hierarchy (Mobile-First) --- */
+.singlepostSecondHeading { /* h2 */
+  font-size: 1.8rem; /* 28.8px */
+  font-weight: 600;
+  margin-top: 2.5rem;
+  margin-bottom: 1.25rem;
+  color: #111827;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.5rem;
+}
+
+.singlepostThirdHeading { /* h3 */
+  font-size: 1.5rem; /* 24px */
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: #1f2937;
+}
+
+.singlepostFourthHeading { /* h4 */
+  font-size: 1.25rem; /* 20px */
+  font-weight: 600;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  color: #374151;
+}
+
+.singlepostFifthHeading { /* h5 */
+  font-size: 1.1rem; /* 17.6px */
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #4b5563;
+}
+
+.singlepostSixthHeading { /* h6 */
+  font-size: 1rem; /* 16px */
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* --- Footer & Keywords --- */
+.singlepostFooter {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid #eee;
+}
+
+.singlepostFooter strong {
+  font-size: 1.1rem;
+  color: #111827;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.keywords {
+  display: flex;
+  flex-wrap: wrap; /* Allows keywords to wrap to the next line */
+  gap: 0.75rem; /* Spacing between keywords */
+}
+
+.keyword {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem; /* 14px */
+  background-color: #f3f4f6;
+  color: #4b5563;
+  border-radius: 20px;
+  text-decoration: none;
+}
+
+/* --- 💻 Responsive Breakpoints (Tablet & Desktop) --- */
+
+/* Medium screens (tablets) */
+@media (min-width: 768px) {
+  .singlepostContainer {
+    padding: 2rem 1.5rem;
+  }
+
+  .singlepostTitle {
+    font-size: 2.75rem; /* 44px */
+  }
+
+  .singlepostSecondHeading {
+    font-size: 2rem; /* 32px */
+  }
+
+  .singlepostThirdHeading {
+    font-size: 1.75rem; /* 28px */
+  }
+}
+
+/* Large screens (desktops) */
+@media (min-width: 1024px) {
+  .singlepostContainer {
+    padding: 3rem 2rem;
+  }
+  
+  .singlepostTitle {
+    font-size: 3.25rem; /* 52px */
+  }
+
+  .singlepostContent {
+     font-size: 1.2rem; /* 19.2px */
+  }
+
+  .singlepostParagraph {
+     font-size: 1.15rem; /* 18.4px */
+  }
+}

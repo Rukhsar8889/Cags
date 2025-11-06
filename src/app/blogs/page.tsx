@@ -2,42 +2,43 @@ import Link from 'next/link';
 import Image from 'next/image';
 import styles from './blogs.module.css';
 import Footer from '../components/Footer';
+import posts from '@/app/blogs/[slug]/data/blogPosts.json';
 
-async function getBlogPosts() {
-  // In a real app, this would fetch from your API or CMS
-  return [
-    {
-      id: '1',
-      slug: 'nextjs-intro',
-      title: 'Getting Started with Next.js',
-      excerpt: 'Learn the basics of Next.js and how it can improve your React applications.',
-      date: '2023-06-15',
-      image: '/placeholder-blog1.jpg',
-      category: 'Development',
-      readTime: '5 min read'
-    },
-    {
-      id: '2',
-      slug: 'react-performance',
-      title: 'Optimizing React Performance',
-      excerpt: 'Key techniques to make your React applications faster and more efficient.',
-      date: '2023-05-22',
-      image: '/placeholder-blog2.jpg',
-      category: 'Performance',
-      readTime: '7 min read'
-    },
-    {
-      id: '3',
-      slug: 'css-modern',
-      title: 'Modern CSS Techniques',
-      excerpt: 'Explore the latest CSS features that can simplify your styling workflow.',
-      date: '2023-04-10',
-      image: '/placeholder-blog3.jpg',
-      category: 'CSS',
-      readTime: '4 min read'
-    },
-  ];
+// Define the type for the blog post data, resolving the 'excerpt' and 'readTime' errors
+type Post = {
+  id: string;
+  slug: string;
+  title: string;
+  image: string;
+  category: string;
+  content: string;
+  excerpt: string; // Added to resolve TypeScript error 2339
+  keywords: string[];
+  published: boolean;
+  date: string;
+  readTime: string; // Added to resolve TypeScript error 2339
+};
+
+// Function to fetch and process blog posts
+// Explicitly define return type as Promise<Post[]>
+async function getBlogPosts(): Promise<Post[]> {
+  // Use 'Post[]' type assertion for safety
+  const allPosts = posts as Post[];
+
+  // 1. Filter only published posts
+  const publishedPosts = allPosts.filter(post => post.published);
+
+  // 2. Sort posts by date, newest first
+  publishedPosts.sort((a, b) => {
+    // Convert date strings to timestamps for comparison
+    const dateA = new Date(a.date).getTime();
+    const dateB = new Date(b.date).getTime();
+    return dateB - dateA; // Newest first
+  });
+  
+  return publishedPosts;
 }
+
 
 export default async function BlogPage() {
   const posts = await getBlogPosts();
@@ -63,7 +64,7 @@ export default async function BlogPage() {
                   fill
                   className={styles.image}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  priority={post.id === '1'}
+                  priority={post.id === '1'} // Prioritize loading the first post's image
                 />
               </div>
               <div className={styles.cardContent}>

@@ -1,36 +1,42 @@
 [
   {
     "id": "1",
-    "slug": "nextjs-intro",
-    "title": "Getting Started with Next.js",
+    "slug": "What-to-Look-for-in-High-Quality-Cigarette-Tubes",
+    "title": "A Distributor's Guide: What to Look for in High-Quality Cigarette Tubes",
     "image": "/placeholder-blog1.jpg",
-    "category": "Development",
-    "content": "Next.js is a React framework that enables server-side rendering and static site generation. It makes building SEO-friendly and scalable apps easy. This post covers the basics to help you get started quickly.",
-    "keywords": ["Next.js", "React", "SSR", "Static Site", "Routing"],
+    "category": "Cigarette Tubes",
+    "content": "High-quality cigarette tubes can transform your RYO experience. From premium paper and activated charcoal filters to overall build quality.",
+    "keywords": ["Cigarettes", "Cigarette Tubes", "Quality Cigarette Tube", "High-Quality Cigarette Tubes"],
     "published": true,
-    "date": "2023-06-15"
+    "date": "2025-11-03",
+    "contentFile": "What-to-Look-for-in-High-Quality-Cigarette-Tubes.json",
+    "Canonical": "https://www.cagsgrp.com/blogs/What-to-Look-for-in-High-Quality-Cigarette-Tubes"
   },
   {
     "id": "2",
-    "slug": "react-performance",
-    "title": "Optimizing React Performance",
-    "image": "/placeholder-blog2.jpg",
-    "category": "Development",
-    "content": "React apps can become slow if not optimized properly. Learn how to use memoization, lazy loading, and code splitting to make your apps faster and smoother for users.",
-    "keywords": ["React", "Performance", "Optimization", "Code Splitting"],
+    "keywords": ["Cigarette Roller Machine", "Perfect Cigarette", "Cigarette Tubes", "Roller Machine", "Use Roller Machine"],
     "published": true,
-    "date": "2023-05-22"
+    "date": "2025-11-01",
+    "slug": "How-to-Use-a-Roller-Machine-for-the-Perfect-Cigarette-Every-Time",
+    "title": "How to Use a Roller Machine for the Perfect Cigarette Every Time",
+    "image": "/placeholder-blog2.jpg",
+    "category": "Usage of Roller Machines",
+    "Canonical": "https://www.cagsgrp.com/blogs/How-to-Use-a-Roller-Machine-for-the-Perfect-Cigarette-Every-Time",
+      "content": "Using a cigarette roller machine is a game-changer for anyone who enjoys the cost savings and customization of Roll-Your-Own (RYO) Shisha." ,
+      "contentFile": "How-to-Use-a-Roller-Machine-for-the-Perfect-Cigarette-Every-Time.json"
   },
   {
      "id":"3",
-      "slug": "css-modern",
-      "title": "Modern CSS Techniques",
+      "slug": "How-Are-Custom-Rolling-Papers-Made",
+      "title": "From Concept to Creation: How Are Custom Rolling Papers Made?",
       "image": "/placeholder-blog3.jpg",
       "category": "Development",
-    "content": "React apps can become slow if not optimized properly. Learn how to use memoization, lazy loading, and code splitting to make your apps faster and smoother for users.",
-    "keywords": ["React", "Performance", "Optimization", "Code Splitting"],
+    "content": "How are custom rolling papers made? Learn the manufacturing process, from safely printing logos with food-grade inks to assembling the final booklet.",
+    "keywords": ["Rolling Papers", "Custom Rolling Paper", "Papers", "Roll papers Manufacturing"],
     "published": true,
-    "date": "2023-05-22"
+    "date": "2025-11-5",
+    "contentFile": "How-Are-Custom-Rolling-Papers-Made.json",
+    "Canonical": "https://www.cagsgrp.com/blogs/How-Are-Custom-Rolling-Papers-Made"
     }
   
 ]
