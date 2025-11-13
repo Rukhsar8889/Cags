@@ -18,16 +18,16 @@ const products = [
   },
   {
     title: 'CAGS',
-    subtitle: 'SHISHA TOBACCO',
+    subtitle: 'RYO/MYO TOBACCO',
     link: '/products/tobacco',
-    description: 'Premium shisha tobacco crafted for rich flavor and thick smoke. Available in diverse blends, perfect for B2B wholesale, duty free, and private label brands.',
+    description: 'Premium RYO/MYO tobacco crafted for rich flavor and thick smoke. Available in diverse blends, perfect for B2B wholesale, duty free, and private label brands.',
     productImg: '/tobacco.png',
   },
   {
     title: 'CAGS',
-    subtitle: 'WATERPIPE TOBACCO',
+    subtitle: 'SHISHA TOBACCO',
     link: 'http://www.my10bak.com/',
-    description: "Exquisite waterpipe tobacco, offered in a wide array of popular and exotic flavors, it's the ideal choice for B2B wholesale, duty-free markets, and private label brands.",
+    description: "Exquisite shisha tobacco, offered in a wide array of popular flavors, it's the ideal choice for B2B wholesale, duty-free markets, and private label brands.",
     productImg: '/waterpipetobacco.png',
     isExternal: true, // Mark this link as external
   },
