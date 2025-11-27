@@ -6,7 +6,12 @@
     "image": "/placeholder-blog1.jpg",
     "category": "Cigarette Tubes",
     "content": "High-quality cigarette tubes can transform your RYO experience. From premium paper and activated charcoal filters to overall build quality.",
-    "keywords": ["Cigarettes", "Cigarette Tubes", "Quality Cigarette Tube", "High-Quality Cigarette Tubes"],
+    "keywords": [
+      "Cigarettes",
+      "Cigarette Tubes",
+      "Quality Cigarette Tube",
+      "High-Quality Cigarette Tubes"
+    ],
     "published": true,
     "date": "2025-11-03",
     "contentFile": "What-to-Look-for-in-High-Quality-Cigarette-Tubes.json",
@@ -14,7 +19,13 @@
   },
   {
     "id": "2",
-    "keywords": ["Cigarette Roller Machine", "Perfect Cigarette", "Cigarette Tubes", "Roller Machine", "Use Roller Machine"],
+    "keywords": [
+      "Cigarette Roller Machine",
+      "Perfect Cigarette",
+      "Cigarette Tubes",
+      "Roller Machine",
+      "Use Roller Machine"
+    ],
     "published": true,
     "date": "2025-11-01",
     "slug": "How-to-Use-a-Roller-Machine-for-the-Perfect-Cigarette-Every-Time",
@@ -22,21 +33,64 @@
     "image": "/placeholder-blog2.jpg",
     "category": "Usage of Roller Machines",
     "Canonical": "https://www.cagsgrp.com/blogs/How-to-Use-a-Roller-Machine-for-the-Perfect-Cigarette-Every-Time",
-      "content": "Using a cigarette roller machine is a game-changer for anyone who enjoys the cost savings and customization of Roll-Your-Own (RYO) Shisha." ,
-      "contentFile": "How-to-Use-a-Roller-Machine-for-the-Perfect-Cigarette-Every-Time.json"
+    "content": "Using a cigarette roller machine is a game-changer for anyone who enjoys the cost savings and customization of Roll-Your-Own (RYO) Shisha.",
+    "contentFile": "How-to-Use-a-Roller-Machine-for-the-Perfect-Cigarette-Every-Time.json"
   },
   {
-     "id":"3",
-      "slug": "How-Are-Custom-Rolling-Papers-Made",
-      "title": "From Concept to Creation: How Are Custom Rolling Papers Made?",
-      "image": "/placeholder-blog3.jpg",
-      "category": "Development",
+    "id": "3",
+    "slug": "How-Are-Custom-Rolling-Papers-Made",
+    "title": "From Concept to Creation: How Are Custom Rolling Papers Made?",
+    "image": "/placeholder-blog3.jpg",
+    "category": "Development",
     "content": "How are custom rolling papers made? Learn the manufacturing process, from safely printing logos with food-grade inks to assembling the final booklet.",
-    "keywords": ["Rolling Papers", "Custom Rolling Paper", "Papers", "Roll papers Manufacturing"],
+    "keywords": [
+      "Rolling Papers",
+      "Custom Rolling Paper",
+      "Papers",
+      "Roll papers Manufacturing"
+    ],
     "published": true,
     "date": "2025-11-5",
     "contentFile": "How-Are-Custom-Rolling-Papers-Made.json",
     "Canonical": "https://www.cagsgrp.com/blogs/How-Are-Custom-Rolling-Papers-Made"
-    }
-  
+  },
+  {
+    "id": "4",
+    "slug": "top-5-best-brands-of-shisha-tobacco",
+    "title": "Top 5 Best Brands of Shisha Tobacco: The Ultimate Ranking",
+    "image": "/images/top-5-best-brands-of-shisha-tobacco.jpg",
+    "category": "General",
+    "content": "Choosing the right shisha tobacco can make or break your hookah session. Whether you are a lounge owner or a home enthusiast, the quality of the molasses, the cut of the leaf, and the accuracy of the flavor profile matter immensely.",
+    "keywords": [],
+    "published": true,
+    "date": "2025-11-7",
+    "contentFile": "top-5-best-brands-of-shisha-tobacco.json",
+    "Canonical": "https://www.cagsgrp.com/blogs/top-5-best-brands-of-shisha-tobacco"
+  },
+  {
+    "id": "5",
+    "slug": "cigarette-tubes-vs-rolling-papers-which-is-right-for-you",
+    "title": "Cigarette Tubes vs. Rolling Papers: Which Is Right for You?",
+    "image": "/images/cigarette-tubes-vs-rolling-papers-which-is-right-for-you.jpg",
+    "category": "General",
+    "content": "A comprehensive comparison of Cigarette Tubes vs. Rolling Papers. Discover which RYO method suits your lifestyle, budget, and smoking preferences.",
+    "keywords": [],
+    "published": true,
+    "date": "2025-11-12",
+    "contentFile": "cigarette-tubes-vs-rolling-papers-which-is-right-for-you.json",
+    "Canonical": "https://www.cagsgrp.com/blogs/cigarette-tubes-vs-rolling-papers-which-is-right-for-you"
+  },
+  {
+    "id": "6",
+    "slug": "benefits-of-filtered-cigarette-tubes",
+    "title": "The Top 5 Benefits of Using Filtered Cigarette Tubes",
+    "image": "/images/benefits-of-filtered-cigarette-tubes.jpg",
+    "category": "General",
+    "content": "Discover the top 5 benefits of using premium filtered cigarette tubes, from enhanced filtration and pure taste to structural rigidity for injectors.",
+    "keywords": [],
+    "published": true,
+    "date": "2025-11-21",
+    "contentFile": "benefits-of-filtered-cigarette-tubes.json",
+    "Canonical": "https://www.cagsgrp.com/blogs/benefits-of-filtered-cigarette-tubes"
+  }
 ]
