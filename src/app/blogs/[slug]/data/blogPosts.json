@@ -68,19 +68,6 @@
     "Canonical": "https://www.cagsgrp.com/blogs/top-5-best-brands-of-shisha-tobacco"
   },
   {
-    "id": "5",
-    "slug": "cigarette-tubes-vs-rolling-papers-which-is-right-for-you",
-    "title": "Cigarette Tubes vs. Rolling Papers: Which Is Right for You?",
-    "image": "/images/cigarette-tubes-vs-rolling-papers-which-is-right-for-you.jpg",
-    "category": "General",
-    "content": "A comprehensive comparison of Cigarette Tubes vs. Rolling Papers. Discover which RYO method suits your lifestyle, budget, and smoking preferences.",
-    "keywords": [],
-    "published": true,
-    "date": "2025-11-12",
-    "contentFile": "cigarette-tubes-vs-rolling-papers-which-is-right-for-you.json",
-    "Canonical": "https://www.cagsgrp.com/blogs/cigarette-tubes-vs-rolling-papers-which-is-right-for-you"
-  },
-  {
     "id": "6",
     "slug": "benefits-of-filtered-cigarette-tubes",
     "title": "The Top 5 Benefits of Using Filtered Cigarette Tubes",
@@ -92,5 +79,18 @@
     "date": "2025-11-21",
     "contentFile": "benefits-of-filtered-cigarette-tubes.json",
     "Canonical": "https://www.cagsgrp.com/blogs/benefits-of-filtered-cigarette-tubes"
+  },
+  {
+    "id": "7",
+    "slug": "cigarette-tubes-vs-rolling-papers-which-is-right-for-you",
+    "title": "Cigarette Tubes vs. Rolling Papers: Which Is Right for You?",
+    "image": "/images/cigarette-tubes-vs-rolling-papers-which-is-right-for-you.jpg",
+    "category": "General",
+    "content": "A comprehensive comparison of Cigarette Tubes vs. Rolling Papers. Discover which RYO method suits your lifestyle, budget, and smoking preferences.",
+    "keywords": [],
+    "published": true,
+    "date": "2025-11-27",
+    "contentFile": "cigarette-tubes-vs-rolling-papers-which-is-right-for-you.json",
+    "Canonical": "https://www.cagsgrp.com/blogs/cigarette-tubes-vs-rolling-papers-which-is-right-for-you"
   }
 ]

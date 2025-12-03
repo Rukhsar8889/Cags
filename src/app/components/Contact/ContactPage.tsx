@@ -339,7 +339,7 @@ const ContactPage = () => {
     submissionData.append('_replyto', formData['Email']);
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/sales@cagstobacco.com', {
+      const response = await fetch('https://formsubmit.co/ajax/satis@cagstobacco.com', {
         method: 'POST',
         body: submissionData,
         headers: {
