@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, FormEvent, ChangeEvent } from 'react';
-import Link from 'next/link';
-import styles from './ContactPage.module.css';
-import '@fortawesome/fontawesome-free/css/all.min.css';
-import FooterRu from '../FooterRu';
+import { useState, FormEvent, ChangeEvent } from "react";
+import Link from "next/link";
+import styles from "./ContactPage.module.css";
+import "@fortawesome/fontawesome-free/css/all.min.css";
+import FooterRu from "../FooterRu";
 
 const countries = [
   { value: "Afghanistan", label: "Afghanistan" },
@@ -36,7 +36,10 @@ const countries = [
   { value: "Bosnia and Herzegovina", label: "Bosnia and Herzegovina" },
   { value: "Botswana", label: "Botswana" },
   { value: "Brazil", label: "Brazil" },
-  { value: "British Indian Ocean Territory", label: "British Indian Ocean Territory" },
+  {
+    value: "British Indian Ocean Territory",
+    label: "British Indian Ocean Territory",
+  },
   { value: "British Virgin Islands", label: "British Virgin Islands" },
   { value: "Brunei", label: "Brunei" },
   { value: "Bulgaria", label: "Bulgaria" },
@@ -62,7 +65,10 @@ const countries = [
   { value: "Curacao", label: "Curacao" },
   { value: "Cyprus", label: "Cyprus" },
   { value: "Czech Republic", label: "Czech Republic" },
-  { value: "Democratic Republic of the Congo", label: "Democratic Republic of the Congo" },
+  {
+    value: "Democratic Republic of the Congo",
+    label: "Democratic Republic of the Congo",
+  },
   { value: "Denmark", label: "Denmark" },
   { value: "Djibouti", label: "Djibouti" },
   { value: "Dominica", label: "Dominica" },
@@ -163,7 +169,10 @@ const countries = [
   { value: "Nigeria", label: "Nigeria" },
   { value: "Niue", label: "Niue" },
   { value: "North Korea", label: "North Korea" },
-  { value: "Northern Mariana Islands", label: "Northern Mariana Islands" },
+  {
+    value: "Northern Mariana Islands",
+    label: "Northern Mariana Islands",
+  },
   { value: "Norway", label: "Norway" },
   { value: "Oman", label: "Oman" },
   { value: "Pakistan", label: "Pakistan" },
@@ -189,8 +198,14 @@ const countries = [
   { value: "Saint Kitts and Nevis", label: "Saint Kitts and Nevis" },
   { value: "Saint Lucia", label: "Saint Lucia" },
   { value: "Saint Martin", label: "Saint Martin" },
-  { value: "Saint Pierre and Miquelon", label: "Saint Pierre and Miquelon" },
-  { value: "Saint Vincent and the Grenadines", label: "Saint Vincent and the Grenadines" },
+  {
+    value: "Saint Pierre and Miquelon",
+    label: "Saint Pierre and Miquelon",
+  },
+  {
+    value: "Saint Vincent and the Grenadines",
+    label: "Saint Vincent and the Grenadines",
+  },
   { value: "Samoa", label: "Samoa" },
   { value: "San Marino", label: "San Marino" },
   { value: "Sao Tome and Principe", label: "Sao Tome and Principe" },
@@ -228,7 +243,10 @@ const countries = [
   { value: "Tunisia", label: "Tunisia" },
   { value: "Turkey", label: "Turkey" },
   { value: "Turkmenistan", label: "Turkmenistan" },
-  { value: "Turks and Caicos Islands", label: "Turks and Caicos Islands" },
+  {
+    value: "Turks and Caicos Islands",
+    label: "Turks and Caicos Islands",
+  },
   { value: "Tuvalu", label: "Tuvalu" },
   { value: "U.S. Virgin Islands", label: "U.S. Virgin Islands" },
   { value: "Uganda", label: "Uganda" },
@@ -251,125 +269,175 @@ const countries = [
 
 const contactInfoData = [
   {
-    icon: 'fas fa-map',
-    title: 'Адрес главного офиса',
-    details: 'Torun Center Garden Office A Blok No:46 Şişli–İstanbul',
+    icon: "fas fa-map",
+    title: "Адрес главного офиса",
+    details: "Torun Center Garden Office A Blok No:46 Şişli–İstanbul",
   },
   {
-    icon: 'fas fa-map',
-    title: 'Адрес завода',
-    details: 'Dindoğru Mahallesi, Pehlivanköy Yolu, Çimenlidere Mevkii, Bekler Küme Evleri No:1/11 Babaeski-Kırklareli',
+    icon: "fas fa-map",
+    title: "Адрес завода",
+    details:
+      "Dindoğru Mahallesi, Pehlivanköy Yolu, Çimenlidere Mevkii, Bekler Küme Evleri No:1/11 Babaeski-Kırklareli",
   },
   {
-    icon: 'fas fa-envelope',
-    title: 'Электронная почта',
+    icon: "fas fa-envelope",
+    title: "Электронная почта",
     details: <a href="mailto:info@cagstobacco.com">info@cagstobacco.com</a>,
   },
   {
-    icon: 'fas fa-mobile',
-    title: 'Позвоните нам',
+    icon: "fas fa-mobile",
+    title: "Позвоните нам",
     details: <a href="tel:+902129162727">+90 212 916 27 27</a>,
   },
 ];
 
-// Update interface to match English version for proper submission
-interface FormData {
-  'Полное имя': string;
-  'Город': string;
-  'Выберите страну': string;
-  'Район': string;
-  'Электронная почта': string;
-  'Телефон': string;
-  'Сообщение': string;
-  'Согласие': boolean;
+// Russian form shape
+interface FormDataRu {
+  "Полное имя": string;
+  "Город": string;
+  "Выберите страну": string;
+  "Район": string;
+  "Электронная почта": string;
+  "Телефон": string;
+  "Сообщение": string;
+  "Согласие": boolean;
 }
 
+// Map HTML input `name` → Russian keys used in state
+const keyMap: Record<string, keyof FormDataRu> = {
+  fullName: "Полное имя",
+  city: "Город",
+  country: "Выберите страну",
+  district: "Район",
+  email: "Электронная почта",
+  phone: "Телефон",
+  message: "Сообщение",
+  consent: "Согласие",
+};
+
 const ContactPageRu = () => {
-  // Update initial state to match the new interface
-  const [formData, setFormData] = useState<FormData>({
-    'Полное имя': '',
-    'Город': '',
-    'Выберите страну': '',
-    'Район': '',
-    'Электронная почта': '',
-    'Телефон': '',
-    'Сообщение': '',
-    'Согласие': false,
+  const [formData, setFormData] = useState<FormDataRu>({
+    "Полное имя": "",
+    "Город": "",
+    "Выберите страну": "",
+    "Район": "",
+    "Электронная почта": "",
+    "Телефон": "",
+    "Сообщение": "",
+    "Согласие": false,
   });
 
   const [status, setStatus] = useState({
     submitting: false,
     success: false,
-    error: '',
+    error: "",
   });
 
   const handleChange = (
     e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
     const { name, value, type } = e.target;
+    const mappedKey = keyMap[name];
 
-    if (type === 'checkbox') {
+    if (!mappedKey) return;
+
+    if (type === "checkbox") {
+      const input = e.target as HTMLInputElement;
       setFormData((prev) => ({
         ...prev,
-        [name]: (e.target as HTMLInputElement).checked,
+        [mappedKey]: input.checked,
       }));
     } else {
       setFormData((prev) => ({
         ...prev,
-        [name]: value,
+        [mappedKey]: value,
       }));
     }
   };
 
-  // Implement the actual submission logic from the English version
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setStatus({ submitting: true, success: false, error: '' });
+    setStatus({ submitting: true, success: false, error: "" });
 
+    // 1) Build FormSubmit data (EMAIL)
     const submissionData = new FormData();
-    // This uses the updated keys like 'Полное имя'
     Object.entries(formData).forEach(([key, value]) => {
       submissionData.append(key, String(value));
     });
 
-    // Add hidden fields for the email template
-    submissionData.append('_subject', 'Запрос со страницы "Свяжитесь с нами"');
-    submissionData.append('_template', 'table');
-    submissionData.append('_cc', 'info@cagstobacco.com');
-    submissionData.append('_replyto', formData['Электронная почта']);
+    submissionData.append(
+      "_subject",
+      'Запрос со страницы "Свяжитесь с нами" (Русский)'
+    );
+    submissionData.append("_template", "table");
+    submissionData.append("_cc", "info@cagstobacco.com");
+    submissionData.append("_replyto", formData["Электронная почта"]);
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/satis@cagstobacco.com', {
-        method: 'POST',
-        body: submissionData,
-        headers: {
-            'Accept': 'application/json'
+      // 2) Save in DB via your Next.js API
+      try {
+        const dbResponse = await fetch("/api/contact-us", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            fullName: formData["Полное имя"],
+            city: formData["Город"],
+            country: formData["Выберите страну"],
+            district: formData["Район"],
+            email: formData["Электронная почта"],
+            phone: formData["Телефон"],
+            message: formData["Сообщение"],
+            consent: formData["Согласие"],
+          }),
+        });
+
+        const dbResult = await dbResponse.json().catch(() => null);
+
+        if (!dbResponse.ok || !dbResult?.success) {
+          console.error("DB save failed:", dbResult);
+          // we still continue to send email even if DB fails
         }
-      });
+      } catch (dbErr) {
+        console.error("DB error:", dbErr);
+        // still continue to email
+      }
+
+      // 3) Send email via FormSubmit (keep existing logic)
+      const response = await fetch(
+        "https://formsubmit.co/ajax/satis@cagstobacco.com",
+        {
+          method: "POST",
+          body: submissionData,
+          headers: {
+            Accept: "application/json",
+          },
+        }
+      );
 
       const result = await response.json();
-      
+
       if (result.success) {
-        setStatus({ submitting: false, success: true, error: '' });
-        // Reset form using the new keys
+        setStatus({ submitting: false, success: true, error: "" });
         setFormData({
-          'Полное имя': '',
-          'Город': '',
-          'Выберите страну': '',
-          'Район': '',
-          'Электронная почта': '',
-          'Телефон': '',
-          'Сообщение': '',
-          'Согласие': false,
+          "Полное имя": "",
+          "Город": "",
+          "Выберите страну": "",
+          "Район": "",
+          "Электронная почта": "",
+          "Телефон": "",
+          "Сообщение": "",
+          "Согласие": false,
         });
       } else {
-        throw new Error(result.message || 'Не удалось отправить сообщение');
+        throw new Error(result.message || "Не удалось отправить сообщение");
       }
     } catch (err: any) {
       setStatus({
         submitting: false,
         success: false,
-        error: err.message || 'Произошла ошибка при отправке вашего сообщения. Пожалуйста, попробуйте еще раз позже.',
+        error:
+          err.message ||
+          "Произошла ошибка при отправке вашего сообщения. Пожалуйста, попробуйте еще раз позже.",
       });
     }
   };
@@ -393,55 +461,150 @@ const ContactPageRu = () => {
               <span className={styles.fontLight}>Свяжитесь с нами</span>
             </h2>
             <p className={styles.introText}>
-              <strong className={styles.textleft}>Присоединяйтесь к нашей дистрибьюторской сети и развивайте свой бизнес</strong>
+              <strong className={styles.textleft}>
+                Присоединяйтесь к нашей дистрибьюторской сети и развивайте свой
+                бизнес
+              </strong>
               <br />
-              Если вы хотите присоединиться к нам в этом путешествии, где мы всегда поддерживаем наших дистрибьюторов нашими производственными, операционными и маркетинговыми коммуникационными действиями, а также послепродажной поддержкой, и получить больше информации, просто заполните форму дистрибьюторства и свяжитесь с нашей командой! 
+              Если вы хотите присоединиться к нам в этом путешествии, где мы
+              всегда поддерживаем наших дистрибьюторов нашими
+              производственными, операционными и маркетинговыми действиями, а
+              также послепродажной поддержкой, и получить больше информации,
+              просто заполните форму дистрибьюторства и свяжитесь с нашей
+              командой!
             </p>
 
             <div className={styles.formWrapper}>
               <form id="contact-form" onSubmit={handleSubmit}>
-                <input type="checkbox" name="_honeypot" style={{display: 'none'}} tabIndex={-1} autoComplete="off" />
-                
+                <input
+                  type="checkbox"
+                  name="_honeypot"
+                  style={{ display: "none" }}
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+
                 <div className={styles.row}>
                   <div className={styles.column}>
-                    <input type="text" name="Полное имя" className={styles.formControl} placeholder="Полное имя *" required value={formData['Полное имя']} onChange={handleChange} />
-                    <input type="text" name="Город" className={styles.formControl} placeholder="Город *" required value={formData['Город']} onChange={handleChange} />
+                    <input
+                      type="text"
+                      name="fullName"
+                      className={styles.formControl}
+                      placeholder="Полное имя *"
+                      required
+                      value={formData["Полное имя"]}
+                      onChange={handleChange}
+                    />
+                    <input
+                      type="text"
+                      name="city"
+                      className={styles.formControl}
+                      placeholder="Город *"
+                      required
+                      value={formData["Город"]}
+                      onChange={handleChange}
+                    />
                   </div>
                   <div className={styles.column}>
-                    <select name="Выберите страну" className={styles.formControl} required value={formData['Выберите страну']} onChange={handleChange}>
+                    <select
+                      name="country"
+                      className={styles.formControl}
+                      required
+                      value={formData["Выберите страну"]}
+                      onChange={handleChange}
+                    >
                       <option value="">Выберите страну *</option>
                       {countries.map((country) => (
-                        <option key={country.value} value={country.value}>{country.label}</option>
+                        <option key={country.value} value={country.value}>
+                          {country.label}
+                        </option>
                       ))}
                     </select>
-                    <input type="text" name="Район" className={styles.formControl} placeholder="Район *" required value={formData['Район']} onChange={handleChange} />
+                    <input
+                      type="text"
+                      name="district"
+                      className={styles.formControl}
+                      placeholder="Район *"
+                      required
+                      value={formData["Район"]}
+                      onChange={handleChange}
+                    />
                   </div>
                   <div className={styles.column}>
-                    <input type="email" name="Электронная почта" className={styles.formControl} placeholder="Электронная почта *" required value={formData['Электронная почта']} onChange={handleChange} />
-                    <input type="text" name="Телефон" className={styles.formControl} placeholder="Номер телефона *" required value={formData['Телефон']} onChange={handleChange} />
+                    <input
+                      type="email"
+                      name="email"
+                      className={styles.formControl}
+                      placeholder="Электронная почта *"
+                      required
+                      value={formData["Электронная почта"]}
+                      onChange={handleChange}
+                    />
+                    <input
+                      type="text"
+                      name="phone"
+                      className={styles.formControl}
+                      placeholder="Номер телефона *"
+                      required
+                      value={formData["Телефон"]}
+                      onChange={handleChange}
+                    />
                   </div>
                   <div className={styles.column}>
-                    <textarea name="Сообщение" rows={3} className={styles.formControl} placeholder="СООБЩЕНИЕ *" required value={formData['Сообщение']} onChange={handleChange}></textarea>
+                    <textarea
+                      name="message"
+                      rows={3}
+                      className={styles.formControl}
+                      placeholder="СООБЩЕНИЕ *"
+                      required
+                      value={formData["Сообщение"]}
+                      onChange={handleChange}
+                    ></textarea>
                   </div>
                 </div>
 
                 <div className={styles.consentRow}>
                   <div className={styles.checkboxWrapper}>
-                    <input type="checkbox" name="Согласие" id="consent" required checked={formData['Согласие']} onChange={handleChange} />
+                    <input
+                      type="checkbox"
+                      name="consent"
+                      id="consent"
+                      required
+                      checked={formData["Согласие"]}
+                      onChange={handleChange}
+                    />
                   </div>
                   <div className={styles.consentText}>
                     <label htmlFor="consent" className={styles.label}>
-                      Подписываясь на нашу рассылку и указывая свой адрес электронной почты, вы соглашаетесь на обработку и передачу ваших персональных данных, включая, но не ограничиваясь, получение обновлений, предложений, рекламных акций и аналогичных сообщений по электронной почте от CAGS TOBACCO TOBACCO AND TOBACCO PRODUCTS INC., ее аффилированных компаний, сотрудников и сторонних поставщиков услуг, осуществляющих рассылку сообщений. Данное уведомление предоставляется в соответствии с Общим регламентом по защите данных ("GDPR") и призвано обеспечить законную обработку и защиту ваших персональных данных. Чтобы узнать больше о ваших правах в отношении сбора и обработки ваших персональных данных, ознакомьтесь с нашей политикой конфиденциальности или свяжитесь с нами. 
+                      Подписываясь на нашу рассылку и указывая свой адрес
+                      электронной почты, вы соглашаетесь на обработку и
+                      передачу ваших персональных данных, включая, но не
+                      ограничиваясь, получение обновлений, предложений,
+                      рекламных акций и аналогичных сообщений по электронной
+                      почте от CAGS TOBACCO TOBACCO AND TOBACCO PRODUCTS INC.,
+                      ее аффилированных компаний, сотрудников и сторонних
+                      поставщиков услуг, осуществляющих рассылку сообщений.
+                      Данное уведомление предоставляется в соответствии с Общим
+                      регламентом по защите данных ("GDPR") и призвано
+                      обеспечить законную обработку и защиту ваших
+                      персональных данных. Чтобы узнать больше о ваших правах в
+                      отношении сбора и обработки ваших персональных данных,
+                      ознакомьтесь с нашей политикой конфиденциальности или
+                      свяжитесь с нами.
                     </label>
                   </div>
                 </div>
 
                 <div className={styles.submitRow}>
-                  <button type="submit" className={styles.submitButton} disabled={status.submitting}>
-                    {status.submitting ? 'ОТПРАВКА...' : 'ОТПРАВИТЬ'}
+                  <button
+                    type="submit"
+                    className={styles.submitButton}
+                    disabled={status.submitting}
+                  >
+                    {status.submitting ? "ОТПРАВКА..." : "ОТПРАВИТЬ"}
                   </button>
                 </div>
-                
+
                 {status.success && (
                   <div className={styles.alertSuccess}>
                     Успех! Ваше сообщение было отправлено нам.
@@ -463,29 +626,28 @@ const ContactPageRu = () => {
           <div className={styles.row}>
             <div className={styles.column}>
               <div className={styles.mapWrapper}>
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3008.1576534977803!2d28.995794175200384!3d41.06554641589782!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab6ff113a5661%3A0x41e9a778a4dd953b!2sTorun%20Center!5e0!3m2!1sen!2s!4v1753183174298!5m2!1sen!2s" 
-                width="600" 
-                height="450" 
-                style={{ width: "100%", height: "310px", border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                >
-                </iframe>
-              </div>
-            </div>
-            <div className={styles.column}>
-              <div className={styles.mapWrapper}>
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11962.974418969688!2d27.030594713195274!3d41.44478469243411!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14b35d5edd872a91%3A0xa4759e6d45d99b9d!2sCAGS%20TOBACCO!5e0!3m2!1sen!2s!4v1753182854438!5m2!1sen!2s" 
-                width="600" 
-                height="450" 
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3008.1576534977803!2d28.995794175200384!3d41.06554641589782!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab6ff113a5661%3A0x41e9a778a4dd953b!2sTorun%20Center!5e0!3m2!1sen!2s!4v1753183174298!5m2!1sen!2s"
+                  width="600"
+                  height="450"
                   style={{ width: "100%", height: "310px", border: 0 }}
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                >
-
-                </iframe>
+                ></iframe>
+              </div>
+            </div>
+            <div className={styles.column}>
+              <div className={styles.mapWrapper}>
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11962.974418969688!2d27.030594713195274!3d41.44478469243411!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14b35d5edd872a91%3A0xa4759e6d45d99b9d!2sCAGS%20TOBACCO!5e0!3m2!1sen!2s!4v1753182854438!5m2!1sen!2s"
+                  width="600"
+                  height="450"
+                  style={{ width: "100%", height: "310px", border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                ></iframe>
               </div>
             </div>
           </div>
@@ -499,10 +661,19 @@ const ContactPageRu = () => {
               <div key={index} className={styles.contactInfoColumn}>
                 <div className={styles.contactInfoBlock}>
                   <div className={styles.iconWrapper}>
-                    <i className={info.icon} style={{ fontSize: '35px', color: '#7e8082', verticalAlign: 'middle', }}></i>
+                    <i
+                      className={info.icon}
+                      style={{
+                        fontSize: "35px",
+                        color: "#7e8082",
+                        verticalAlign: "middle",
+                      }}
+                    ></i>
                   </div>
                   <div className={styles.textWrapper}>
-                    <h3><span className={styles.bold}>{info.title}</span></h3>
+                    <h3>
+                      <span className={styles.bold}>{info.title}</span>
+                    </h3>
                     <p>{info.details}</p>
                   </div>
                 </div>
@@ -511,7 +682,7 @@ const ContactPageRu = () => {
           </div>
         </div>
       </section>
-        <FooterRu />
+      <FooterRu />
     </>
   );
 };

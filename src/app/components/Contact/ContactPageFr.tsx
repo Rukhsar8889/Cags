@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, FormEvent, ChangeEvent } from 'react';
-import Link from 'next/link';
-import styles from './ContactPage.module.css';
-import '@fortawesome/fontawesome-free/css/all.min.css';
-import Footer from '../Footer'; // Assuming you have a French Footer component, you might want to change this import
+import { useState, FormEvent, ChangeEvent } from "react";
+import Link from "next/link";
+import styles from "./ContactPage.module.css";
+import "@fortawesome/fontawesome-free/css/all.min.css";
+import Footer from "../Footer"; // Or FooterFr if you have one
 
 const countries = [
   { value: "Afghanistan", label: "Afghanistan" },
@@ -36,7 +36,10 @@ const countries = [
   { value: "Bosnia and Herzegovina", label: "Bosnia and Herzegovina" },
   { value: "Botswana", label: "Botswana" },
   { value: "Brazil", label: "Brazil" },
-  { value: "British Indian Ocean Territory", label: "British Indian Ocean Territory" },
+  {
+    value: "British Indian Ocean Territory",
+    label: "British Indian Ocean Territory",
+  },
   { value: "British Virgin Islands", label: "British Virgin Islands" },
   { value: "Brunei", label: "Brunei" },
   { value: "Bulgaria", label: "Bulgaria" },
@@ -62,7 +65,10 @@ const countries = [
   { value: "Curacao", label: "Curacao" },
   { value: "Cyprus", label: "Cyprus" },
   { value: "Czech Republic", label: "Czech Republic" },
-  { value: "Democratic Republic of the Congo", label: "Democratic Republic of the Congo" },
+  {
+    value: "Democratic Republic of the Congo",
+    label: "Democratic Republic of the Congo",
+  },
   { value: "Denmark", label: "Denmark" },
   { value: "Djibouti", label: "Djibouti" },
   { value: "Dominica", label: "Dominica" },
@@ -163,7 +169,10 @@ const countries = [
   { value: "Nigeria", label: "Nigeria" },
   { value: "Niue", label: "Niue" },
   { value: "North Korea", label: "North Korea" },
-  { value: "Northern Mariana Islands", label: "Northern Mariana Islands" },
+  {
+    value: "Northern Mariana Islands",
+    label: "Northern Mariana Islands",
+  },
   { value: "Norway", label: "Norway" },
   { value: "Oman", label: "Oman" },
   { value: "Pakistan", label: "Pakistan" },
@@ -189,8 +198,14 @@ const countries = [
   { value: "Saint Kitts and Nevis", label: "Saint Kitts and Nevis" },
   { value: "Saint Lucia", label: "Saint Lucia" },
   { value: "Saint Martin", label: "Saint Martin" },
-  { value: "Saint Pierre and Miquelon", label: "Saint Pierre and Miquelon" },
-  { value: "Saint Vincent and the Grenadines", label: "Saint Vincent and the Grenadines" },
+  {
+    value: "Saint Pierre and Miquelon",
+    label: "Saint Pierre and Miquelon",
+  },
+  {
+    value: "Saint Vincent and the Grenadines",
+    label: "Saint Vincent and the Grenadines",
+  },
   { value: "Samoa", label: "Samoa" },
   { value: "San Marino", label: "San Marino" },
   { value: "Sao Tome and Principe", label: "Sao Tome and Principe" },
@@ -228,7 +243,10 @@ const countries = [
   { value: "Tunisia", label: "Tunisia" },
   { value: "Turkey", label: "Turkey" },
   { value: "Turkmenistan", label: "Turkmenistan" },
-  { value: "Turks and Caicos Islands", label: "Turks and Caicos Islands" },
+  {
+    value: "Turks and Caicos Islands",
+    label: "Turks and Caicos Islands",
+  },
   { value: "Tuvalu", label: "Tuvalu" },
   { value: "U.S. Virgin Islands", label: "U.S. Virgin Islands" },
   { value: "Uganda", label: "Uganda" },
@@ -251,124 +269,177 @@ const countries = [
 
 const contactInfoData = [
   {
-    icon: 'fas fa-map',
-    title: 'Adresse du siège social',
-    details: 'Torun Center Garden Office A Blok No:46 Şişli–İstanbul',
+    icon: "fas fa-map",
+    title: "Adresse du siège social",
+    details: "Torun Center Garden Office A Blok No:46 Şişli–İstanbul",
   },
   {
-    icon: 'fas fa-map',
+    icon: "fas fa-map",
     title: "Adresse de l'usine",
-    details: 'Dindoğru Mahallesi, Pehlivanköy Yolu, Çimenlidere Mevkii, Bekler Küme Evleri No:1/11 Babaeski-Kırklareli',
+    details:
+      "Dindoğru Mahallesi, Pehlivanköy Yolu, Çimenlidere Mevkii, Bekler Küme Evleri No:1/11 Babaeski-Kırklareli",
   },
   {
-    icon: 'fas fa-envelope',
-    title: 'Email',
+    icon: "fas fa-envelope",
+    title: "Email",
     details: <a href="mailto:info@cagstobacco.com">info@cagstobacco.com</a>,
   },
   {
-    icon: 'fas fa-mobile',
-    title: 'Appelez-nous',
+    icon: "fas fa-mobile",
+    title: "Appelez-nous",
     details: <a href="tel:+902129162727">+90 212 916 27 27</a>,
   },
 ];
 
-// MODIFICATION 1: Update interface to match the working structure
-interface FormData {
-  'Nom complet': string;
-  'Ville': string;
-  'Pays': string;
-  'Quartier': string;
-  'Email': string;
-  'Téléphone': string;
-  'Message': string;
-  'Consentement': boolean;
+// French form shape
+interface FormDataFr {
+  "Nom complet": string;
+  "Ville": string;
+  "Pays": string;
+  "Quartier": string;
+  "Email": string;
+  "Téléphone": string;
+  "Message": string;
+  "Consentement": boolean;
 }
 
+// map simple input names → French keys in state
+const keyMap: Record<string, keyof FormDataFr> = {
+  fullName: "Nom complet",
+  city: "Ville",
+  country: "Pays",
+  district: "Quartier",
+  email: "Email",
+  phone: "Téléphone",
+  message: "Message",
+  consent: "Consentement",
+};
+
 const ContactPageFr = () => {
-  // MODIFICATION 2: Update initial state to match the new interface
-  const [formData, setFormData] = useState<FormData>({
-    'Nom complet': '',
-    'Ville': '',
-    'Pays': '',
-    'Quartier': '',
-    'Email': '',
-    'Téléphone': '',
-    'Message': '',
-    'Consentement': false,
+  const [formData, setFormData] = useState<FormDataFr>({
+    "Nom complet": "",
+    "Ville": "",
+    "Pays": "",
+    "Quartier": "",
+    "Email": "",
+    "Téléphone": "",
+    "Message": "",
+    "Consentement": false,
   });
 
   const [status, setStatus] = useState({
     submitting: false,
     success: false,
-    error: '',
+    error: "",
   });
 
   const handleChange = (
     e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
     const { name, value, type } = e.target;
+    const mappedKey = keyMap[name];
 
-    if (type === 'checkbox') {
+    if (!mappedKey) return;
+
+    if (type === "checkbox") {
+      const input = e.target as HTMLInputElement;
       setFormData((prev) => ({
         ...prev,
-        [name]: (e.target as HTMLInputElement).checked,
+        [mappedKey]: input.checked,
       }));
     } else {
       setFormData((prev) => ({
         ...prev,
-        [name]: value,
+        [mappedKey]: value,
       }));
     }
   };
 
-  // MODIFICATION 3: Revise submission logic to be consistent with other versions
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setStatus({ submitting: true, success: false, error: '' });
+    setStatus({ submitting: true, success: false, error: "" });
 
+    // 1) Build FormSubmit data (EMAIL)
     const submissionData = new FormData();
     Object.entries(formData).forEach(([key, value]) => {
       submissionData.append(key, String(value));
     });
 
-    // Add hidden fields for the email template
-    submissionData.append('_subject', 'Nouvelle soumission depuis le formulaire de contact (Français)');
-    submissionData.append('_template', 'table');
-    submissionData.append('_cc', 'info@cagstobacco.com');
-    submissionData.append('_replyto', formData['Email']);
+    submissionData.append(
+      "_subject",
+      "Nouvelle soumission depuis le formulaire de contact (Français)"
+    );
+    submissionData.append("_template", "table");
+    submissionData.append("_cc", "info@cagstobacco.com");
+    submissionData.append("_replyto", formData["Email"]);
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/satis@cagstobacco.com', {
-        method: 'POST',
-        body: submissionData,
-        headers: {
-            'Accept': 'application/json'
+      // 2) Save in DB via your Next.js API
+      try {
+        const dbResponse = await fetch("/api/contact-us", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            fullName: formData["Nom complet"],
+            city: formData["Ville"],
+            country: formData["Pays"],
+            district: formData["Quartier"],
+            email: formData["Email"],
+            phone: formData["Téléphone"],
+            message: formData["Message"],
+            consent: formData["Consentement"],
+          }),
+        });
+
+        const dbResult = await dbResponse.json().catch(() => null);
+
+        if (!dbResponse.ok || !dbResult?.success) {
+          console.error("DB save failed:", dbResult);
+          // don't block email send if DB fails
         }
-      });
+      } catch (dbErr) {
+        console.error("DB error:", dbErr);
+        // still continue to email
+      }
+
+      // 3) Send email via FormSubmit (kept from your code)
+      const response = await fetch(
+        "https://formsubmit.co/ajax/satis@cagstobacco.com",
+        {
+          method: "POST",
+          body: submissionData,
+          headers: {
+            Accept: "application/json",
+          },
+        }
+      );
 
       const result = await response.json();
-      
+
       if (result.success) {
-        setStatus({ submitting: false, success: true, error: '' });
-        // Reset form using the new keys
+        setStatus({ submitting: false, success: true, error: "" });
         setFormData({
-          'Nom complet': '',
-          'Ville': '',
-          'Pays': '',
-          'Quartier': '',
-          'Email': '',
-          'Téléphone': '',
-          'Message': '',
-          'Consentement': false,
+          "Nom complet": "",
+          "Ville": "",
+          "Pays": "",
+          "Quartier": "",
+          "Email": "",
+          "Téléphone": "",
+          "Message": "",
+          "Consentement": false,
         });
       } else {
-        throw new Error(result.message || 'Échec de l\'envoi du message');
+        throw new Error(
+          result.message || "Échec de l'envoi du message"
+        );
       }
     } catch (err: any) {
       setStatus({
         submitting: false,
         success: false,
-        error: err.message || 'Une erreur s\'est produite lors de l\'envoi de votre message. Veuillez réessayer plus tard.',
+        error:
+          err.message ||
+          "Une erreur s'est produite lors de l'envoi de votre message. Veuillez réessayer plus tard.",
       });
     }
   };
@@ -392,53 +463,148 @@ const ContactPageFr = () => {
               <span className={styles.fontLight}>Contactez-nous</span>
             </h2>
             <p className={styles.introText}>
-              <strong className={styles.textleft}>Rejoignez notre réseau de distribution et développez votre entreprise.</strong>
+              <strong className={styles.textleft}>
+                Rejoignez notre réseau de distribution et développez votre
+                entreprise.
+              </strong>
               <br />
-              Si vous souhaitez vous joindre à nous dans cette aventure, où nous soutenons toujours nos distributeurs avec nos actions de production, d'exploitation, de communication marketing et nos applications de support après-vente, et obtenir plus d'informations, il vous suffit de remplir le formulaire de distribution et de prendre contact avec notre équipe ! 
+              Si vous souhaitez vous joindre à nous dans cette aventure, où nous
+              soutenons toujours nos distributeurs avec nos actions de
+              production, d'exploitation, de communication marketing et nos
+              applications de support après-vente, et obtenir plus
+              d'informations, il vous suffit de remplir le formulaire de
+              distribution et de prendre contact avec notre équipe !
             </p>
 
             <div className={styles.formWrapper}>
               <form id="contact-form" onSubmit={handleSubmit}>
-                <input type="checkbox" name="_honeypot" style={{display: 'none'}} tabIndex={-1} autoComplete="off" />
-                
-                {/* MODIFICATION 4: Update name attributes to match the new state keys */}
+                <input
+                  type="checkbox"
+                  name="_honeypot"
+                  style={{ display: "none" }}
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+
                 <div className={styles.row}>
                   <div className={styles.column}>
-                    <input type="text" name="Nom complet" className={styles.formControl} placeholder="Nom complet *" required value={formData['Nom complet']} onChange={handleChange} />
-                    <input type="text" name="Ville" className={styles.formControl} placeholder="Ville *" required value={formData['Ville']} onChange={handleChange} />
+                    <input
+                      type="text"
+                      name="fullName"
+                      className={styles.formControl}
+                      placeholder="Nom complet *"
+                      required
+                      value={formData["Nom complet"]}
+                      onChange={handleChange}
+                    />
+                    <input
+                      type="text"
+                      name="city"
+                      className={styles.formControl}
+                      placeholder="Ville *"
+                      required
+                      value={formData["Ville"]}
+                      onChange={handleChange}
+                    />
                   </div>
                   <div className={styles.column}>
-                    <select name="Pays" className={styles.formControl} required value={formData['Pays']} onChange={handleChange}>
+                    <select
+                      name="country"
+                      className={styles.formControl}
+                      required
+                      value={formData["Pays"]}
+                      onChange={handleChange}
+                    >
                       <option value="">Pays *</option>
                       {countries.map((country) => (
-                        <option key={country.value} value={country.value}>{country.label}</option>
+                        <option key={country.value} value={country.value}>
+                          {country.label}
+                        </option>
                       ))}
                     </select>
-                    <input type="text" name="Quartier" className={styles.formControl} placeholder="Quartier *" required value={formData['Quartier']} onChange={handleChange} />
+                    <input
+                      type="text"
+                      name="district"
+                      className={styles.formControl}
+                      placeholder="Quartier *"
+                      required
+                      value={formData["Quartier"]}
+                      onChange={handleChange}
+                    />
                   </div>
                   <div className={styles.column}>
-                    <input type="email" name="Email" className={styles.formControl} placeholder="E-mail *" required value={formData['Email']} onChange={handleChange} />
-                    <input type="text" name="Téléphone" className={styles.formControl} placeholder="Numéro de téléphone *" required value={formData['Téléphone']} onChange={handleChange} />
+                    <input
+                      type="email"
+                      name="email"
+                      className={styles.formControl}
+                      placeholder="E-mail *"
+                      required
+                      value={formData["Email"]}
+                      onChange={handleChange}
+                    />
+                    <input
+                      type="text"
+                      name="phone"
+                      className={styles.formControl}
+                      placeholder="Numéro de téléphone *"
+                      required
+                      value={formData["Téléphone"]}
+                      onChange={handleChange}
+                    />
                   </div>
                   <div className={styles.column}>
-                    <textarea name="Message" rows={3} className={styles.formControl} placeholder="MESSAGE *" required value={formData['Message']} onChange={handleChange}></textarea>
+                    <textarea
+                      name="message"
+                      rows={3}
+                      className={styles.formControl}
+                      placeholder="MESSAGE *"
+                      required
+                      value={formData["Message"]}
+                      onChange={handleChange}
+                    ></textarea>
                   </div>
                 </div>
 
                 <div className={styles.consentRow}>
                   <div className={styles.checkboxWrapper}>
-                    <input type="checkbox" name="Consentement" id="consent" required checked={formData['Consentement']} onChange={handleChange} />
+                    <input
+                      type="checkbox"
+                      name="consent"
+                      id="consent"
+                      required
+                      checked={formData["Consentement"]}
+                      onChange={handleChange}
+                    />
                   </div>
                   <div className={styles.consentText}>
                     <label htmlFor="consent" className={styles.label}>
-                      En vous abonnant à notre newsletter et en fournissant votre adresse e-mail, vous consentez au traitement et au partage de vos informations personnelles, y compris, mais sans s'y limiter, à la réception de mises à jour, d'offres, de promotions et de communications similaires par e-mail de la part de CAGS TOBACCO TOBACCO AND TOBACCO PRODUCTS INC., de ses sociétés affiliées, de ses employés et de prestataires de services tiers engagés dans les services de messagerie. Cette notification est fournie conformément au Règlement Général sur la Protection des Données ("RGPD") et vise à garantir le traitement légal et la protection de vos données personnelles. Pour en savoir plus sur vos droits concernant la collecte et le traitement de vos données personnelles, veuillez consulter notre politique de confidentialité ou nous contacter.
+                      En vous abonnant à notre newsletter et en fournissant
+                      votre adresse e-mail, vous consentez au traitement et au
+                      partage de vos informations personnelles, y compris, mais
+                      sans s&apos;y limiter, à la réception de mises à jour,
+                      d&apos;offres, de promotions et de communications
+                      similaires par e-mail de la part de CAGS TOBACCO TOBACCO
+                      AND TOBACCO PRODUCTS INC., de ses sociétés affiliées, de
+                      ses employés et de prestataires de services tiers engagés
+                      dans les services de messagerie. Cette notification est
+                      fournie conformément au Règlement Général sur la
+                      Protection des Données (&quot;RGPD&quot;) et vise à
+                      garantir le traitement légal et la protection de vos
+                      données personnelles. Pour en savoir plus sur vos droits
+                      concernant la collecte et le traitement de vos données
+                      personnelles, veuillez consulter notre politique de
+                      confidentialité ou nous contacter.
                     </label>
                   </div>
                 </div>
 
                 <div className={styles.submitRow}>
-                  <button type="submit" className={styles.submitButton} disabled={status.submitting}>
-                    {status.submitting ? 'ENVOI EN COURS...' : 'ENVOYER'}
+                  <button
+                    type="submit"
+                    className={styles.submitButton}
+                    disabled={status.submitting}
+                  >
+                    {status.submitting ? "ENVOI EN COURS..." : "ENVOYER"}
                   </button>
                 </div>
 
@@ -463,28 +629,28 @@ const ContactPageFr = () => {
           <div className={styles.row}>
             <div className={styles.column}>
               <div className={styles.mapWrapper}>
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3008.1576534977803!2d28.995794175200384!3d41.06554641589782!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab6ff113a5661%3A0x41e9a778a4dd953b!2sTorun%20Center!5e0!3m2!1sen!2s!4v1753183174298!5m2!1sen!2s" 
-                width="600" 
-                height="450" 
-                style={{ width: "100%", height: "310px", border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                >
-                </iframe>
-              </div>
-            </div>
-            <div className={styles.column}>
-              <div className={styles.mapWrapper}>
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11962.974418969688!2d27.030594713195274!3d41.44478469243411!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14b35d5edd872a91%3A0xa4759e6d45d99b9d!2sCAGS%20TOBACCO!5e0!3m2!1sen!2s!4v1753182854438!5m2!1sen!2s" 
-                width="600" 
-                height="450" 
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3008.1576534977803!2d28.995794175200384!3d41.06554641589782!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab6ff113a5661%3A0x41e9a778a4dd953b!2sTorun%20Center!5e0!3m2!1sen!2s!4v1753183174298!5m2!1sen!2s"
+                  width="600"
+                  height="450"
                   style={{ width: "100%", height: "310px", border: 0 }}
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                >
-                </iframe>
+                ></iframe>
+              </div>
+            </div>
+            <div className={styles.column}>
+              <div className={styles.mapWrapper}>
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11962.974418969688!2d27.030594713195274!3d41.44478469243411!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14b35d5edd872a91%3A0xa4759e6d45d99b9d!2sCAGS%20TOBACCO!5e0!3m2!1sen!2s!4v1753182854438!5m2!1sen!2s"
+                  width="600"
+                  height="450"
+                  style={{ width: "100%", height: "310px", border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                ></iframe>
               </div>
             </div>
           </div>
@@ -498,10 +664,19 @@ const ContactPageFr = () => {
               <div key={index} className={styles.contactInfoColumn}>
                 <div className={styles.contactInfoBlock}>
                   <div className={styles.iconWrapper}>
-                    <i className={info.icon} style={{ fontSize: '35px', color: '#7e8082', verticalAlign: 'middle' }}></i>
+                    <i
+                      className={info.icon}
+                      style={{
+                        fontSize: "35px",
+                        color: "#7e8082",
+                        verticalAlign: "middle",
+                      }}
+                    ></i>
                   </div>
                   <div className={styles.textWrapper}>
-                    <h3><span className={styles.bold}>{info.title}</span></h3>
+                    <h3>
+                      <span className={styles.bold}>{info.title}</span>
+                    </h3>
                     <p>{info.details}</p>
                   </div>
                 </div>
@@ -514,4 +689,5 @@ const ContactPageFr = () => {
     </>
   );
 };
+
 export default ContactPageFr;

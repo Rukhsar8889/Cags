@@ -284,6 +284,17 @@ interface FormData {
   'Consent': boolean;
 }
 
+const keyMap: Record<string, keyof FormData> = {
+  fullName: "Full Name",
+  city: "City",
+  country: "Select Country",
+  district: "District",
+  email: "Email",
+  phone: "Phone",
+  message: "Message",
+  consent: "Consent",
+};
+
 const ContactPage = () => {
   // MODIFICATION 2: Update the initial state to match the new interface
   const [formData, setFormData] = useState<FormData>({
@@ -304,75 +315,111 @@ const ContactPage = () => {
   });
 
   const handleChange = (
-    e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value, type } = e.target;
+  e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+) => {
+  const target = e.target;
+  const { name, value } = target;
 
-    if (type === 'checkbox') {
-      setFormData((prev) => ({
-        ...prev,
-        [name]: (e.target as HTMLInputElement).checked,
-      }));
-    } else {
-      setFormData((prev) => ({
-        ...prev,
-        [name]: value,
-      }));
+  const mappedKey = keyMap[name];
+
+  // Checkbox handling (type narrowing)
+  if (target instanceof HTMLInputElement && target.type === "checkbox") {
+    setFormData((prev) => ({
+      ...prev,
+      [mappedKey]: target.checked,
+    }));
+    return;
+  }
+
+  // Normal text/select/textarea
+  setFormData((prev) => ({
+    ...prev,
+    [mappedKey]: value,
+  }));
+};
+
+
+ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+  setStatus({ submitting: true, success: false, error: '' });
+
+  // 1) Build FormSubmit data (EMAIL)
+  const submissionData = new FormData();
+  Object.entries(formData).forEach(([key, value]) => {
+    submissionData.append(key, String(value));
+  });
+
+  submissionData.append('_subject', 'Query submitted from Contact Us page');
+  submissionData.append('_template', 'table');
+  submissionData.append('_cc', 'info@cagstobacco.com');
+  submissionData.append('_replyto', formData['Email']);
+
+  try {
+    // 2) SAVE IN DATABASE via your Next.js API
+    try {
+      const dbResponse = await fetch('/api/contact-us', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: formData['Full Name'],
+          city: formData['City'],
+          country: formData['Select Country'],
+          district: formData['District'],
+          email: formData['Email'],
+          phone: formData['Phone'],
+          message: formData['Message'],
+          consent: formData['Consent'],
+        }),
+      });
+
+      const dbResult = await dbResponse.json().catch(() => null);
+
+      if (!dbResponse.ok || !dbResult?.success) {
+        console.error('DB save failed:', dbResult);
+        // we still continue to send the email even if DB fails
+      }
+    } catch (dbErr) {
+      console.error('DB error:', dbErr);
+      // still continue to email
     }
-  };
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setStatus({ submitting: true, success: false, error: '' });
-
-    const submissionData = new FormData();
-    // This will now use the updated keys like 'Full Name'
-    Object.entries(formData).forEach(([key, value]) => {
-      submissionData.append(key, String(value));
+    // 3) SEND EMAIL via FormSubmit
+    const response = await fetch('https://formsubmit.co/ajax/satis@cagstobacco.com', {
+      method: 'POST',
+      body: submissionData,
+      headers: { Accept: 'application/json' },
     });
 
-    // MODIFICATION 3: Update hidden fields for the new email template
-    submissionData.append('_subject', 'Query submitted from Contact Us page');
-    submissionData.append('_template', 'table');
-    submissionData.append('_cc', 'info@cagstobacco.com');
-    // Access the email using the new key
-    submissionData.append('_replyto', formData['Email']);
+    const result = await response.json();
 
-    try {
-      const response = await fetch('https://formsubmit.co/ajax/satis@cagstobacco.com', {
-        method: 'POST',
-        body: submissionData,
-        headers: {
-            'Accept': 'application/json'
-        }
+    if (result.success) {
+      setStatus({ submitting: false, success: true, error: '' });
+      // Reset form using the same keys
+      setFormData({
+        'Full Name': '',
+        'City': '',
+        'Select Country': '',
+        'District': '',
+        'Email': '',
+        'Phone': '',
+        'Message': '',
+        'Consent': false,
       });
-
-      const result = await response.json();
-      
-      if (result.success) {
-        setStatus({ submitting: false, success: true, error: '' });
-        // Reset form using the new keys
-        setFormData({
-            'Full Name': '',
-            'City': '',
-            'Select Country': '',
-            'District': '',
-            'Email': '',
-            'Phone': '',
-            'Message': '',
-            'Consent': false,
-        });
-      } else {
-        throw new Error(result.message || 'Failed to send message');
-      }
-    } catch (err: any) {
-      setStatus({
-        submitting: false,
-        success: false,
-        error: err.message || 'There was an error sending your message. Please try again later.',
-      });
+    } else {
+      throw new Error(result.message || 'Failed to send message');
     }
-  };
+  } catch (err: any) {
+    setStatus({
+      submitting: false,
+      success: false,
+      error:
+        err.message ||
+        'There was an error sending your message. Please try again later.',
+    });
+  }
+};
+
+
 
   return (
     <>
@@ -400,58 +447,134 @@ const ContactPage = () => {
 
             <div className={styles.formWrapper}>
               <form id="contact-form" onSubmit={handleSubmit}>
-                <input type="checkbox" name="_honeypot" style={{display: 'none'}} tabIndex={-1} autoComplete="off" />
-                
-                {/* MODIFICATION 4: Update the name and value attributes in your form inputs */}
+                <input
+                  type="checkbox"
+                  name="_honeypot"
+                  style={{ display: "none" }}
+                />
+
                 <div className={styles.row}>
                   <div className={styles.column}>
-                    <input type="text" name="Full Name" className={styles.formControl} placeholder="Full Name *" required value={formData['Full Name']} onChange={handleChange} />
-                    <input type="text" name="City" className={styles.formControl} placeholder="City *" required value={formData['City']} onChange={handleChange} />
+                    <input
+                      type="text"
+                      name="fullName"
+                      className={styles.formControl}
+                      placeholder="Full Name *"
+                      required
+                      value={formData["Full Name"]}
+                      onChange={handleChange}
+                    />
+
+                    <input
+                      type="text"
+                      name="city"
+                      className={styles.formControl}
+                      placeholder="City *"
+                      required
+                      value={formData["City"]}
+                      onChange={handleChange}
+                    />
                   </div>
+
                   <div className={styles.column}>
-                    <select name="Select Country" className={styles.formControl} required value={formData['Select Country']} onChange={handleChange}>
+                    <select
+                      name="country"
+                      className={styles.formControl}
+                      required
+                      value={formData["Select Country"]}
+                      onChange={handleChange}
+                    >
                       <option value="">Select Country *</option>
-                      {countries.map((country) => (
-                        <option key={country.value} value={country.value}>{country.label}</option>
+                      {countries.map((c) => (
+                        <option key={c.value} value={c.value}>
+                          {c.label}
+                        </option>
                       ))}
                     </select>
-                    <input type="text" name="District" className={styles.formControl} placeholder="District *" required value={formData['District']} onChange={handleChange} />
+
+                    <input
+                      type="text"
+                      name="district"
+                      className={styles.formControl}
+                      placeholder="District *"
+                      required
+                      value={formData["District"]}
+                      onChange={handleChange}
+                    />
                   </div>
+
                   <div className={styles.column}>
-                    <input type="email" name="Email" className={styles.formControl} placeholder="E-mail *" required value={formData['Email']} onChange={handleChange} />
-                    <input type="text" name="Phone" className={styles.formControl} placeholder="Phone Number *" required value={formData['Phone']} onChange={handleChange} />
+                    <input
+                      type="email"
+                      name="email"
+                      className={styles.formControl}
+                      placeholder="E-mail *"
+                      required
+                      value={formData["Email"]}
+                      onChange={handleChange}
+                    />
+
+                    <input
+                      type="text"
+                      name="phone"
+                      className={styles.formControl}
+                      placeholder="Phone Number *"
+                      required
+                      value={formData["Phone"]}
+                      onChange={handleChange}
+                    />
                   </div>
+
                   <div className={styles.column}>
-                    <textarea name="Message" rows={3} className={styles.formControl} placeholder="MESSAGE *" required value={formData['Message']} onChange={handleChange}></textarea>
+                    <textarea
+                      name="message"
+                      rows={3}
+                      className={styles.formControl}
+                      placeholder="MESSAGE *"
+                      required
+                      value={formData["Message"]}
+                      onChange={handleChange}
+                    ></textarea>
                   </div>
                 </div>
 
                 <div className={styles.consentRow}>
                   <div className={styles.checkboxWrapper}>
-                    <input type="checkbox" name="Consent" id="consent" required checked={formData['Consent']} onChange={handleChange} />
+                    <input
+                      type="checkbox"
+                      name="consent"
+                      id="consent"
+                      required
+                      checked={formData["Consent"]}
+                      onChange={handleChange}
+                    />
                   </div>
+
                   <div className={styles.consentText}>
                     <label htmlFor="consent" className={styles.label}>
-                      By subscribing to our newsletter and providing your email address, you consent to the processing and sharing of your personal information, including but not limited to, receiving updates, offers, promotions, and similar email communications from <a href='https://www.tabakcrimea.com/manufacturers/cags-tobacco'>CAGS TOBACCO</a> <a href='https://wtprocessandmachinery.com/'>TOBACCO</a> AND TOBACCO PRODUCTS INC., its affiliated companies, employees, and third-party service providers engaged in messaging services. This notice is provided in compliance with the General Data Protection Regulation ("GDPR") and is designed to ensure the lawful processing and protection of your personal data. To learn more about your rights regarding the collection and processing of your personal data, please review our privacy policy or contact us.
+                      By subscribing you accept data processing terms...
                     </label>
                   </div>
                 </div>
 
                 <div className={styles.submitRow}>
-                  <button type="submit" className={styles.submitButton} disabled={status.submitting}>
-                    {status.submitting ? 'SENDING...' : 'SEND'}
+                  <button
+                    type="submit"
+                    className={styles.submitButton}
+                    disabled={status.submitting}
+                  >
+                    {status.submitting ? "SENDING..." : "SEND"}
                   </button>
                 </div>
 
                 {status.success && (
                   <div className={styles.alertSuccess}>
-                    Success! Your message has been sent to us.
+                    Success! Your message has been sent.
                   </div>
                 )}
+
                 {status.error && (
-                  <div className={styles.alertError}>
-                    Error! {status.error}
-                  </div>
+                  <div className={styles.alertError}>Error! {status.error}</div>
                 )}
               </form>
             </div>
