@@ -356,6 +356,7 @@ const ContactPage = () => {
 
   try {
     // 2) SAVE IN DATABASE via your Next.js API
+    // note: db should be different for test environment and production enviornment
     try {
       const dbResponse = await fetch('/api/contact-us', {
         method: 'POST',
@@ -384,6 +385,7 @@ const ContactPage = () => {
     }
 
     // 3) SEND EMAIL via FormSubmit
+    // Note: this link[email] should come from enviornment variable
     const response = await fetch('https://formsubmit.co/ajax/satis@cagstobacco.com', {
       method: 'POST',
       body: submissionData,
