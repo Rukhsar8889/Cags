@@ -355,92 +355,58 @@ const ContactPageRu = () => {
     }
   };
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setStatus({ submitting: true, success: false, error: "" });
+ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+  setStatus({ submitting: true, success: false, error: "" });
 
-    // 1) Build FormSubmit data (EMAIL)
-    const submissionData = new FormData();
-    Object.entries(formData).forEach(([key, value]) => {
-      submissionData.append(key, String(value));
+  try {
+    const response = await fetch("/api/contact-us", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        fullName: formData["Полное имя"],
+        city: formData["Город"],
+        country: formData["Выберите страну"],
+        district: formData["Район"],
+        email: formData["Электронная почта"],
+        phone: formData["Телефон"],
+        message: formData["Сообщение"],
+        consent: formData["Согласие"],
+        lang: "ru", // 👈 important for language-aware mailer
+      }),
     });
 
-    submissionData.append(
-      "_subject",
-      'Запрос со страницы "Свяжитесь с нами" (Русский)'
-    );
-    submissionData.append("_template", "table");
-    submissionData.append("_cc", "info@cagstobacco.com");
-    submissionData.append("_replyto", formData["Электронная почта"]);
+    const result = await response.json().catch(() => null);
 
-    try {
-      // 2) Save in DB via your Next.js API
-      try {
-        const dbResponse = await fetch("/api/contact-us", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            fullName: formData["Полное имя"],
-            city: formData["Город"],
-            country: formData["Выберите страну"],
-            district: formData["Район"],
-            email: formData["Электронная почта"],
-            phone: formData["Телефон"],
-            message: formData["Сообщение"],
-            consent: formData["Согласие"],
-          }),
-        });
-
-        const dbResult = await dbResponse.json().catch(() => null);
-
-        if (!dbResponse.ok || !dbResult?.success) {
-          console.error("DB save failed:", dbResult);
-          // we still continue to send email even if DB fails
-        }
-      } catch (dbErr) {
-        console.error("DB error:", dbErr);
-        // still continue to email
-      }
-
-      // 3) Send email via FormSubmit (keep existing logic)
-      const response = await fetch(
-        "https://formsubmit.co/ajax/satis@cagstobacco.com",
-        {
-          method: "POST",
-          body: submissionData,
-          headers: {
-            Accept: "application/json",
-          },
-        }
+    if (!response.ok || !result?.success) {
+      throw new Error(
+        result?.message || "Не удалось отправить сообщение"
       );
-
-      const result = await response.json();
-
-      if (result.success) {
-        setStatus({ submitting: false, success: true, error: "" });
-        setFormData({
-          "Полное имя": "",
-          "Город": "",
-          "Выберите страну": "",
-          "Район": "",
-          "Электронная почта": "",
-          "Телефон": "",
-          "Сообщение": "",
-          "Согласие": false,
-        });
-      } else {
-        throw new Error(result.message || "Не удалось отправить сообщение");
-      }
-    } catch (err: any) {
-      setStatus({
-        submitting: false,
-        success: false,
-        error:
-          err.message ||
-          "Произошла ошибка при отправке вашего сообщения. Пожалуйста, попробуйте еще раз позже.",
-      });
     }
-  };
+
+    // ✅ Success
+    setStatus({ submitting: false, success: true, error: "" });
+    setFormData({
+      "Полное имя": "",
+      "Город": "",
+      "Выберите страну": "",
+      "Район": "",
+      "Электронная почта": "",
+      "Телефон": "",
+      "Сообщение": "",
+      "Согласие": false,
+    });
+  } catch (err: any) {
+    setStatus({
+      submitting: false,
+      success: false,
+      error:
+        err.message ||
+        "Произошла ошибка при отправке вашего сообщения. Пожалуйста, попробуйте еще раз позже.",
+    });
+  }
+};
+
 
   return (
     <>

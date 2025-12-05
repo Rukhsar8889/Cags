@@ -341,85 +341,69 @@ const ContactPage = () => {
 
  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
   e.preventDefault();
-  setStatus({ submitting: true, success: false, error: '' });
 
-  // 1) Build FormSubmit data (EMAIL)
-  const submissionData = new FormData();
-  Object.entries(formData).forEach(([key, value]) => {
-    submissionData.append(key, String(value));
+  setStatus({
+    submitting: true,
+    success: false,
+    error: '',
   });
 
-  submissionData.append('_subject', 'Query submitted from Contact Us page');
-  submissionData.append('_template', 'table');
-  submissionData.append('_cc', 'info@cagstobacco.com');
-  submissionData.append('_replyto', formData['Email']);
-
   try {
-    // 2) SAVE IN DATABASE via your Next.js API
-    // note: db should be different for test environment and production enviornment
-    try {
-      const dbResponse = await fetch('/api/contact-us', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          fullName: formData['Full Name'],
-          city: formData['City'],
-          country: formData['Select Country'],
-          district: formData['District'],
-          email: formData['Email'],
-          phone: formData['Phone'],
-          message: formData['Message'],
-          consent: formData['Consent'],
-        }),
-      });
-
-      const dbResult = await dbResponse.json().catch(() => null);
-
-      if (!dbResponse.ok || !dbResult?.success) {
-        console.error('DB save failed:', dbResult);
-        // we still continue to send the email even if DB fails
-      }
-    } catch (dbErr) {
-      console.error('DB error:', dbErr);
-      // still continue to email
-    }
-
-    // 3) SEND EMAIL via FormSubmit
-    // Note: this link[email] should come from enviornment variable
-    const response = await fetch('https://formsubmit.co/ajax/satis@cagstobacco.com', {
+    const response = await fetch('/api/contact-us', {
       method: 'POST',
-      body: submissionData,
-      headers: { Accept: 'application/json' },
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fullName: formData['Full Name'],
+        city: formData['City'],
+        country: formData['Select Country'],
+        district: formData['District'],
+        email: formData['Email'],
+        phone: formData['Phone'],
+        message: formData['Message'],
+        consent: formData['Consent'],
+        lang: 'en', // uncomment if you want to pass language
+      }),
     });
 
-    const result = await response.json();
-
-    if (result.success) {
-      setStatus({ submitting: false, success: true, error: '' });
-      // Reset form using the same keys
-      setFormData({
-        'Full Name': '',
-        'City': '',
-        'Select Country': '',
-        'District': '',
-        'Email': '',
-        'Phone': '',
-        'Message': '',
-        'Consent': false,
-      });
-    } else {
-      throw new Error(result.message || 'Failed to send message');
+    let result: any = null;
+    try {
+      result = await response.json();
+    } catch {
+      // ignore JSON parse errors, we'll fallback below
     }
+
+    if (!response.ok || !result?.success) {
+      throw new Error(result?.message || 'Failed to send message');
+    }
+
+    // ✅ Success
+    setStatus({
+      submitting: false,
+      success: true,
+      error: '',
+    });
+
+    setFormData({
+      'Full Name': '',
+      'City': '',
+      'Select Country': '',
+      'District': '',
+      'Email': '',
+      'Phone': '',
+      'Message': '',
+      'Consent': false,
+    });
   } catch (err: any) {
     setStatus({
       submitting: false,
       success: false,
       error:
-        err.message ||
+        err?.message ||
         'There was an error sending your message. Please try again later.',
     });
   }
 };
+
 
 
 

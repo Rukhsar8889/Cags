@@ -356,93 +356,55 @@ const ContactPageFr = () => {
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setStatus({ submitting: true, success: false, error: "" });
+  e.preventDefault();
+  setStatus({ submitting: true, success: false, error: "" });
 
-    // 1) Build FormSubmit data (EMAIL)
-    const submissionData = new FormData();
-    Object.entries(formData).forEach(([key, value]) => {
-      submissionData.append(key, String(value));
+  try {
+    const response = await fetch("/api/contact-us", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        fullName: formData["Nom complet"],
+        city: formData["Ville"],
+        country: formData["Pays"],
+        district: formData["Quartier"],
+        email: formData["Email"],
+        phone: formData["Téléphone"],
+        message: formData["Message"],
+        consent: formData["Consentement"],
+        lang: "fr", // 👈 important for language-aware mailer
+      }),
     });
 
-    submissionData.append(
-      "_subject",
-      "Nouvelle soumission depuis le formulaire de contact (Français)"
-    );
-    submissionData.append("_template", "table");
-    submissionData.append("_cc", "info@cagstobacco.com");
-    submissionData.append("_replyto", formData["Email"]);
+    const result = await response.json().catch(() => null);
 
-    try {
-      // 2) Save in DB via your Next.js API
-      try {
-        const dbResponse = await fetch("/api/contact-us", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            fullName: formData["Nom complet"],
-            city: formData["Ville"],
-            country: formData["Pays"],
-            district: formData["Quartier"],
-            email: formData["Email"],
-            phone: formData["Téléphone"],
-            message: formData["Message"],
-            consent: formData["Consentement"],
-          }),
-        });
-
-        const dbResult = await dbResponse.json().catch(() => null);
-
-        if (!dbResponse.ok || !dbResult?.success) {
-          console.error("DB save failed:", dbResult);
-          // don't block email send if DB fails
-        }
-      } catch (dbErr) {
-        console.error("DB error:", dbErr);
-        // still continue to email
-      }
-
-      // 3) Send email via FormSubmit (kept from your code)
-      const response = await fetch(
-        "https://formsubmit.co/ajax/satis@cagstobacco.com",
-        {
-          method: "POST",
-          body: submissionData,
-          headers: {
-            Accept: "application/json",
-          },
-        }
-      );
-
-      const result = await response.json();
-
-      if (result.success) {
-        setStatus({ submitting: false, success: true, error: "" });
-        setFormData({
-          "Nom complet": "",
-          "Ville": "",
-          "Pays": "",
-          "Quartier": "",
-          "Email": "",
-          "Téléphone": "",
-          "Message": "",
-          "Consentement": false,
-        });
-      } else {
-        throw new Error(
-          result.message || "Échec de l'envoi du message"
-        );
-      }
-    } catch (err: any) {
-      setStatus({
-        submitting: false,
-        success: false,
-        error:
-          err.message ||
-          "Une erreur s'est produite lors de l'envoi de votre message. Veuillez réessayer plus tard.",
-      });
+    if (!response.ok || !result?.success) {
+      throw new Error(result?.message || "Échec de l'envoi du message");
     }
-  };
+
+    // ✅ Success
+    setStatus({ submitting: false, success: true, error: "" });
+    setFormData({
+      "Nom complet": "",
+      "Ville": "",
+      "Pays": "",
+      "Quartier": "",
+      "Email": "",
+      "Téléphone": "",
+      "Message": "",
+      "Consentement": false,
+    });
+  } catch (err: any) {
+    setStatus({
+      submitting: false,
+      success: false,
+      error:
+        err.message ||
+        "Une erreur s'est produite lors de l'envoi de votre message. Veuillez réessayer plus tard.",
+    });
+  }
+};
+
 
   return (
     <>

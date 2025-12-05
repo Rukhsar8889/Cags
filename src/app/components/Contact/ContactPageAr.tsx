@@ -356,92 +356,55 @@ const ContactPageAr = () => {
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setStatus({ submitting: true, success: false, error: "" });
+  e.preventDefault();
+  setStatus({ submitting: true, success: false, error: "" });
 
-    // ---------- 1) Build FormSubmit payload (EMAIL) ----------
-    const submissionData = new FormData();
-    Object.entries(formData).forEach(([key, value]) => {
-      submissionData.append(key, String(value));
+  try {
+    const response = await fetch("/api/contact-us", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        fullName: formData["الاسم الكامل"],
+        city: formData["المدينة"],
+        country: formData["الدولة"],
+        district: formData["الحي"],
+        email: formData["البريد الإلكتروني"],
+        phone: formData["الهاتف"],
+        message: formData["الرسالة"],
+        consent: formData["الموافقة"],
+        lang: "ar",
+      }),
     });
 
-    submissionData.append(
-      "_subject",
-      "إرسال جديد من نموذج الاتصال (العربية)"
-    );
-    submissionData.append("_template", "table");
-    submissionData.append("_cc", "info@cagstobacco.com");
-    submissionData.append("_replyto", formData["البريد الإلكتروني"]);
+    const result = await response.json().catch(() => null);
 
-    try {
-      // ---------- 2) Save in DB via your Next.js API ----------
-      try {
-        const dbResponse = await fetch("/api/contact-us", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            fullName: formData["الاسم الكامل"],
-            city: formData["المدينة"],
-            country: formData["الدولة"],
-            district: formData["الحي"],
-            email: formData["البريد الإلكتروني"],
-            phone: formData["الهاتف"],
-            message: formData["الرسالة"],
-            consent: formData["الموافقة"],
-          }),
-        });
-
-        const dbResult = await dbResponse.json().catch(() => null);
-
-        if (!dbResponse.ok || !dbResult?.success) {
-          console.error("DB save failed:", dbResult);
-          // we log but don't block email sending
-        }
-      } catch (dbErr) {
-        console.error("DB error:", dbErr);
-        // still continue to email
-      }
-
-      // ---------- 3) Send email via FormSubmit (existing logic) ----------
-      const emailResponse = await fetch(
-        "https://formsubmit.co/ajax/satis@cagstobacco.com",
-        {
-          method: "POST",
-          body: submissionData,
-          headers: {
-            Accept: "application/json",
-          },
-        }
-      );
-
-      const emailResult = await emailResponse.json();
-
-      if (emailResult.success) {
-        setStatus({ submitting: false, success: true, error: "" });
-        // Reset form
-        setFormData({
-          "الاسم الكامل": "",
-          "المدينة": "",
-          "الدولة": "",
-          "الحي": "",
-          "البريد الإلكتروني": "",
-          "الهاتف": "",
-          "الرسالة": "",
-          "الموافقة": false,
-        });
-      } else {
-        throw new Error(emailResult.message || "فشل إرسال الرسالة");
-      }
-    } catch (err: any) {
-      setStatus({
-        submitting: false,
-        success: false,
-        error:
-          err.message ||
-          "حدث خطأ أثناء إرسال رسالتك. يرجى المحاولة مرة أخرى في وقت لاحق.",
-      });
+    if (!response.ok || !result?.success) {
+      throw new Error(result?.message || "فشل إرسال الرسالة");
     }
-  };
+
+    // ✅ Success
+    setStatus({ submitting: false, success: true, error: "" });
+    setFormData({
+      "الاسم الكامل": "",
+      "المدينة": "",
+      "الدولة": "",
+      "الحي": "",
+      "البريد الإلكتروني": "",
+      "الهاتف": "",
+      "الرسالة": "",
+      "الموافقة": false,
+    });
+  } catch (err: any) {
+    setStatus({
+      submitting: false,
+      success: false,
+      error:
+        err.message ||
+        "حدث خطأ أثناء إرسال رسالتك. يرجى المحاولة مرة أخرى في وقت لاحق.",
+    });
+  }
+};
+
 
   return (
     <>

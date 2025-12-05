@@ -1,4 +1,5 @@
 import { executeQuery } from '@/lib/database';
+import { sendContactEmail } from '@/lib/mailer';
 import { NextResponse } from 'next/server';
 
 export async function POST(request: Request) {
@@ -14,6 +15,7 @@ export async function POST(request: Request) {
       phone,
       message,
       consent,
+      lang
     } = body;
 
     // Simple validation
@@ -43,6 +45,20 @@ export async function POST(request: Request) {
     ];
 
     const result = await executeQuery(query, params);
+
+    // 2️⃣ Send email via Nodemailer
+   const info= await sendContactEmail({
+      fullName,
+      city: city || "",
+      country: country || "",
+      district: district || "",
+      email,
+      phone: phone || "",
+      message,
+      consent: !!consent,
+      lang
+    });
+ console.log("📧 Contact email sent:", info);
 
     return NextResponse.json({
       success: true,
