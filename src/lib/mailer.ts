@@ -133,7 +133,7 @@ export async function sendContactEmail(data: ContactEmailPayload) {
 
   // You can keep this hardcoded or move to env later
   const to = process.env.SENT_TO || "satis@cagstobacco.com";
-//   const to = "hello2mansoor@gmail.com";
+  //const to = "hello2mansoor@gmail.com";
   const from = process.env.SMTP_USER;
 
   if (!to || !from) {
