@@ -4,7 +4,7 @@ import { useState, FormEvent, ChangeEvent } from "react";
 import Link from "next/link";
 import styles from "./ContactPage.module.css";
 import "@fortawesome/fontawesome-free/css/all.min.css";
-import Footer from "../Footer"; // Or FooterFr if you have one
+import Footer from "../FooterFr"; // Or FooterFr if you have one
 
 const countries = [
   { value: "Afghanistan", label: "Afghanistan" },

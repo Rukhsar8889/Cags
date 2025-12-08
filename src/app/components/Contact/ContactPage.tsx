@@ -538,7 +538,7 @@ const ContactPage = () => {
 
                   <div className={styles.consentText}>
                     <label htmlFor="consent" className={styles.label}>
-                      By subscribing you accept data processing terms...
+                       By subscribing to our newsletter and providing your email address, you consent to the processing and sharing of your personal information, including but not limited to, receiving updates, offers, promotions, and similar email communications from <a href='https://www.tabakcrimea.com/manufacturers/cags-tobacco'>CAGS TOBACCO</a> <a href='https://wtprocessandmachinery.com/'>TOBACCO</a> AND TOBACCO PRODUCTS INC., its affiliated companies, employees, and third-party service providers engaged in messaging services. This notice is provided in compliance with the General Data Protection Regulation ("GDPR") and is designed to ensure the lawful processing and protection of your personal data. To learn more about your rights regarding the collection and processing of your personal data, please review our privacy policy or contact us.
                     </label>
                   </div>
                 </div>
