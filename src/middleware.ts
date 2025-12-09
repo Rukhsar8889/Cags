@@ -1,36 +1,43 @@
+import { NextRequest, NextResponse } from "next/server";
 
-import { NextRequest, NextResponse } from 'next/server';
-
-const BLOCKED = new Set(['TR']); 
-const isProd = process.env.NODE_ENV === 'production';
+const BLOCKED = new Set(["TR"]);
 
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|_next/data|favicon.ico|api|blocked|.*\\.(?:png|jpg|jpeg|gif|webp|svg|ico)$).*)',
+    "/((?!_next/static|_next/image|_next/data|favicon.ico|api|blocked|.*\\.(?:png|jpg|jpeg|gif|webp|svg|ico)$).*)",
   ],
 };
 
 export function middleware(req: NextRequest) {
-  const { searchParams } = req.nextUrl;
+  // Try multiple possible country headers (different services use different headers)
+  const country = 
+    req.headers.get("x-country-code")?.toUpperCase() || 
+    req.headers.get("CF-IPCountry")?.toUpperCase() || 
+    req.headers.get("x-vercel-ip-country")?.toUpperCase() || 
+    req.headers.get("x-geoip-country")?.toUpperCase() || 
+    req.headers.get("CloudFront-Viewer-Country")?.toUpperCase() || 
+    "";
 
-  // Dev overrides (disabled in prod)
-  const forced = isProd
-    ? ''
-    : (searchParams.get('__country') ||
-       req.cookies.get('debug-country')?.value ||
-       process.env.MW_DEBUG_COUNTRY ||
-       '').toUpperCase();
+  // Debug logging - check your server terminal
+  console.log('=== COUNTRY BLOCKING DEBUG ===');
+  console.log('Detected country code:', country || 'NOT DETECTED');
+  console.log('Request URL:', req.url);
+  console.log('User IP:', req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip') || 'unknown');
+  
+  // Log all headers for debugging
+  const headersObj: Record<string, string> = {};
+  req.headers.forEach((value, key) => {
+    headersObj[key] = value;
+  });
+  console.log('All headers:', headersObj);
+  console.log('=============================');
 
-  // Vercel provides this header on edge
-  const headerCountry = (req.headers.get('x-vercel-ip-country') || '').toUpperCase();
-
-  // Optional fallback to req.geo without TS error
-  const geoCountry = (((req as unknown) as { geo?: { country?: string } }).geo?.country || '').toUpperCase();
-
-  const country = forced || headerCountry || geoCountry;
-
-  if (country && BLOCKED.has(country)) {
-    return NextResponse.redirect(new URL('/blocked', req.url));
+  // Check if country is blocked
+  if (BLOCKED.has(country)) {
+    console.log(`🚫 BLOCKED: Access from ${country} (Turkey) redirected to /blocked`);
+    return NextResponse.redirect(new URL("/blocked", req.url));
   }
+
+  console.log(`✅ ALLOWED: Access from ${country || 'unknown country'}`);
   return NextResponse.next();
 }
