@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import * as XLSX from 'xlsx';
 
 // Added 'consent' to the type definition as requested in the column sequence
 type Contact = {
@@ -117,8 +118,107 @@ export default function ContactsTable() {
 
   const handleBulkExport = () => {
     const dataToExport = contacts.filter(c => selectedIds.includes(c.id));
-    console.log("Exporting:", dataToExport);
-    alert(`Exporting ${dataToExport.length} rows (Check console)`);
+    
+    if (dataToExport.length === 0) {
+      alert('No data to export');
+      return;
+    }
+
+    // Format data for Excel
+    const excelData = dataToExport.map((contact, index) => ({
+      'S.No': index + 1,
+      'Date': formatDate(contact.created_at),
+      'Name': contact.full_name,
+      'Email': contact.email,
+      'Phone': contact.phone || '-',
+      'Country': contact.country || '-',
+      'City': contact.city || '-',
+      'District': contact.district || '-',
+      'Message': contact.message || '-',
+      'Language': contact.language || '-',
+      'Consent': contact.consent ? 'Yes' : 'No',
+    }));
+
+    // Create workbook and worksheet
+    const ws = XLSX.utils.json_to_sheet(excelData);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Contacts');
+
+    // Set column widths
+    const colWidths = [
+      { wch: 6 },  // S.No
+      { wch: 20 }, // Date
+      { wch: 20 }, // Name
+      { wch: 25 }, // Email
+      { wch: 15 }, // Phone
+      { wch: 15 }, // Country
+      { wch: 15 }, // City
+      { wch: 15 }, // District
+      { wch: 30 }, // Message
+      { wch: 10 }, // Language
+      { wch: 10 }, // Consent
+    ];
+    ws['!cols'] = colWidths;
+
+    // Generate filename with timestamp
+    const timestamp = new Date().toISOString().slice(0, 10);
+    const filename = `contacts_selected_${timestamp}.xlsx`;
+
+    // Download the file
+    XLSX.writeFile(wb, filename);
+  };
+
+  // Export to Excel with optional filtering
+  const handleExportToExcel = (useFiltered: boolean = false) => {
+    const dataToExport = useFiltered ? filteredContacts : contacts;
+    
+    if (dataToExport.length === 0) {
+      alert('No data to export');
+      return;
+    }
+
+    // Format data for Excel
+    const excelData = dataToExport.map((contact, index) => ({
+      'S.No': index + 1,
+      'Date': formatDate(contact.created_at),
+      'Name': contact.full_name,
+      'Email': contact.email,
+      'Phone': contact.phone || '-',
+      'Country': contact.country || '-',
+      'City': contact.city || '-',
+      'District': contact.district || '-',
+      'Message': contact.message || '-',
+      'Language': contact.language || '-',
+      'Consent': contact.consent ? 'Yes' : 'No',
+    }));
+
+    // Create workbook and worksheet
+    const ws = XLSX.utils.json_to_sheet(excelData);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Contacts');
+
+    // Set column widths
+    const colWidths = [
+      { wch: 6 },  // S.No
+      { wch: 20 }, // Date
+      { wch: 20 }, // Name
+      { wch: 25 }, // Email
+      { wch: 15 }, // Phone
+      { wch: 15 }, // Country
+      { wch: 15 }, // City
+      { wch: 15 }, // District
+      { wch: 30 }, // Message
+      { wch: 10 }, // Language
+      { wch: 10 }, // Consent
+    ];
+    ws['!cols'] = colWidths;
+
+    // Generate filename with timestamp
+    const timestamp = new Date().toISOString().slice(0, 10);
+    const filename = useFiltered ? `contacts_filtered_${timestamp}.xlsx` : `contacts_all_${timestamp}.xlsx`;
+
+    // Download the file
+    XLSX.writeFile(wb, filename);
   };
 
   const formatDate = (dateString: string) => {
@@ -137,13 +237,15 @@ export default function ContactsTable() {
   if (isLoading) return <div className="p-12 text-center text-sm font-medium text-black">Loading contacts...</div>;
 
   return (
-    <div className="w-full space-y-4">
+    <div className="w-full ">
       
       {/* 🔹 HEADER & CONTROLS */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-lg shadow-sm border border-gray-200">
+      <div className="flex flex-col md:flex-row justify-between items-start 
+      md:items-center gap-4 bg-white p-4 rounded-lg shadow-sm border 
+      border-gray-200">
         <div>
           <h2 className="text-lg font-bold text-black">Contact List</h2>
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-lg text-gray-500 mt-1">
             Total records: {filteredContacts.length}
           </p>
         </div>
@@ -156,21 +258,38 @@ export default function ContactsTable() {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
             />
-            {selectedIds.length > 0 && (
+            <div className="flex gap-2 flex-wrap">
+              <button 
+                onClick={() => handleExportToExcel(true)} 
+                className="px-3 py-2 text-xs font-semibold bg-green-600 text-white rounded hover:bg-green-700 transition flex items-center gap-1 whitespace-nowrap"
+                title="Export filtered results"
+              >
+                📊 Export Filtered
+              </button>
+              <button 
+                onClick={() => handleExportToExcel(false)} 
+                className="px-3 py-2 text-xs font-semibold bg-blue-600 text-white rounded hover:bg-blue-700 transition flex items-center gap-1 whitespace-nowrap"
+                title="Export all data"
+              >
+                📥 Export All
+              </button>
+              {selectedIds.length > 0 && (
                 <button 
                     onClick={handleBulkExport} 
-                    className="px-4 py-2 text-xs font-semibold bg-black text-white rounded hover:bg-gray-800 transition"
+                    className="px-3 py-2 text-xs font-semibold bg-black text-white rounded hover:bg-gray-800 transition flex items-center gap-1 whitespace-nowrap"
+                    title="Export selected records"
                 >
-                    Export ({selectedIds.length})
+                    ✓ Selected ({selectedIds.length})
                 </button>
-            )}
+              )}
+            </div>
         </div>
       </div>
 
       {/* 🔹 TABLE CONTAINER */}
       <div className="w-full overflow-hidden bg-white rounded-lg shadow border border-gray-200">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[1400px] border-collapse text-left">
+          <table className="w-full min-w-[100%] border-collapse text-left">
             {/* Table Header */}
             <thead className="bg-gray-100 border-b border-gray-200">
               <tr>
@@ -182,18 +301,18 @@ export default function ContactsTable() {
                     className="rounded border-gray-400 text-black focus:ring-0 cursor-pointer"
                   />
                 </th>
-                <th className="px-4 py-3 text-xs font-bold text-black uppercase tracking-wider whitespace-nowrap">S.No</th>
-                <th className="px-4 py-3 text-xs font-bold text-black uppercase tracking-wider whitespace-nowrap">Date</th>
-                <th className="px-4 py-3 text-xs font-bold text-black uppercase tracking-wider whitespace-nowrap">Name</th>
-                <th className="px-4 py-3 text-xs font-bold text-black uppercase tracking-wider whitespace-nowrap">Email</th>
-                <th className="px-4 py-3 text-xs font-bold text-black uppercase tracking-wider whitespace-nowrap">Phone</th>
-                <th className="px-4 py-3 text-xs font-bold text-black uppercase tracking-wider whitespace-nowrap">Country</th>
-                <th className="px-4 py-3 text-xs font-bold text-black uppercase tracking-wider whitespace-nowrap">City</th>
-                <th className="px-4 py-3 text-xs font-bold text-black uppercase tracking-wider whitespace-nowrap">District</th>
-                <th className="px-4 py-3 text-xs font-bold text-black uppercase tracking-wider min-w-[200px]">Message</th>
-                <th className="px-4 py-3 text-xs font-bold text-black uppercase tracking-wider whitespace-nowrap">Consent</th>
-                <th className="px-4 py-3 text-xs font-bold text-black uppercase tracking-wider whitespace-nowrap">Lang</th>
-                <th className="px-4 py-3 text-xs font-bold text-black uppercase tracking-wider text-center sticky right-0 bg-gray-100 z-10 shadow-sm">Actions</th>
+                <th className="px-4 py-2 text-lg font-bold text-black uppercase text-center tracking-wider">S.No</th>
+                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center ">Date</th>
+                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center whitespace-nowrap ">Name</th>
+                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center whitespace-nowrap">Email</th>
+                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center whitespace-nowrap">Phone</th>
+                <th className="px-4 py-2 text-lg font-bold text-black uppercase tracking-wider text-center whitespace-nowrap">Country</th>
+                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center whitespace-nowrap">City</th>
+                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center whitespace-nowrap">District</th>
+                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center whitespace-nowrap ">Message</th>
+                <th className="px-2 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center whitespace-nowrap">Lang</th>
+                <th className="px-2 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center whitespace-nowrap">Consent</th>
+                <th className="px-2 py-2 text-lg font-bold text-black uppercase tracking-wider text-center sticky right-0 bg-gray-100 z-10 shadow-sm">Action</th>
               </tr>
             </thead>
 
@@ -205,13 +324,13 @@ export default function ContactsTable() {
                     return (
                         <tr 
                           key={contact.id} 
-                          className={`
-                            group transition-colors duration-150 ease-in-out align-middle
+                          className={`text-center
+                            group transition-colors duration-150 ease-in-out align-top
                             ${isSelected ? 'bg-blue-50' : 'even:bg-gray-50 hover:bg-blue-50/30'}
                           `}
                         >
                           {/* Checkbox */}
-                          <td className="px-4 py-3 align-middle">
+                          <td className="px-4 py-3  align-top">
                             <input
                               type="checkbox"
                               checked={isSelected}
@@ -221,54 +340,77 @@ export default function ContactsTable() {
                           </td>
 
                           {/* 1. S.No */}
-                          <td className="px-4 py-3 text-xs text-black align-middle font-medium">
+                          <td className="px-4 py-3 text-center text-lg text-black align-top font-medium">
                             {startIndex + index + 1}
                           </td>
 
                           {/* 2. Date */}
-                          <td className="px-4 py-3 text-xs text-black align-middle whitespace-nowrap">
+                          <td className="px-4 py-3 min-w-[150px] text-lg text-center text-black align-top font-normal">
+                           <div className='nowrap leading-relaxed'>
                             {formatDate(contact.created_at)}
+                           </div>
+                            
                           </td>
 
                           {/* 3. Name */}
-                          <td className="px-4 py-3 text-xs text-black align-middle font-semibold whitespace-nowrap">
+                          <td className="px-4 py-3  text-lg text-center text-black align-top font-normal">
+                            <div className='line-clamp-2 leading-relaxed'>
                             {contact.full_name}
+                            </div>
                           </td>
 
                           {/* 4. Email */}
-                          <td className="px-4 py-3 text-xs text-black align-middle whitespace-nowrap">
-                            {contact.email}
+                          <td className="px-4 py-3 text-lg  text-center text-black align-top ">
+                             <div className='line-clamp-2 leading-relaxed'>
+                               {contact.email}
+                               </div>
+                           
                           </td>
 
                           {/* 5. Phone */}
-                          <td className="px-4 py-3 text-xs text-black align-middle whitespace-nowrap">
+                          <td className="px-4 py-3  text-lg text-center text-black align-top ">
+                           <div className='line-clamp-2 leading-relaxed'>
                             {contact.phone}
+                            </div>
+                            
                           </td>
 
                           {/* 6. Country */}
-                          <td className="px-4 py-3 text-xs text-black align-middle whitespace-nowrap">
+                          <td className="px-4 py-3  text-lg text-center text-black align-top ">
+                            <div className='line-clamp-2 leading-relaxed'>
                             {contact.country}
+                            </div>
                           </td>
 
                           {/* 7. City */}
-                          <td className="px-4 py-3 text-xs text-black align-middle whitespace-nowrap">
+                          <td className="px-4 py-3 text-lg text-center text-black align-top ">
+                            <div className='line-clamp-2 leading-relaxed'>
                             {contact.city}
+                            </div>
                           </td>
 
                           {/* 8. District */}
-                          <td className="px-4 py-3 text-xs text-black align-middle whitespace-nowrap">
+                          <td className="px-4 py-3 text-lg text-center text-black align-top">
+                            <div className='line-clamp-2 leading-relaxed'>
                             {contact.district || '-'}
+                            </div>
                           </td>
 
                           {/* 9. Message */}
-                          <td className="px-4 py-3 text-xs text-black align-middle">
-                            <div className="line-clamp-2 max-w-[250px] leading-relaxed" title={contact.message}>
+                          <td className="px-4 py-3 max-w-[250px]  text-lg text-center text-black align-top">
+                            <div className="line-clamp-2 text-lg leading-relaxed" title={contact.message}>
                                 {contact.message}
                             </div>
                           </td>
 
+                          {/* 11. Lang */}
+                          <td className="px-4 py-3 text-center text-lg text-black align-top uppercase">
+                            <span className="px-4  py-2 bg-yellow-100 rounded text-lg font-semibold">
+                                {contact.language || 'EN'}
+                            </span>
+                          </td>
                           {/* 10. Consent (Boolean/String handling) */}
-                          <td className="px-4 py-3 text-xs text-black align-middle text-center">
+                          <td className="px-4 py-3 text-center text-lg text-black align-top text-center">
                              {/* Adjust logic depending on your actual data shape */}
                              {contact.consent ? (
                                 <span className="text-green-600 font-bold">Yes</span>
@@ -277,16 +419,10 @@ export default function ContactsTable() {
                              )}
                           </td>
 
-                          {/* 11. Lang */}
-                          <td className="px-4 py-3 text-xs text-black align-middle uppercase">
-                            <span className="px-2 py-1 bg-gray-200 rounded text-[10px] font-bold">
-                                {contact.language || 'EN'}
-                            </span>
-                          </td>
 
                           {/* 12. Actions (Delete) - Sticky Right */}
                           <td className={`
-                            px-4 py-3 text-center align-middle sticky right-0 z-10 border-l border-gray-100
+                            px-2 py-3 text-center align-top sticky right-0 z-10 border-l border-gray-100
                             ${isSelected ? 'bg-blue-50' : 'bg-white group-even:bg-gray-50 group-hover:bg-blue-50/30'}
                           `}>
                             <button 
@@ -301,7 +437,7 @@ export default function ContactsTable() {
                                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                               ) : (
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6">
                                   <path fillRule="evenodd" d="M16.5 4.478v.227a48.816 48.816 0 0 1 3.878.512.75.75 0 1 1-.256 1.478l-.209-.035-1.005 13.07a3 3 0 0 1-2.991 2.77H8.084a3 3 0 0 1-2.991-2.77L4.087 6.66l-.209.035a.75.75 0 0 1-.256-1.478A48.567 48.567 0 0 1 7.5 4.705v-.227c0-1.564 1.213-2.9 2.816-2.951a52.662 52.662 0 0 1 3.369 0c1.603.051 2.815 1.387 2.815 2.951Zm-6.136-1.452a51.196 51.196 0 0 1 3.273 0C14.39 3.05 15 3.684 15 4.478v.113a49.488 49.488 0 0 0-6 0v-.113c0-.794.609-1.428 1.364-1.452Zm-3.552 5.576a.75.75 0 1 0-1.498.058l.5 8.5a.75.75 0 0 0 1.498-.058l-.5-8.5Zm4.8 0a.75.75 0 1 0-1.5 0v8.5a.75.75 0 0 0 1.5 0v-8.5Zm3.302.029a.75.75 0 1 0-1.498-.058l-.5 8.5a.75.75 0 0 0 1.498.058l.5-8.5Z" clipRule="evenodd" />
                                 </svg>
                               )}

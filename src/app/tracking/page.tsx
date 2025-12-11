@@ -31,7 +31,7 @@ export default function LogsPage() {
     <div className="container py-5">
       <div className="row mb-4">
         <div className="col">
-          <h1 className="fw-bold">Website Traffic</h1>
+          <h1 className="fw-bold ">Website Traffic</h1>
           <p className="text-muted">Real-time monitoring of visitor access and blocked attempts.</p>
         </div>
       </div>

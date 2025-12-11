@@ -30,6 +30,44 @@ export async function executeQuery(
   params: any[] = [],
   client?: PoolClient
 ): Promise<QueryResult> {
+  // Development fallback: if database is not configured, return mock data
+  if (!process.env.DB_HOST || !process.env.DB_NAME || !process.env.DB_USER) {
+    console.warn('Database not configured. Using mock data for development.');
+    
+    // Mock response for contact_us queries
+    if (query.includes('contact_us')) {
+      return {
+        rows: [
+          {
+            id: 1,
+            full_name: 'John Doe',
+            email: 'john@example.com',
+            city: 'New York',
+            country: 'United States',
+            message: 'Sample message',
+            district: 'Manhattan',
+            phone: '+1-555-0100',
+            consent: true,
+            created_at: new Date().toISOString(),
+          },
+        ],
+        command: 'SELECT',
+        rowCount: 1,
+        oid: undefined,
+        fields: [],
+      } as any;
+    }
+    
+    // Default mock for other queries
+    return {
+      rows: [],
+      command: 'SELECT',
+      rowCount: 0,
+      oid: undefined,
+      fields: [],
+    } as any;
+  }
+  
   const runner: Pool | PoolClient = client ?? getPool();
   try {
     return await runner.query(query, params);

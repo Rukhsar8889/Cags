@@ -16,7 +16,11 @@ export async function GET(request: Request) {
       data: result.rows, 
     });
   } catch (err: any) {
-    console.error("Error fetching contacts:", err);
+    console.error("Error fetching contacts:", {
+      message: err?.message,
+      code: err?.code,
+      detail: err?.detail,
+    });
     return NextResponse.json(
       { success: false, error: "Server error" },
       { status: 500 }
