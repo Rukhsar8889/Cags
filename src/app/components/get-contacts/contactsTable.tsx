@@ -234,7 +234,8 @@ export default function ContactsTable() {
 
   const allVisibleSelected = currentData.length > 0 && currentData.every(c => selectedIds.includes(c.id));
 
-  if (isLoading) return <div className="p-12 text-center text-sm font-medium text-black">Loading contacts...</div>;
+  if (isLoading) return <div className="p-12 text-center text-sm font-medium 
+  text-black">Loading contacts...</div>;
 
   return (
     <div className="w-full ">
@@ -254,21 +255,27 @@ export default function ContactsTable() {
             <input
                 type="text"
                 placeholder="Search records..."
-                className="w-full sm:w-64 px-3 py-2 text-xs border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-gray-400 text-black placeholder-gray-400"
+                className="w-full sm:w-64 px-3 py-2 text-xs border border-gray-300 rounded 
+                focus:outline-none 
+                focus:ring-1 focus:ring-gray-400 text-black placeholder-gray-400"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
             />
             <div className="flex gap-2 flex-wrap">
               <button 
                 onClick={() => handleExportToExcel(true)} 
-                className="px-3 py-2 text-xs font-semibold bg-green-600 text-white rounded hover:bg-green-700 transition flex items-center gap-1 whitespace-nowrap"
+                className="px-3 py-2 text-xs font-semibold bg-green-600 text-white rounded 
+                hover:bg-green-700 
+                transition flex items-center gap-1 whitespace-nowrap"
                 title="Export filtered results"
               >
                 📊 Export Filtered
               </button>
               <button 
                 onClick={() => handleExportToExcel(false)} 
-                className="px-3 py-2 text-xs font-semibold bg-blue-600 text-white rounded hover:bg-blue-700 transition flex items-center gap-1 whitespace-nowrap"
+                className="px-3 py-2 text-xs font-semibold bg-blue-600 text-white rounded 
+                hover:bg-blue-700 
+                transition flex items-center gap-1 whitespace-nowrap"
                 title="Export all data"
               >
                 📥 Export All
@@ -276,7 +283,9 @@ export default function ContactsTable() {
               {selectedIds.length > 0 && (
                 <button 
                     onClick={handleBulkExport} 
-                    className="px-3 py-2 text-xs font-semibold bg-black text-white rounded hover:bg-gray-800 transition flex items-center gap-1 whitespace-nowrap"
+                    className="px-3 py-2 text-xs font-semibold bg-black text-white rounded 
+                    hover:bg-gray-800 
+                    transition flex items-center gap-1 whitespace-nowrap"
                     title="Export selected records"
                 >
                     ✓ Selected ({selectedIds.length})
@@ -301,18 +310,30 @@ export default function ContactsTable() {
                     className="rounded border-gray-400 text-black focus:ring-0 cursor-pointer"
                   />
                 </th>
-                <th className="px-4 py-2 text-lg font-bold text-black uppercase text-center tracking-wider">S.No</th>
-                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center ">Date</th>
-                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center whitespace-nowrap ">Name</th>
-                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center whitespace-nowrap">Email</th>
-                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center whitespace-nowrap">Phone</th>
-                <th className="px-4 py-2 text-lg font-bold text-black uppercase tracking-wider text-center whitespace-nowrap">Country</th>
-                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center whitespace-nowrap">City</th>
-                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center whitespace-nowrap">District</th>
-                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center whitespace-nowrap ">Message</th>
-                <th className="px-2 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center whitespace-nowrap">Lang</th>
-                <th className="px-2 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center whitespace-nowrap">Consent</th>
-                <th className="px-2 py-2 text-lg font-bold text-black uppercase tracking-wider text-center sticky right-0 bg-gray-100 z-10 shadow-sm">Action</th>
+                <th className="px-4 py-2 text-lg font-bold text-black uppercase text-center 
+                tracking-wider">S.No</th>
+                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider
+                 text-center ">Date</th>
+                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center 
+                whitespace-nowrap ">Name</th>
+                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center 
+                whitespace-nowrap">Email</th>
+                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center 
+                whitespace-nowrap">Phone</th>
+                <th className="px-4 py-2 text-lg font-bold text-black uppercase tracking-wider text-center 
+                whitespace-nowrap">Country</th>
+                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center 
+                whitespace-nowrap">City</th>
+                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center 
+                whitespace-nowrap">District</th>
+                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center 
+                whitespace-nowrap ">Message</th>
+                <th className="px-2 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center 
+                whitespace-nowrap">Lang</th>
+                <th className="px-2 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center 
+                whitespace-nowrap">Consent</th>
+                <th className="px-2 py-2 text-lg font-bold text-black uppercase tracking-wider text-center 
+                sticky right-0 bg-gray-100 z-10 shadow-sm">Action</th>
               </tr>
             </thead>
 
@@ -345,7 +366,8 @@ export default function ContactsTable() {
                           </td>
 
                           {/* 2. Date */}
-                          <td className="px-4 py-3 min-w-[150px] text-lg text-center text-black align-top font-normal">
+                          <td className="px-4 py-3 min-w-[150px] text-lg text-center text-black align-top 
+                          font-normal">
                            <div className='nowrap leading-relaxed'>
                             {formatDate(contact.created_at)}
                            </div>

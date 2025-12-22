@@ -19,6 +19,7 @@
     "boostrap": "^2.0.0",
     "bootstrap": "^5.3.7",
     "geoip-lite": "^1.4.10",
+    "lucide-react": "^0.561.0",
     "next": "^15.4.1",
     "next-sitemap": "^4.2.3",
     "nodemailer": "^7.0.11",
