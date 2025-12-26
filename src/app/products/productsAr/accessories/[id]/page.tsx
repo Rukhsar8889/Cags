@@ -1,19 +1,10 @@
-import { allProducts, Product } from './products'; 
+import { allProducts } from './products'; 
 //  import { allProducts, Product } from "@/app/products/data/products";
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { FaChevronRight } from 'react-icons/fa';
 import styles from "@/app/products/products.module.css";
 import FooterAr from '@/app/components/FooterAr';
-
-export async function generateStaticParams() {
-  return allProducts
-    .filter((product) => product.category === 'accessories')
-    .map((product) => ({
-      id: product.id.toString(),
-    }));
-}
 
 // Define the type for a single Product 
 // This should match the structure of an object in your new allProducts array

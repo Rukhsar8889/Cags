@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import TubesClients from './TubesClients'; // <-- Import the client component you just renamed
+export const dynamic = 'force-static';
 
 // --- 1. SEO METADATA ---
 // This object is automatically read by Next.js to set the <head> tags for the page.

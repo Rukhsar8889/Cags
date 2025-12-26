@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 const BLOCKED = new Set(["TR"]);
 
 // 1. List of pages to protect
-const PROTECTED_PAGES = ["/dashboard", "/profile", "/admin", "/settings", "/account", "/tracking", "/getcontacts"];
+const PROTECTED_PAGES = ["/dashboard", "/tracking", "/getcontacts"];
 
 export const config = {
   matcher: [

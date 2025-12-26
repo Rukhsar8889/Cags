@@ -1,10 +1,10 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState, type ChangeEvent } from "react";
 
 export default function UploadPage() {
-  const [allowed, setAllowed] = useState(false);
   const [error, setError] = useState("");
-  const uploadFile = async (e: any) => {
+
+  const uploadFile = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -27,7 +27,7 @@ export default function UploadPage() {
       if (res.ok) {
         alert(out.msg);
       } else {
-        alert(out.error);
+        setError(out.error);
       }
     } catch (err) {
       alert("An error occurred during upload.");

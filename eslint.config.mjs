@@ -14,6 +14,17 @@ const eslintConfig = [
   {
     rules: {
       quotes: "off", // disable enforcing single vs double quotes
+      "react/no-unescaped-entities": "off",
+      "@typescript-eslint/no-unused-vars": [
+        "warn",
+        {
+          argsIgnorePattern: "^_",
+          varsIgnorePattern: "^_",
+          caughtErrorsIgnorePattern: "^_",
+        },
+      ],
+      "@typescript-eslint/no-explicit-any": "warn",
+      "prefer-const": "warn",
       // or use: quotes: ["warn", "single"]git --version
 
     },

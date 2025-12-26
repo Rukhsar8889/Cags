@@ -44,18 +44,6 @@ export const metadata: Metadata = {
     images: ['/Logo.png'],
   },
 };
-const publisherSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Cagsgrp",
-  "url": "https://cagsgrp.com",
-  "logo": "http://cagsgrp.com/Logo.png", // <-- IMPORTANT: Replace with your actual logo URL
-  "sameAs": [ // <-- IMPORTANT: Add your real social media links
-    "https://www.facebook.com/cagssocial",
-    "https://www.linkedin.com/company/cagsgrp/",
-    "https://www.instagram.com/cagsgrp?igsh=MXI1MnZ2MXNsYmVvdw%3D%3D&utm_source=qr",
-  ]
-};
 
 // This is the main page component. It is a Server Component by default.
 export default function AccessoriesPage() {

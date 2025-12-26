@@ -1,5 +1,4 @@
 'use client';
-
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -12,8 +11,7 @@ import {
   X,
   LogOut
 } from 'lucide-react';
-import LogoutButton from './logout'; // Ensure this component is in the same folder
-
+import LogoutButton from './logout'; 
 const navLinks = [
   { name: 'Tracking', href: '/dashboard/tracking', icon: Activity },
   { name: 'Contacts', href: '/dashboard/get_contacts', icon: Package },

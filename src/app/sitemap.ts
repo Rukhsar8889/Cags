@@ -15,139 +15,139 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       url: siteUrl,
       lastModified: new Date().toISOString(),
-      changeFrequency: 'yearly' as 'yearly',
+      changeFrequency: 'yearly' as const,
       priority: 1.0,
     },
     {
       url: `${siteUrl}/about`,
       lastModified: new Date().toISOString(),
-      changeFrequency: 'monthly' as 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
     {
       url: `${siteUrl}/career`,
       lastModified: new Date().toISOString(),
-      changeFrequency: 'monthly' as 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
     {
       url: `${siteUrl}/distribution`,
       lastModified: new Date().toISOString(),
-      changeFrequency: 'monthly' as 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
     {
       url: `${siteUrl}/career`,
       lastModified: new Date().toISOString(),
-      changeFrequency: 'monthly' as 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
-     {
+    {
       url: `${siteUrl}/contact`,
       lastModified: new Date().toISOString(),
-      changeFrequency: 'monthly' as 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
-     {
+    {
       url: `${siteUrl}/certificates`,
       lastModified: new Date().toISOString(),
-      changeFrequency: 'monthly' as 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
-     {
+    {
       url: `${siteUrl}/events`,
       lastModified: new Date().toISOString(),
-      changeFrequency: 'monthly' as 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
-     {
+    {
       url: `${siteUrl}/faqs`,
       lastModified: new Date().toISOString(),
-      changeFrequency: 'monthly' as 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
-     {
+    {
       url: `${siteUrl}/history`,
       lastModified: new Date().toISOString(),
-      changeFrequency: 'monthly' as 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
-     {
+    {
       url: `${siteUrl}/brands`,
       lastModified: new Date().toISOString(),
-      changeFrequency: 'monthly' as 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
-     {
+    {
       url: `${siteUrl}/products`,
       lastModified: new Date().toISOString(),
-      changeFrequency: 'monthly' as 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
-     {
+    {
       url: `${siteUrl}/products/accessories`,
       lastModified: new Date().toISOString(),
-      changeFrequency: 'monthly' as 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
-     {
+    {
       url: `${siteUrl}/products/accessories/[id]`,
       lastModified: new Date().toISOString(),
-      changeFrequency: 'monthly' as 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
-     {
+    {
       url: `${siteUrl}/products/papers`,
       lastModified: new Date().toISOString(),
-      changeFrequency: 'monthly' as 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
-     {
+    {
       url: `${siteUrl}/products/papers/[id]`,
       lastModified: new Date().toISOString(),
-      changeFrequency: 'monthly' as 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
-     {
+    {
       url: `${siteUrl}/products/tobacco`,
       lastModified: new Date().toISOString(),
-      changeFrequency: 'monthly' as 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
-     {
+    {
       url: `${siteUrl}/products/tobacco/[id]`,
       lastModified: new Date().toISOString(),
-      changeFrequency: 'monthly' as 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
-     {
+    {
       url: `${siteUrl}/products/tubes`,
       lastModified: new Date().toISOString(),
-      changeFrequency: 'monthly' as 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
-     {
+    {
       url: `${siteUrl}/products/tubes/[id]`,
       lastModified: new Date().toISOString(),
-      changeFrequency: 'monthly' as 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
-     {
+    {
       url: `${siteUrl}/privacypolicy`,
       lastModified: new Date().toISOString(),
-      changeFrequency: 'monthly' as 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
-     {
+    {
       url: `${siteUrl}/blogs`,
       lastModified: new Date().toISOString(),
-      changeFrequency: 'monthly' as 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
-     {
+    {
       url: `${siteUrl}/blogs/[slug]`,
       lastModified: new Date().toISOString(),
-      changeFrequency: 'monthly' as 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
     // Add any other static pages here

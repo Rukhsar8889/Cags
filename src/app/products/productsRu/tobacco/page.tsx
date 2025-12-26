@@ -2,6 +2,7 @@
 import { Metadata } from 'next';
 // IMPORTANT: We import the component with a new name to avoid conflicts
 import ClientComponent from './clientstobacco'; 
+export const dynamic = 'force-static';
 
 // Metadata for the Tobacco page
 export const metadata: Metadata = {

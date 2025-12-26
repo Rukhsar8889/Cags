@@ -2,6 +2,7 @@ import { allProducts, Product } from './products';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import ClientTube from './clientTube';
+export const dynamic = 'force-static';
 
 export async function generateStaticParams() {
   return allProducts
@@ -44,8 +45,9 @@ const product = allProducts.find(
 }
 
 // Dynamic Metadata for Cigarette Tubes
-export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
-  const product = getProductById(params.id);
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  const product = getProductById(id);
 
   if (!product) {
     return {
@@ -93,8 +95,8 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
 }
 
 
-export default function tubesDetailPage({ params }: { params: { id: string } }) {
-  const id = params.id;
+export default async function tubesDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const product = getProductById(id);
 
   if (!product) {

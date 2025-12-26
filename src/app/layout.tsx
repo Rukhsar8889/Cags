@@ -11,6 +11,8 @@ import { headers } from 'next/headers';
 import fs from 'fs';
 import path from 'path';
 
+export const dynamic = 'force-dynamic';
+
 const latoFont = Lato({ 
   subsets: ["latin"], 
   weight: ['400', '700'], 
@@ -68,7 +70,7 @@ export default async function RootLayout({
     
     // 1. Get raw IP
     const forwardedFor = headerList.get("x-forwarded-for");
-    let initialIp = forwardedFor ? forwardedFor.split(',')[0] : "::1";
+    const initialIp = forwardedFor ? forwardedFor.split(',')[0] : "::1";
     
     // 2. Fetch Detailed Geo Data
     const geoData = await getVisitorGeoData(initialIp);
@@ -104,7 +106,7 @@ export default async function RootLayout({
     if (fs.existsSync(filePath)) {
       const fileContent = fs.readFileSync(filePath, 'utf-8');
       if (fileContent) {
-        try { logs = JSON.parse(fileContent); } catch (e) { logs = []; }
+        try { logs = JSON.parse(fileContent); } catch (_e) { logs = []; }
       }
     }
     logs.push(visitData);

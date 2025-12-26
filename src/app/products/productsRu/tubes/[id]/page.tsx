@@ -1,11 +1,11 @@
-import { allProducts, Product } from './products'; 
+import { allProducts } from './products'; 
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { FaChevronRight } from 'react-icons/fa';
 import styles from "@/app/products/products.module.css";
 import FooterRu from '@/app/components/FooterRu';
 
+export const dynamic = 'force-static';
 
 export async function generateStaticParams() {
   return allProducts

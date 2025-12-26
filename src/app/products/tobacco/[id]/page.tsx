@@ -2,6 +2,8 @@ import { allProducts, Product } from './products';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import ClientTobacco from './clientTobacco';
+export const dynamic = 'force-static';
+
 export async function generateStaticParams() {
   return allProducts
     .filter((product) => product.category === 'tobacco')
@@ -33,8 +35,9 @@ function getProductById(id: string): Product | undefined {
 }
 
 // Dynamic Metadata for Shisha Tobacco
-export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
-  const product = getProductById(params.id);
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  const product = getProductById(id);
 
   if (!product) {
     return {
@@ -82,9 +85,9 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
 }
 
 
-export default function TobaccoDetailPage({ params }: { params: { id: string } }) {
+export default async function TobaccoDetailPage({ params }: { params: Promise<{ id: string }> }) {
   
-  const id = params.id;
+  const { id } = await params;
   const product = getProductById(id);
   // If the product doesn't exist, call notFound() to render the 404 page.
   // Returning it makes the control flow explicit.

@@ -1,8 +1,8 @@
-import { allProducts, Product } from './products'; 
+import { allProducts } from './products'; 
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { FaChevronRight } from 'react-icons/fa';
+export const dynamic = 'force-dynamic';
 import styles from "@/app/products/products.module.css";
 import FooterAr from '@/app/components/FooterAr';
 

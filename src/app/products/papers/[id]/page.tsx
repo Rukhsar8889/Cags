@@ -4,6 +4,7 @@ import { allProducts } from './products'; // NOTE: Path assumed for clarity
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ClientPapers from './clientPapers';
+export const dynamic = 'force-static';
 
 /**
  * Generates static paths for all paper products at build time.
@@ -59,8 +60,9 @@ function getProductById(id: string): Product | undefined {
  * Dynamically generates metadata for the page based on the product.
  * This is crucial for SEO.
  */
-export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
-  const product = getProductById(params.id);
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  const product = getProductById(id);
 
   if (!product) {
     return {
@@ -107,8 +109,9 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
  * The server component for the paper detail page.
  * It fetches data and passes it to a client component for rendering.
  */
-export default function PaperDetailPage({ params }: { params: { id: string } }) {
-  const product = getProductById(params.id);
+export default async function PaperDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const product = getProductById(id);
 
   // If the product doesn't exist, render the not-found page
   if (!product) {

@@ -27,9 +27,9 @@ export async function getClient(): Promise<PoolClient> {
 // UPDATED: optional client param (old calls still work)
 export async function executeQuery(
   query: string,
-  params: any[] = [],
+  params: unknown[] = [],
   client?: PoolClient
-): Promise<QueryResult> {
+): Promise<QueryResult<Record<string, unknown>>> {
   // Development fallback: if database is not configured, return mock data
   if (!process.env.DB_HOST || !process.env.DB_NAME || !process.env.DB_USER) {
     console.warn('Database not configured. Using mock data for development.');
@@ -55,7 +55,7 @@ export async function executeQuery(
         rowCount: 1,
         oid: undefined,
         fields: [],
-      } as any;
+      } as unknown as QueryResult<Record<string, unknown>>;
     }
     
     // Default mock for other queries
@@ -65,12 +65,12 @@ export async function executeQuery(
       rowCount: 0,
       oid: undefined,
       fields: [],
-    } as any;
+    } as unknown as QueryResult<Record<string, unknown>>;
   }
   
   const runner: Pool | PoolClient = client ?? getPool();
   try {
-    return await runner.query(query, params);
+    return await runner.query<Record<string, unknown>>(query, params);
   } catch (error) {
     console.error('Database query error:', error);
     throw error;

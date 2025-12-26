@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import ClientAccessories from './clientAccessories';
 import { allProducts } from './products';
+export const dynamic = 'force-static';
+
 
 // --- START OF FIX ---
 // 1. Define a clear, reusable type for the page's props.
