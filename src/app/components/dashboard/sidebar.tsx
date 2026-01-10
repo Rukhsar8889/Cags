@@ -6,16 +6,20 @@ import {
   LayoutDashboard, 
   Activity, 
   Package, 
-  Settings, 
   Menu, 
   X,
-  LogOut
+  UploadCloud,
+  Boxes
 } from 'lucide-react';
+
 import LogoutButton from './logout'; 
+import Dashboard from './dashboard';
 const navLinks = [
+    { name: 'Dashboard', href: '/dashboard', icon: Dashboard },
+  { name: 'Products', href: '/dashboard/products', icon: Boxes },
   { name: 'Tracking', href: '/dashboard/tracking', icon: Activity },
   { name: 'Contacts', href: '/dashboard/get_contacts', icon: Package },
-  // { name: 'Settings', href: '/dashboard/settings', icon: Settings },
+  { name: 'Blogposts', href: '/dashboard/uploads', icon: UploadCloud },
 ];
 
 export default function Sidebar() {
@@ -38,12 +42,13 @@ export default function Sidebar() {
         w-64 bg-[#1a1a1a] text-[#fff] transform 
         transition-transform duration-300 ease-in-out
         flex flex-col border-r border-white/5
+        max-h-screen md:min-h-screen
         ${isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
       `}>
         
 
         {/* Navigation Links */}
-        <nav className="flex-1 px-2 py-2 space-y-2 overflow-y-auto">
+        <nav className="px-2 py-2 space-y-2 overflow-y-auto">
           {navLinks.map((link) => {
             const Icon = link.icon;
             const isActive = pathname === link.href;
@@ -67,14 +72,11 @@ export default function Sidebar() {
           })}
         </nav>
 
-        {/* Bottom Section - Logout with Red Color */}
-        <div className="p-2">
-          <div className="group flex items-center w-full px-4 text-white bg-red-800
-            rounded-lg transition-all duration-200 cursor-pointer">
-                <LogoutButton />
-            <LogOut size={18} />
-          </div>
+        {/* Logout directly after menu */}
+        <div className="px-4 pb-4 pt-2 border-t border-white/10">
+          <LogoutButton />
         </div>
+
       </aside>
 
       {/* Mobile Backdrop */}

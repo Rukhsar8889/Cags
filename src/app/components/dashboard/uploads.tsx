@@ -35,16 +35,16 @@ export default function UploadPage() {
     }
   };
 
-  if (error) return <div className="p-6 text-red-600">{error}</div>;
+  if (error) return <div className="p-2 text-red-600">{error}</div>;
  
   return (
-    <div className="p-10">
-      <h1 className="text-xl font-bold mb-4">Upload JSON</h1>
+    <div className="p-2 gap-4 flex flex-inline">
+      <h4 className="text-xl font-bold pt-3">Upload JSON</h4>
       <input
         type="file"
         accept="application/json"
         onChange={uploadFile}
-        className="border p-2"
+        className="border p-3 w-[85%] rounded"
       />
     </div>
   );

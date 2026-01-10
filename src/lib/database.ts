@@ -25,47 +25,65 @@ export async function getClient(): Promise<PoolClient> {
 }
 
 // UPDATED: optional client param (old calls still work)
+const CONTACT_US_MOCK_ROWS: Record<string, unknown>[] = [
+  {
+    id: 1,
+    full_name: 'John Doe',
+    email: 'john@example.com',
+    city: 'New York',
+    country: 'United States',
+    message: 'Sample message',
+    district: 'Manhattan',
+    phone: '+1-555-0100',
+    consent: true,
+    created_at: new Date().toISOString(),
+  },
+];
+
+const emptyResult = (): QueryResult<Record<string, unknown>> =>
+  ({
+    rows: [],
+    command: 'SELECT',
+    rowCount: 0,
+    oid: undefined,
+    fields: [],
+  } as unknown as QueryResult<Record<string, unknown>>);
+
+const contactMockResult = (): QueryResult<Record<string, unknown>> =>
+  ({
+    rows: CONTACT_US_MOCK_ROWS,
+    command: 'SELECT',
+    rowCount: CONTACT_US_MOCK_ROWS.length,
+    oid: undefined,
+    fields: [],
+  } as unknown as QueryResult<Record<string, unknown>>);
+
+function shouldMockDb() {
+  return (
+    !process.env.DB_HOST ||
+    !process.env.DB_NAME ||
+    !process.env.DB_USER ||
+    process.env.ALLOW_DB_MOCKS === 'true' ||
+    process.env.NODE_ENV !== 'production'
+  );
+}
+
 export async function executeQuery(
   query: string,
   params: unknown[] = [],
   client?: PoolClient
 ): Promise<QueryResult<Record<string, unknown>>> {
-  // Development fallback: if database is not configured, return mock data
-  if (!process.env.DB_HOST || !process.env.DB_NAME || !process.env.DB_USER) {
-    console.warn('Database not configured. Using mock data for development.');
-    
-    // Mock response for contact_us queries
+  const returnMock = () => {
+    console.warn('Database unavailable. Using mock data.');
     if (query.includes('contact_us')) {
-      return {
-        rows: [
-          {
-            id: 1,
-            full_name: 'John Doe',
-            email: 'john@example.com',
-            city: 'New York',
-            country: 'United States',
-            message: 'Sample message',
-            district: 'Manhattan',
-            phone: '+1-555-0100',
-            consent: true,
-            created_at: new Date().toISOString(),
-          },
-        ],
-        command: 'SELECT',
-        rowCount: 1,
-        oid: undefined,
-        fields: [],
-      } as unknown as QueryResult<Record<string, unknown>>;
+      return contactMockResult();
     }
-    
-    // Default mock for other queries
-    return {
-      rows: [],
-      command: 'SELECT',
-      rowCount: 0,
-      oid: undefined,
-      fields: [],
-    } as unknown as QueryResult<Record<string, unknown>>;
+    return emptyResult();
+  };
+
+  // Development fallback: if database is not configured or mocks explicitly allowed
+  if (shouldMockDb()) {
+    return returnMock();
   }
   
   const runner: Pool | PoolClient = client ?? getPool();
@@ -73,6 +91,9 @@ export async function executeQuery(
     return await runner.query<Record<string, unknown>>(query, params);
   } catch (error) {
     console.error('Database query error:', error);
+    if (shouldMockDb()) {
+      return returnMock();
+    }
     throw error;
   }
 }

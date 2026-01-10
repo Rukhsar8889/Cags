@@ -33,14 +33,15 @@ export const metadata: Metadata = {
 // ✅ Helper Function: Get Real Location Data
 async function getVisitorGeoData(ip: string) {
   try {
-    let apiUrl = `http://ip-api.com/json/${ip}`;
+    let apiUrl = `https://ip-api.com/json/${ip}`;
 
     // If Localhost, query API without IP to get the machine's public location
     if (ip === '::1' || ip === '127.0.0.1' || ip === 'Unknown IP') {
-      apiUrl = `http://ip-api.com/json/`; 
+      apiUrl = `https://ip-api.com/json/`; 
     }
 
-    const response = await fetch(apiUrl);
+    const response = await fetch(apiUrl, { cache: 'no-store' });
+
     if (!response.ok) return null;
     
     return await response.json();

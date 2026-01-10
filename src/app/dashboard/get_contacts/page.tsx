@@ -20,11 +20,11 @@ export default function TrackingPage() {
   }
 
   return (
-    <div className="flex min-h-screen bg-gray-50">
+    <div className="flex min-h-screen bg-gray-50 overflow-hidden">
       <Sidebar />
       
       {/* 2. Use the Capitalized name here */}
-      <div className="flex-1 p-2 overflow-auto">
+      <div className="flex-1 h-full overflow-y-auto">
         <div className="bg-white rounded-xl shadow-sm border border-gray-100">
            <ContactsTable />
         </div>

@@ -17,6 +17,7 @@ export async function generateStaticParams() {
       id: product.id.toString(),
     }));
 }
+
 // Define the type for a single Product 
 // This should match the structure of an object in your new allProducts array
 type Product = {

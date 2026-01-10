@@ -20,11 +20,11 @@ export default function TrackingPage() {
   }
 
   return (
-    <div className="flex min-h-screen bg-gray-50">
-          <Sidebar />
-      
-      {/* Call your component here */}
-      <div className="w-full p-2">
+    <div className="flex min-h-screen bg-gray-50 overflow-hidden">
+      <Sidebar />
+
+      {/* Main content */}
+      <div className="w-full h-full overflow-y-auto">
         <VisitorTable initialLogs={logs} />
       </div>
     </div>

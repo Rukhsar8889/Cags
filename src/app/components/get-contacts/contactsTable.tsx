@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import * as XLSX from 'xlsx';
 
 // Added 'consent' to the type definition as requested in the column sequence
@@ -23,13 +23,25 @@ export default function ContactsTable() {
   const [isLoading, setIsLoading] = useState(true);
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
+  const [itemsPerPage, setItemsPerPage] = useState(12);
   
   // Track which specific ID is currently being deleted
   const [deletingId, setDeletingId] = useState<number | null>(null);
 
   // --- PAGINATION STATE ---
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 20;
+
+  // Filter Logic (memoized so pagination effects can safely use it)
+  const filteredContacts = useMemo(() => 
+    contacts.filter((contact) =>
+      contact.full_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      contact.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      contact.city.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (contact.phone && contact.phone.includes(searchTerm)) ||
+      (contact.district && contact.district.toLowerCase().includes(searchTerm.toLowerCase()))
+    ),
+    [contacts, searchTerm]
+  );
 
   // 1️⃣ Fetch Data
   useEffect(() => {
@@ -38,7 +50,14 @@ export default function ContactsTable() {
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [searchTerm]);
+  }, [searchTerm, itemsPerPage]);
+
+  useEffect(() => {
+    const totalPages = Math.max(1, Math.ceil(filteredContacts.length / itemsPerPage));
+    if (currentPage > totalPages) {
+      setCurrentPage(totalPages);
+    }
+  }, [filteredContacts.length, itemsPerPage, currentPage]);
 
   const fetchContacts = async () => {
     try {
@@ -56,19 +75,13 @@ export default function ContactsTable() {
     }
   };
 
-  // 2️⃣ Filter Logic
-  const filteredContacts = contacts.filter((contact) =>
-    contact.full_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    contact.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    contact.city.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    (contact.phone && contact.phone.includes(searchTerm)) ||
-    (contact.district && contact.district.toLowerCase().includes(searchTerm.toLowerCase()))
-  );
-
   // 3️⃣ Pagination Logic
-  const totalPages = Math.ceil(filteredContacts.length / itemsPerPage);
+  const totalPages = Math.max(1, Math.ceil(filteredContacts.length / itemsPerPage));
   const startIndex = (currentPage - 1) * itemsPerPage;
   const currentData = filteredContacts.slice(startIndex, startIndex + itemsPerPage);
+  const showingFrom = filteredContacts.length === 0 ? 0 : startIndex + 1;
+  const showingTo = Math.min(filteredContacts.length, startIndex + currentData.length);
+  const pageOptions = Array.from({ length: totalPages }, (_, idx) => idx + 1);
 
   // 4️⃣ Selection Logic
   const handleSelectAll = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -238,15 +251,15 @@ export default function ContactsTable() {
   text-black">Loading contacts...</div>;
 
   return (
-    <div className="w-full ">
+    <div className="w-full m-0">
       
-      {/* 🔹 HEADER & CONTROLS */}
+      {/* HEADER & CONTROLS */}
       <div className="flex flex-col md:flex-row justify-between items-start 
-      md:items-center gap-4 bg-white p-4 rounded-lg shadow-sm border 
+      md:items-center bg-white p-2 rounded-lg shadow-sm border 
       border-gray-200">
         <div>
-          <h2 className="text-lg font-bold text-black">Contact List</h2>
-          <p className="text-lg text-gray-500 mt-1">
+          <h3 className="text-md font-bold text-black">Contact List</h3>
+          <p className="text-sm text-gray-500 mt-1">
             Total records: {filteredContacts.length}
           </p>
         </div>
@@ -269,7 +282,7 @@ export default function ContactsTable() {
                 transition flex items-center gap-1 whitespace-nowrap"
                 title="Export filtered results"
               >
-                📊 Export Filtered
+                Export Filtered
               </button>
               <button 
                 onClick={() => handleExportToExcel(false)} 
@@ -278,7 +291,7 @@ export default function ContactsTable() {
                 transition flex items-center gap-1 whitespace-nowrap"
                 title="Export all data"
               >
-                📥 Export All
+                Export All
               </button>
               {selectedIds.length > 0 && (
                 <button 
@@ -288,21 +301,21 @@ export default function ContactsTable() {
                     transition flex items-center gap-1 whitespace-nowrap"
                     title="Export selected records"
                 >
-                    ✓ Selected ({selectedIds.length})
+                    Selected ({selectedIds.length})
                 </button>
               )}
             </div>
         </div>
       </div>
 
-      {/* 🔹 TABLE CONTAINER */}
+      {/* TABLE CONTAINER */}
       <div className="w-full overflow-hidden bg-white rounded-lg shadow border border-gray-200">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[100%] border-collapse text-left">
             {/* Table Header */}
             <thead className="bg-gray-100 border-b border-gray-200">
               <tr>
-                <th className="px-4 py-3 w-10">
+                <th className="px-4   w-10">
                   <input
                     type="checkbox"
                     onChange={handleSelectAll}
@@ -310,29 +323,29 @@ export default function ContactsTable() {
                     className="rounded border-gray-400 text-black focus:ring-0 cursor-pointer"
                   />
                 </th>
-                <th className="px-4 py-2 text-lg font-bold text-black uppercase text-center 
+                <th className="px-2 py-2 text-sm font-bold text-black uppercase text-center 
                 tracking-wider">S.No</th>
-                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider
+                <th className="px-4 py-2 text-sm  font-bold text-black uppercase tracking-wider
                  text-center ">Date</th>
-                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center 
+                <th className="px-4 py-2 text-sm  font-bold text-black uppercase tracking-wider text-center 
                 whitespace-nowrap ">Name</th>
-                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center 
+                <th className="px-4 py-2 text-sm  font-bold text-black uppercase tracking-wider text-center 
                 whitespace-nowrap">Email</th>
-                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center 
+                <th className="px-4 py-2 text-sm  font-bold text-black uppercase tracking-wider text-center 
                 whitespace-nowrap">Phone</th>
-                <th className="px-4 py-2 text-lg font-bold text-black uppercase tracking-wider text-center 
+                <th className="px-4 py-2 text-sm font-bold text-black uppercase tracking-wider text-center 
                 whitespace-nowrap">Country</th>
-                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center 
+                <th className="px-4 py-2 text-sm  font-bold text-black uppercase tracking-wider text-center 
                 whitespace-nowrap">City</th>
-                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center 
+                <th className="px-4 py-2 text-sm  font-bold text-black uppercase tracking-wider text-center 
                 whitespace-nowrap">District</th>
-                <th className="px-4 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center 
+                <th className="px-4 py-2 text-sm  font-bold text-black uppercase tracking-wider text-center 
                 whitespace-nowrap ">Message</th>
-                <th className="px-2 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center 
+                <th className="px-2 py-2 text-sm  font-bold text-black uppercase tracking-wider text-center 
                 whitespace-nowrap">Lang</th>
-                <th className="px-2 py-2 text-lg  font-bold text-black uppercase tracking-wider text-center 
+                <th className="px-2 py-2 text-sm  font-bold text-black uppercase tracking-wider text-center 
                 whitespace-nowrap">Consent</th>
-                <th className="px-2 py-2 text-lg font-bold text-black uppercase tracking-wider text-center 
+                <th className="px-2 py-2 text-sm font-bold text-black uppercase tracking-wider text-center 
                 sticky right-0 bg-gray-100 z-10 shadow-sm">Action</th>
               </tr>
             </thead>
@@ -351,7 +364,7 @@ export default function ContactsTable() {
                           `}
                         >
                           {/* Checkbox */}
-                          <td className="px-4 py-3  align-top">
+                          <td className="px-4    align-top">
                             <input
                               type="checkbox"
                               checked={isSelected}
@@ -361,28 +374,22 @@ export default function ContactsTable() {
                           </td>
 
                           {/* 1. S.No */}
-                          <td className="px-4 py-3 text-center text-lg text-black align-top font-medium">
+                          <td className="px-4   text-center text-sm text-black align-top font-medium">
                             {startIndex + index + 1}
                           </td>
 
                           {/* 2. Date */}
-                          <td className="px-4 py-3 min-w-[150px] text-lg text-center text-black align-top 
-                          font-normal">
-                           <div className='nowrap leading-relaxed'>
+                          <td className="px-4 text-sm text-center text-black align-top font-normal whitespace-nowrap">
                             {formatDate(contact.created_at)}
-                           </div>
-                            
                           </td>
 
                           {/* 3. Name */}
-                          <td className="px-4 py-3  text-lg text-center text-black align-top font-normal">
-                            <div className='line-clamp-2 leading-relaxed'>
+                          <td className="px-4 text-sm text-center text-black align-top font-medium whitespace-nowrap">
                             {contact.full_name}
-                            </div>
                           </td>
 
                           {/* 4. Email */}
-                          <td className="px-4 py-3 text-lg  text-center text-black align-top ">
+                          <td className="px-4   text-sm  text-center text-black align-top ">
                              <div className='line-clamp-2 leading-relaxed'>
                                {contact.email}
                                </div>
@@ -390,7 +397,7 @@ export default function ContactsTable() {
                           </td>
 
                           {/* 5. Phone */}
-                          <td className="px-4 py-3  text-lg text-center text-black align-top ">
+                          <td className="px-4    text-sm text-center text-black align-top ">
                            <div className='line-clamp-2 leading-relaxed'>
                             {contact.phone}
                             </div>
@@ -398,41 +405,41 @@ export default function ContactsTable() {
                           </td>
 
                           {/* 6. Country */}
-                          <td className="px-4 py-3  text-lg text-center text-black align-top ">
+                          <td className="px-4    text-sm text-center text-black align-top ">
                             <div className='line-clamp-2 leading-relaxed'>
                             {contact.country}
                             </div>
                           </td>
 
                           {/* 7. City */}
-                          <td className="px-4 py-3 text-lg text-center text-black align-top ">
+                          <td className="px-4   text-sm text-center text-black align-top ">
                             <div className='line-clamp-2 leading-relaxed'>
                             {contact.city}
                             </div>
                           </td>
 
                           {/* 8. District */}
-                          <td className="px-4 py-3 text-lg text-center text-black align-top">
+                          <td className="px-4   text-sm text-center text-black align-top">
                             <div className='line-clamp-2 leading-relaxed'>
                             {contact.district || '-'}
                             </div>
                           </td>
 
                           {/* 9. Message */}
-                          <td className="px-4 py-3 max-w-[250px]  text-lg text-center text-black align-top">
-                            <div className="line-clamp-2 text-lg leading-relaxed" title={contact.message}>
+                          <td className="px-4   max-w-[250px]  text-sm text-center text-black align-top font-medium whitespace-nowrap">
+                            <div className="line-clamp-2 text-sm leading-relaxed" title={contact.message}>
                                 {contact.message}
                             </div>
                           </td>
 
                           {/* 11. Lang */}
-                          <td className="px-4 py-3 text-center text-lg text-black align-top uppercase">
-                            <span className="px-4  py-2 bg-yellow-100 rounded text-lg font-semibold">
+                          <td className="px-4   text-center text-sm text-black align-top uppercase">
+                            <span className="px-4  py-2 bg-yellow-100 rounded text-sm font-semibold">
                                 {contact.language || 'EN'}
                             </span>
                           </td>
                           {/* 10. Consent (Boolean/String handling) */}
-                          <td className="px-4 py-3 text-center text-lg text-black align-top text-center">
+                          <td className="px-4   text-center text-sm text-black align-top text-center">
                              {/* Adjust logic depending on your actual data shape */}
                              {contact.consent ? (
                                 <span className="text-green-600 font-bold">Yes</span>
@@ -444,7 +451,7 @@ export default function ContactsTable() {
 
                           {/* 12. Actions (Delete) - Sticky Right */}
                           <td className={`
-                            px-2 py-3 text-center align-top sticky right-0 z-10 border-l border-gray-100
+                            px-2   text-center align-top sticky right-0 z-10 border-l border-gray-100
                             ${isSelected ? 'bg-blue-50' : 'bg-white group-even:bg-gray-50 group-hover:bg-blue-50/30'}
                           `}>
                             <button 
@@ -479,30 +486,59 @@ export default function ContactsTable() {
           </table>
         </div>
 
-        {/* 🔹 FOOTER PAGINATION */}
-        {filteredContacts.length > 0 && (
-          <div className="flex flex-col sm:flex-row justify-between items-center px-4 py-3 bg-white border-t border-gray-200">
-            <span className="text-xs text-gray-500 mb-2 sm:mb-0">
-              Page <span className="font-bold text-black">{currentPage}</span> of <span className="font-bold text-black">{totalPages}</span>
-            </span>
-            <div className="flex gap-2">
-              <button
-                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                disabled={currentPage === 1}
-                className="px-3 py-1 text-xs border border-gray-300 rounded hover:bg-gray-50 disabled:opacity-50 text-black"
-              >
-                Previous
-              </button>
-              <button
-                onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                disabled={currentPage === totalPages}
-                className="px-3 py-1 text-xs border border-gray-300 rounded hover:bg-gray-50 disabled:opacity-50 text-black"
-              >
-                Next
-              </button>
-            </div>
+        {/* FOOTER PAGINATION */}
+        <div className="flex flex-col lg:flex-row flex-wrap gap-3 lg:items-center justify-between px-4   bg-white border-t border-gray-200">
+          <div className="flex items-center gap-2 text-xs text-gray-500">
+            <span className="text-gray-500">Rows per page:</span>
+            <select
+              value={itemsPerPage}
+              onChange={(e) => setItemsPerPage(Number(e.target.value))}
+              className="border border-gray-300 rounded px-2 py-1 text-black focus:outline-none focus:ring-1 focus:ring-gray-400"
+            >
+              {[5, 10, 20, 30, 50, 100].map((size) => (
+                <option key={size} value={size}>
+                  {size}
+                </option>
+              ))}
+            </select>
           </div>
-        )}
+
+          <span className="text-xs text-gray-500">
+            Showing <span className="font-semibold text-black">{showingFrom}</span>-
+            <span className="font-semibold text-black">{showingTo}</span> of{" "}
+            <span className="font-semibold text-black">{filteredContacts.length}</span>
+          </span>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+              disabled={currentPage === 1}
+              className="px-3 py-1 text-xs border border-gray-300 rounded hover:bg-gray-50 disabled:opacity-50 text-black"
+            >
+              Previous
+            </button>
+
+            <select
+              value={currentPage}
+              onChange={(e) => setCurrentPage(Number(e.target.value))}
+              className="border border-gray-300 rounded px-2 py-1 text-xs text-black focus:outline-none focus:ring-1 focus:ring-gray-400"
+            >
+              {pageOptions.map((page) => (
+                <option key={page} value={page}>
+                  Page {page}
+                </option>
+              ))}
+            </select>
+
+            <button
+              onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+              disabled={currentPage === totalPages || filteredContacts.length === 0}
+              className="px-3 py-1 text-xs border border-gray-300 rounded hover:bg-gray-50 disabled:opacity-50 text-black"
+            >
+              Next
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );

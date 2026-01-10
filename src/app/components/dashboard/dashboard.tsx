@@ -3,10 +3,17 @@ import Sidebar from './sidebar';
 // This is the part you must update to fix the error
 interface DashboardProps {
   children: React.ReactNode;
-  userEmail: string; // Add this line!
+  userEmail: string;
+  contentClassName?: string;
 }
 
-export default function Dashboard({ children, userEmail }: DashboardProps) { 
+export default function Dashboard({
+  children,
+  userEmail,
+  contentClassName,
+}: DashboardProps) {
+  const mainClasses = contentClassName ?? 'p-0';
+
   return (
     <div className="flex min-h-screen bg-gray-50">
       <Sidebar />
@@ -15,7 +22,7 @@ export default function Dashboard({ children, userEmail }: DashboardProps) {
           <div className="flex items-center gap-2">
           </div>
         </header>
-        <main className="p-8">
+        <main className={`flex-1 ${mainClasses}`}>
           {children}
         </main>
       </div>
