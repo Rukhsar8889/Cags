@@ -1,27 +1,15 @@
-import { executeQuery } from '@/lib/database';
 import { NextResponse } from 'next/server';
+import { allProducts } from './products';
 
-export async function GET(request: Request) {
+export async function GET() {
+  let totalProducts = 0;
   try {
-    // Assuming a 'trackings' table exists in your database
-    // Adjust the query to match your actual tracking table schema
-    const query = `
-      SELECT id, visitor_id, page_visited, timestamp
-      FROM trackings
-      ORDER BY timestamp DESC
-    `;
-
-    const result = await executeQuery(query);
-
-    return NextResponse.json({
-      success: true,
-      data: result.rows,
-    });
-  } catch (err: any) {
-    console.error("Error fetching tracking data:", err);
-    return NextResponse.json(
-      { success: false, error: "Server error" },
-      { status: 500 }
-    );
+    // Counts the total number of products from the centralized data source.
+    totalProducts = allProducts.length;
+  } catch (error) {
+    console.error("Failed to fetch total products:", error);
+    return NextResponse.json({ error: "Failed to fetch total products" }, { status: 500 });
   }
+
+  return NextResponse.json({ total: totalProducts });
 }

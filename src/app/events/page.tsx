@@ -173,7 +173,7 @@ const EventsPage = () => {
       <section className={styles.closingSection}>
         <div className={styles.container}>
           <div className={styles.closingBox}>
-            <p>
+            <p className=' color-black text-black'>
               Keep an eye out for more info about our upcoming meetups, presentations, and showcases. It's a chance to chat with us, see what we've been working on, and try out our top-notch <a href='https://wtprocessandmachinery.com/'>tobacco</a> products. Whether you're a long-time fan, someone in the business, or just interested in what we do, these events are a great place to chat, learn, and sample some of the best tobacco products around.
             </p>
           </div>

@@ -398,7 +398,7 @@ export default function TranslatedHeader() {
               </div>
             </nav>
 
-            <div className="hidden xl:block fixed left-0 right-0 top-20 z-40">
+            <div className="hidden xl:block fixed left-0 right-0 top-20 z-[1050]">
               {openDropdown === 'company' && (
                 <div 
                   className={`w-[96%] bg-[#E7E6E6] shadow-lg py-6 px-6 ml-8 mr-4 transition-all duration-300 ease-in-out ${language === 'Arabic' ? 'text-right' : ''}`}
@@ -408,7 +408,7 @@ export default function TranslatedHeader() {
                 >
                   <div className={`container mx-auto px-4 flex ${language === 'Arabic' ? 'flex-row' : ''}`}>
                     <div className={`w-2/8 ${language === 'Arabic' ? 'pl-8 border-l-[3px]' : 'pr-8 border-r-[3px]'} border-white`}>
-                      <h3 className="text-[20px] leading-[25px] mt-1 mb-[3px] pb-[10px] m-2 uppercase font-lato font-lighter text-[#585a5f] border-b border-[#585a5f]">
+                      <h3 className="text-[20px] color-black text-black leading-[25px] mt-1 mb-[3px] pb-[10px] m-2 uppercase font-lato font-lighter text-[#585a5f] border-b border-[#585a5f]">
                         {t.company}
                       </h3>
                     </div>
@@ -457,7 +457,7 @@ export default function TranslatedHeader() {
                 >
                   <div className="container mx-auto px-4 flex">
                     <div className={`w-2/8 ${language === 'Arabic' ? 'pl-8 border-l-[3px]' : 'pr-8 border-r-[3px]'} border-white`}>
-                      <h3 className="text-[20px] leading-[25px] mt-1 mb-[3px] pb-[10px] m-0 uppercase font-lato font-lighter text-[#585a5f] border-b border-[#585a5f]">{t.products}</h3>
+                      <h3 className="text-[20px]  color-black text-black leading-[25px] mt-1 mb-[3px] pb-[10px] m-0 uppercase font-lato font-lighter text-[#585a5f] border-b border-[#585a5f]">{t.products}</h3>
                     </div>
                     <div  className={`w-2/8 grid grid-cols-1 gap-4 ${language === 'Arabic' ? 'pr-4' : 'pl-8'}`}>
                       {subMenus.products.map((item, index) => (
@@ -502,7 +502,7 @@ export default function TranslatedHeader() {
                 >
                   <div className="container mx-auto ml-2 flex">
                     <div className={`w-2/8 ${language === 'Arabic' ? 'pl-8 border-l-[3px]' : 'pr-8 border-r-[3px]'} border-white`}>
-                      <h3 className="text-[20px] leading-[25px] mt-1 mb-[3px] pb-[10px] m-0 uppercase font-lato font-lighter text-[#585a5f] border-b border-[#585a5f]">{t.contact}</h3>
+                      <h3 className="text-[20px]  color-black text-black leading-[25px] mt-1 mb-[3px] pb-[10px] m-0 uppercase font-lato font-lighter text-[#585a5f] border-b border-[#585a5f]">{t.contact}</h3>
                     </div>
                     <div  className={`w-2/8 grid grid-cols-1 gap-4 ${language === 'Arabic' ? 'pr-4' : 'pl-8'}`}>
                       {subMenus.contact.map((item, index) => (

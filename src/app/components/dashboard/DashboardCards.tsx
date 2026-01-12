@@ -75,21 +75,22 @@ export default function DashboardCards({ products = [], visitorLogs = [] }: Dash
   // We only manage state for the items we still need to fetch
   const [otherCounts, setOtherCounts] = useState({
     blogs: 0,
-    contacts: 0
+    contacts: 0,
+    totalProducts: 0, // Initialize totalProducts here
   });
   const [loading, setLoading] = useState(true);
 
   // Calculate counts from Props immediately
-  const productCount = products.length;
   const visitorCount = visitorLogs.length;
 
   useEffect(() => {
     async function fetchOtherData() {
       try {
         // Only fetch the data we don't have via props
-        const [blogRes, contactRes] = await Promise.allSettled([
+        const [blogRes, contactRes, productsTotalRes] = await Promise.allSettled([
           fetch('/api/blogs'),
-          fetch('/api/get-contacts')
+          fetch('/api/get-contacts'),
+          fetch('/components/dashboard'), // Fetch total products count
         ]);
 
         const newCounts = { ...otherCounts };
@@ -105,6 +106,12 @@ export default function DashboardCards({ products = [], visitorLogs = [] }: Dash
           const data = await contactRes.value.json();
           // Handle { success: true, data: [] } or raw []
           newCounts.contacts = Array.isArray(data) ? data.length : (Array.isArray(data.data) ? data.data.length : 0);
+        }
+
+        // Process Total Products
+        if (productsTotalRes.status === 'fulfilled' && productsTotalRes.value.ok) {
+          const data = await productsTotalRes.value.json();
+          newCounts.totalProducts = typeof data.total === 'number' ? data.total : 0;
         }
 
         setOtherCounts(newCounts);
@@ -127,7 +134,7 @@ export default function DashboardCards({ products = [], visitorLogs = [] }: Dash
       {/* 1. Products (From Props) */}
       <StatCard 
         title="Total Products" 
-        count={productCount} 
+        count={otherCounts.totalProducts} 
         icon={<Package className="h-6 w-9" />}
         colorClass="text-blue-400"
         bgClass="bg-blue-500/10"

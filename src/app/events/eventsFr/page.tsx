@@ -169,7 +169,7 @@ const EventsPage = () => {
       <section className={styles.closingSection}>
         <div className={styles.container}>
           <div className={styles.closingBox}>
-            <p>
+            <p className='color-black text-black'>
              Gardez un œil sur nos prochaines rencontres, présentations et démonstrations. C'est l'occasion de discuter avec nous, de découvrir nos derniers projets et d'essayer nos produits de tabac de première qualité. Que vous soyez un fan de longue date, un professionnel du secteur ou simplement curieux de notre travail, ces événements sont l'endroit idéal pour échanger, apprendre et découvrir certains des meilleurs produits de tabac disponibles.
             </p>
           </div>
