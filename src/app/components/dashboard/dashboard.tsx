@@ -3,14 +3,14 @@ import Sidebar from './sidebar';
 // This is the part you must update to fix the error
 interface DashboardProps {
   children: React.ReactNode;
-  userEmail: string;
   contentClassName?: string;
+  userEmail: string;
 }
 
 export default function Dashboard({
   children,
-  userEmail,
   contentClassName,
+  userEmail,
 }: DashboardProps) {
   const mainClasses = contentClassName ?? 'p-0';
 

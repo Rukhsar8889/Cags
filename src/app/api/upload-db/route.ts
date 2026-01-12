@@ -1,133 +1,117 @@
-import { NextResponse } from "next/server";
-import prisma from "@/lib/prisma"; // Ensure you have your Prisma client instance imported here
+import { NextResponse } from 'next/server';
+import { Pool } from 'pg';
 
-export async function POST(req: Request) {
+// Global variable to reuse pg Pool
+declare global {
+  var prismaPool: Pool | undefined;
+}
+
+const connectionString = process.env.DATABASE_URL;
+
+if (!connectionString) {
+  throw new Error('DATABASE_URL is not defined. Set it in your environment.');
+}
+
+const pool = globalThis.prismaPool ?? new Pool({ connectionString });
+globalThis.prismaPool = pool;
+
+export async function POST(request: Request) {
   try {
-    const formData = await req.formData();
-    const file = formData.get("file") as File | null;
+    let data;
+    const formData = await request.formData();
+    const file = formData.get('file') as File | null;
 
-    // 1. Validation
     if (!file) {
-      return NextResponse.json({ error: "No file uploaded" }, { status: 400 });
+      return NextResponse.json({ error: 'No file uploaded' }, { status: 400 });
     }
 
-    if (!file.name.toLowerCase().endsWith(".json")) {
-      return NextResponse.json(
-        { error: "Only JSON files allowed" },
-        { status: 400 }
-      );
+    if (!file.name.toLowerCase().endsWith('.json')) {
+      return NextResponse.json({ error: 'Only JSON files allowed' }, { status: 400 });
     }
 
-    // 2. Read and Parse the File
-    const bytes = await file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
-    const fileContentStr = buffer.toString("utf-8");
+    const arrayBuffer = await file.arrayBuffer();
+    const fileContent = Buffer.from(arrayBuffer).toString('utf-8');
 
-    let jsonContent;
     try {
-      jsonContent = JSON.parse(fileContentStr);
+      data = JSON.parse(fileContent);
     } catch (e) {
-      return NextResponse.json(
-        { error: "Invalid JSON content" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: 'Invalid JSON content' }, { status: 400 });
     }
 
-    // 3. Generate Slug
-    const cleanName = file.name
-      .toLowerCase()
-      .replace(/\s+/g, "-")
-      .replace(/[^a-z0-9\-\.]/g, "");
-    
-    const fileSlug = cleanName.replace(".json", "");
+    const slug = file.name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9\-\.]/g, '').replace('.json', '');
+    let title = 'Untitled Post';
+    let description = 'No description available.';
+    let category = 'General';
+    let keywords: string[] = [];
 
-    // 4. Universal Data Extraction (Same logic as your previous route)
-    let extractedTitle = "Untitled Post";
-    let extractedDescription = "No description available.";
-    let extractedCategory = "General";
-    let extractedKeywords: string[] = [];
-
-    // Helper: Find text in blocks
-    const findTextInBlocks = (blocks: any[]) => {
-      const para = blocks.find((b: any) => b.type === "paragraph");
-      if (para && para.text) {
-        const words = para.text.split(/\s+/);
-        return words.slice(0, 30).join(" ") + "...";
-      }
-      return "";
+    const extractDescription = (content: any[]) => {
+      const paragraph = content.find(item => item.type === 'paragraph');
+      return paragraph && paragraph.text ? paragraph.text.split(/\s+/).slice(0, 30).join(' ') + '...' : '';
     };
 
-    // SCENARIO A: Array Root
-    if (Array.isArray(jsonContent)) {
-      const h1 = jsonContent.find((b: any) => b.type === "heading" && b.level === 1);
-      if (h1?.text) extractedTitle = h1.text;
-      const desc = findTextInBlocks(jsonContent);
-      if (desc) extractedDescription = desc;
-    } 
-    // SCENARIO B: Object with Meta
-    else if (jsonContent.meta) {
-      extractedTitle = jsonContent.meta.title || extractedTitle;
-      extractedCategory = jsonContent.meta.category || "General";
-      extractedKeywords = jsonContent.meta.keywords || [];
-
-      if (jsonContent.meta.description) {
-        extractedDescription = jsonContent.meta.description;
-      } else if (Array.isArray(jsonContent.content)) {
-        const desc = findTextInBlocks(jsonContent.content);
-        if (desc) extractedDescription = desc;
+    if (Array.isArray(data)) {
+      const heading = data.find(item => item.type === 'heading' && item.level === 1);
+      if (heading?.text) {
+        title = heading.text;
       }
-    } 
-    // SCENARIO C: Flat Object
-    else {
-      extractedTitle = jsonContent.title || extractedTitle;
-      extractedCategory = jsonContent.category || extractedCategory;
-      if (jsonContent.description) {
-        extractedDescription = jsonContent.description;
-      } else if (typeof jsonContent.content === "string") {
-        extractedDescription = jsonContent.content.substring(0, 150) + "...";
+      const desc = extractDescription(data);
+      if (desc) {
+        description = desc;
+      }
+    } else if (data.meta) {
+      title = data.meta.title || title;
+      category = data.meta.category || 'General';
+      keywords = data.meta.keywords || [];
+      if (data.meta.description) {
+        description = data.meta.description;
+      } else if (Array.isArray(data.content)) {
+        const desc = extractDescription(data.content);
+        if (desc) {
+          description = desc;
+        }
+      }
+    } else {
+      title = data.title || title;
+      category = data.category || category;
+      if (data.description) {
+        description = data.description;
+      } else if (typeof data.content === 'string') {
+        description = data.content.substring(0, 150) + '...';
       }
     }
 
-    // 5. Database Operation (Upsert)
-    // We use upsert to create if it doesn't exist, or update if the slug matches.
-    const savedPost = await prisma.blogPost.upsert({
-      where: { slug: fileSlug },
-      update: {
-        title: extractedTitle,
-        contentJson: jsonContent, // Saving the RAW JSON structure here
-        description: extractedDescription,
-        category: extractedCategory,
-        image: `/images/${fileSlug}.jpg`,
-        keywords: extractedKeywords,
-        canonical: `https://www.cagsgrp.com/blogs/${fileSlug}`,
-        published: true,
-        updatedAt: new Date(),
-      },
-      create: {
-        slug: fileSlug,
-        title: extractedTitle,
-        contentJson: jsonContent, // Saving the RAW JSON structure here
-        description: extractedDescription,
-        category: extractedCategory,
-        image: `/images/${fileSlug}.jpg`,
-        keywords: extractedKeywords,
-        canonical: `https://www.cagsgrp.com/blogs/${fileSlug}`,
-        published: true,
-      },
-    });
+    const canonical = `https://www.cagsgrp.com/blogs/${slug}`;
+    const published = true;
+    const image = `/images/${slug}.jpg`;
+    const now = new Date();
 
-    return NextResponse.json({
-      success: true,
-      slug: savedPost.slug,
-      id: savedPost.id,
-      msg: "Blog post saved to database successfully",
-    });
+    const query = `
+      INSERT INTO "BlogPost" (
+        slug, title, image, category, description, "contentJson", keywords, published, canonical, "createdAt", "updatedAt"
+      ) VALUES (
+        $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11
+      )
+      ON CONFLICT (slug) DO UPDATE SET
+        title = EXCLUDED.title,
+        image = EXCLUDED.image,
+        category = EXCLUDED.category,
+        description = EXCLUDED.description,
+        "contentJson" = EXCLUDED."contentJson",
+        keywords = EXCLUDED.keywords,
+        published = EXCLUDED.published,
+        "updatedAt" = NOW(),
+        canonical = EXCLUDED.canonical
+      RETURNING id, slug;
+    `;
 
-  } catch (err: any) {
-    console.error("Database Upload Error:", err);
-    return NextResponse.json(
-      { error: "Server error", details: err.message },
-      { status: 500 }
-    );
+    const values = [slug, title, image, category, description, data, keywords, published, canonical, now, now];
+
+    const result = await pool.query(query, values);
+    const blogPost = result.rows[0];
+
+    return NextResponse.json({ success: true, slug: blogPost.slug, id: blogPost.id, msg: 'Blog post saved to database successfully' });
+  } catch (error: any) {
+    console.error('Database Upload Error:', error);
+    return NextResponse.json({ error: 'Server error', details: error.message }, { status: 500 });
   }
 }

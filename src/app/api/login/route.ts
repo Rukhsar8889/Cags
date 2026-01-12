@@ -1,47 +1,68 @@
 import { executeQuery } from '@/lib/database';
 import { NextResponse } from 'next/server';
 
+type LoginPayload = {
+  username?: string;
+  password?: string;
+};
+
 export async function POST(req: Request) {
   try {
-    const { email, password } = await req.json();
+    const body = (await req.json()) as LoginPayload;
+    const usernameInput = body.username?.trim() ?? "";
+    const passwordInput = body.password?.trim() ?? "";
 
-    // 1. Query the "user" table safely using double quotes
-    const userRes = await executeQuery(
-      'SELECT * FROM public."user" WHERE email = $1',
-      [email]
+    // 1. Check if we are receiving the data
+    if (!usernameInput || !passwordInput) {
+       return NextResponse.json({ error: 'Missing username or password input' }, { status: 400 });
+    }
+
+    // 2. Query the database (Using TRIM to ignore hidden spaces in the DB)
+    // We strictly look for the username
+    const result = await executeQuery(
+      'SELECT * FROM public."user" WHERE TRIM(username) = $1',
+      [usernameInput]
     );
-    const user = userRes.rows[0];
 
-    // 2. Validate user and password
-    if (!user || user.password !== password) {
-      return NextResponse.json({ error: 'Invalid email or password' }, { status: 401 });
+    const user = result.rows[0];
+
+    // --- DEBUGGING: Specific Error Messages ---
+
+    // Scenario A: User does not exist
+    if (!user) {
+      console.log(`❌ User '${usernameInput}' not found. DB Connection might be pointing to wrong DB.`);
+      return NextResponse.json({ 
+        error: `User '${usernameInput}' not found in this database.` 
+      }, { status: 401 });
     }
 
-    // 3. Optional: Try to log activity, but don't crash if it fails
-    try {
-      const ip = req.headers.get('x-forwarded-for') || 'unknown';
-      await executeQuery(
-        'INSERT INTO public.activity_logs (user_id, action, ip_address) VALUES ($1, $2, $3)',
-        [user.id, 'LOGIN', ip]
-      );
-    } catch (logError) {
-      console.warn("Activity log failed, but continuing login:", logError);
+    // Scenario B: User exists, check password
+    // Note: We trim the DB password too, just in case
+    const dbPassword =
+      typeof user.password === "string" ? user.password.trim() : "";
+
+    if (dbPassword !== passwordInput) {
+      console.log(`❌ Password mismatch for ${usernameInput}.`);
+      return NextResponse.json({ 
+        error: `Incorrect password. DB expects: '${dbPassword}', You sent: '${passwordInput}'` 
+      }, { status: 401 });
     }
 
-    // 4. Set Cookie and Return Success
+    // 3. Success
     const response = NextResponse.json({ success: true });
     response.cookies.set("next-auth.session-token", `session-${user.id}`, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       path: "/",
-      maxAge: 60 * 60 * 24, // 24 hours
+      maxAge: 60 * 60 * 24, 
     });
 
     return response;
 
-  } catch (error) {
-    // IMPORTANT: Look at your VS Code terminal for this log!
-    console.error('CRITICAL LOGIN ERROR:', error);
-    return NextResponse.json({ error: 'Database connection failed' }, { status: 500 });
+  } catch (error: any) {
+    console.error('CRITICAL DATABASE ERROR:', error);
+    return NextResponse.json({ 
+      error: `Database Connection Failed: ${error.message}` 
+    }, { status: 500 });
   }
 }

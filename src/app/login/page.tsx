@@ -1,3 +1,6 @@
-import LoginPage from "../components/login/login";
+import LoginPage from '@/app/components/login/login';
+import React from 'react';
 
-export default LoginPage;
+export default function LoginRoutePage() {
+  return <LoginPage />;
+}

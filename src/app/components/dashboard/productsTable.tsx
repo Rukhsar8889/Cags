@@ -89,7 +89,7 @@ export default function ProductsTable({ products }: ProductsTableProps) {
     <div className="bg-white border border-gray-200 rounded-2xl shadow-sm">
       <div className="flex flex-col gap-4 p-6 border-b border-gray-100 md:flex-row md:items-center md:justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-gray-900">Product Catalogue</h2>
+          <h2 className="text-lg font-semibold text-black color-black">Product Catalogue</h2>
           <p className="text-sm text-gray-500">
             Showing {filteredProducts.length === 0 ? 0 : startIndex + 1}-
             {Math.min(filteredProducts.length, startIndex + paginatedProducts.length)} of{' '}
@@ -103,7 +103,9 @@ export default function ProductsTable({ products }: ProductsTableProps) {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search by name, brand, or format..."
-              className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-2 text-sm text-gray-700 placeholder:text-gray-400 focus:border-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-900/10 md:w-72"
+              className="w-auto rounded-xl border border-gray-200 bg-gray-50 px-4 py-2 text-sm 
+              text-gray-700 placeholder:text-gray-400 focus:border-gray-900 focus:outline-none 
+              focus:ring-2 focus:ring-gray-900/10 md:w-50"
             />
           </div>
           <select

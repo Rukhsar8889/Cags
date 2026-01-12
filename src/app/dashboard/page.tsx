@@ -1,81 +1,76 @@
+import React from 'react';
 import fs from 'fs';
 import path from 'path';
-import Dashboard from '@/app/components/dashboard/dashboard';
-import StatCard from '@/app/components/dashboard/cards';
-import { Mail, BarChart3 } from 'lucide-react';
-import { executeQuery } from '@/lib/database';
 
-export const dynamic = 'force-dynamic';
+// --- Components ---
+import DashboardCards from '../components/dashboard/DashboardCards';
+import VisitorTable from '../components/VisitorTable/VisitorTable';
+import ProductsTable, { DashboardProduct } from '../components/dashboard/productsTable';
+import Sidebar from '../components/dashboard/sidebar';
 
-export default async function Page() {
-  let contactTotal = 0;
+// --- DATA FETCHING FUNCTIONS ---
+
+// 1. Fetch Visitor Logs (Reads directly from your JSON file)
+async function getVisitorLogs() {
+  const filePath = path.join(process.cwd(), 'visitor_logs.json');
+  
+  if (!fs.existsSync(filePath)) {
+    return [];
+  }
+
   try {
-    const res = await executeQuery('SELECT COUNT(*) FROM contact_us');
-    contactTotal = parseInt(res.rows[0].count);
-  } catch (err) { console.error(err); }
+    const fileContents = fs.readFileSync(filePath, 'utf-8');
+    return JSON.parse(fileContents);
+  } catch (error) {
+    console.error("Error reading visitor logs:", error);
+    return [];
+  }
+}
 
-  let visitorTotal = 0;
-  try {
-    const filePath = path.join(process.cwd(), 'visitor_logs.json');
-    if (fs.existsSync(filePath)) {
-      const logs = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-      visitorTotal = logs.length;
+// 2. Fetch Products
+// (Replace the contents of this function with your actual database call or API fetch)
+async function getProducts(): Promise<DashboardProduct[]> {
+  // If you have a JSON file for products, use the fs logic above.
+  // If you use Prisma, import prisma and run: await prisma.product.findMany(...)
+  
+  // Returning an empty array for now so the code compiles. 
+  // You can populate this with dummy data to test the UI.
+  return [
+    // Example dummy product to test the table:
+    /*
+    {
+      id: "1",
+      name: "Example Rolling Paper",
+      brand: "CAGS",
+      category: "Rolling Papers",
+      variant: "King Size",
+      sizeLabel: "110mm",
+      typeLabel: "Unbleached",
+      imageUrl: "/placeholder.png",
+      href: "#"
     }
-  } catch (err) { console.error(err); }
+    */
+  ];
+}
 
-  const userEmail = "sarc007@gmail.com"; 
+// --- MAIN PAGE COMPONENT ---
+
+export default async function DashboardPage() {
+  // Fetch data on the server
+  const visitorLogs = await getVisitorLogs();
+  const products = await getProducts();
 
   return (
-    <Dashboard userEmail={userEmail}>
-      <div className="w-full">
-        <div className="grid grid-cols-2 gap-6 items-stretch w-full">
-          
-          <StatCard 
-            title="Total Contacts" 
-            value={contactTotal} 
-            icon={Mail} 
-            href="/dashboard/get_contacts" 
-            color="orange"
-            
-          >
-            <div className="flex items-end justify-between gap-1.5 h-20 mt-4">
-              {[30, 50, 45, 80, 60, 75, 50, 90].map((h, i) => (
-                <div 
-                  key={i} 
-                  className="bg-orange-500/20 w-full rounded-t-sm border-t 
-                  border-orange-500/40" 
-                  style={{ height: `${h}%`, animation: `pulse 2s infinite ${i * 0.1}s` }} 
-                />
-              ))}
-            </div>
-          </StatCard>
-
-          <StatCard 
-            title="Website Visitors" 
-            value={visitorTotal} 
-            icon={BarChart3} 
-            href="/dashboard/tracking" 
-            color="blue"
-          >
-            <div className="h-20 mt-4 flex flex-col justify-center bg-blue-500/5 
-                                 rounded-xl border border-blue-500/10 p-4">
-               <div className="flex items-center gap-2">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full 
-                    bg-blue-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
-                  </span>
-                  <span className="text-[10px] text-blue-400 font-bold uppercase
-                   tracking-widest">Live Pulse</span>
-               </div>
-               <div className="mt-3 w-full bg-white/5 h-1 rounded-full overflow-hidden">
-                  <div className="bg-blue-500 h-full w-3/4 animate-pulse"></div>
-               </div>
-            </div>
-          </StatCard>
-
-        </div>
+    <div className="flex min-h-screen bg-gray-50">
+      <Sidebar />
+      <div className="flex-1 flex flex-col">
+        <DashboardCards 
+         products={products} 
+         visitorLogs={visitorLogs} 
+      />
       </div>
-    </Dashboard>
+      {/* 1. Statistics Cards (Now receives data via props) */}
+      
+    </div>
   );
 }

@@ -13,9 +13,8 @@ import {
 } from 'lucide-react';
 
 import LogoutButton from './logout'; 
-import Dashboard from './dashboard';
 const navLinks = [
-    { name: 'Dashboard', href: '/dashboard', icon: Dashboard },
+    { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
   { name: 'Products', href: '/dashboard/products', icon: Boxes },
   { name: 'Tracking', href: '/dashboard/tracking', icon: Activity },
   { name: 'Contacts', href: '/dashboard/get_contacts', icon: Package },

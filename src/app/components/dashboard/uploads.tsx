@@ -39,12 +39,12 @@ export default function UploadPage() {
  
   return (
     <div className="p-2 gap-4 flex flex-inline">
-      <h4 className="text-xl font-bold pt-3">Upload JSON</h4>
+      <h4 className="text-xl font-bold pt-3 text-black color-black">Upload JSON</h4>
       <input
         type="file"
         accept="application/json"
         onChange={uploadFile}
-        className="border p-3 w-[85%] rounded"
+        className="border p-3 w-[85%] rounded text-black color-black border-black-300"
       />
     </div>
   );

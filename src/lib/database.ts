@@ -1,4 +1,4 @@
-// db.ts
+// src/lib/database.ts
 import { Pool, PoolClient, QueryResult } from 'pg';
 
 let pool: Pool | null = null;
@@ -13,7 +13,8 @@ function getPool(): Pool {
       password: process.env.DB_PASSWORD,
       max: 20,
       idleTimeoutMillis: 30000,
-      connectionTimeoutMillis: 2000,
+      // FIX: Increased from 2000 (2s) to 20000 (20s) for remote connections
+      connectionTimeoutMillis: 20000, 
     });
   }
   return pool;
@@ -63,8 +64,9 @@ function shouldMockDb() {
     !process.env.DB_HOST ||
     !process.env.DB_NAME ||
     !process.env.DB_USER ||
-    process.env.ALLOW_DB_MOCKS === 'true' ||
-    process.env.NODE_ENV !== 'production'
+    process.env.ALLOW_DB_MOCKS === 'true'
+    // PREVIOUS FIX: Keep this commented out so local dev connects to real DB
+    // || process.env.NODE_ENV !== 'production'
   );
 }
 
@@ -91,7 +93,8 @@ export async function executeQuery(
     return await runner.query<Record<string, unknown>>(query, params);
   } catch (error) {
     console.error('Database query error:', error);
-    if (shouldMockDb()) {
+    // Safety Fallback: If DB dies, return mock instead of crashing app
+    if (shouldMockDb() || (error as any).code === 'ECONNREFUSED') { 
       return returnMock();
     }
     throw error;

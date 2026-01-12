@@ -33,19 +33,30 @@ export const metadata: Metadata = {
 // ✅ Helper Function: Get Real Location Data
 async function getVisitorGeoData(ip: string) {
   try {
-    let apiUrl = `https://ip-api.com/json/${ip}`;
+    // FIX 1: Use HTTP instead of HTTPS (Free tier only supports HTTP)
+    let apiUrl = `http://ip-api.com/json/${ip}`;
 
     // If Localhost, query API without IP to get the machine's public location
     if (ip === '::1' || ip === '127.0.0.1' || ip === 'Unknown IP') {
-      apiUrl = `https://ip-api.com/json/`; 
+      apiUrl = `http://ip-api.com/json/`; 
     }
 
-    const response = await fetch(apiUrl, { cache: 'no-store' });
+    // FIX 2: Add AbortController to prevent infinite hanging
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 2000); // 2 second timeout
+
+    const response = await fetch(apiUrl, { 
+        cache: 'no-store',
+        signal: controller.signal 
+    });
+    
+    clearTimeout(timeoutId);
 
     if (!response.ok) return null;
     
     return await response.json();
   } catch (error) {
+    // FIX 3: Catch fetch errors safely so the site loads even if API fails
     console.error("Geo Fetch Error:", error);
     return null;
   }
@@ -90,28 +101,31 @@ export default async function RootLayout({
     }
 
     // 5. Save to File (Log even if blocked, so you know they tried to visit)
-    const now = new Date();
-    const visitData = {
-      status: isBlocked ? "BLOCKED" : "ALLOWED", // Add status to log
-      ip: finalIp,
-      country: country,
-      city: city,
-      userAgent: userAgent,
-      date: now.toLocaleDateString(),
-      time: now.toLocaleTimeString(),
-      timestamp: now.toISOString()
-    };
+    // FIX 4: Only write to file in DEVELOPMENT mode (prevents crash on Vercel)
+    if (process.env.NODE_ENV === 'development') {
+        const now = new Date();
+        const visitData = {
+        status: isBlocked ? "BLOCKED" : "ALLOWED", // Add status to log
+        ip: finalIp,
+        country: country,
+        city: city,
+        userAgent: userAgent,
+        date: now.toLocaleDateString(),
+        time: now.toLocaleTimeString(),
+        timestamp: now.toISOString()
+        };
 
-    const filePath = path.join(process.cwd(), 'visitor_logs.json');
-    let logs = [];
-    if (fs.existsSync(filePath)) {
-      const fileContent = fs.readFileSync(filePath, 'utf-8');
-      if (fileContent) {
-        try { logs = JSON.parse(fileContent); } catch (_e) { logs = []; }
-      }
+        const filePath = path.join(process.cwd(), 'visitor_logs.json');
+        let logs = [];
+        if (fs.existsSync(filePath)) {
+        const fileContent = fs.readFileSync(filePath, 'utf-8');
+        if (fileContent) {
+            try { logs = JSON.parse(fileContent); } catch (_e) { logs = []; }
+        }
+        }
+        logs.push(visitData);
+        fs.writeFileSync(filePath, JSON.stringify(logs, null, 2));
     }
-    logs.push(visitData);
-    fs.writeFileSync(filePath, JSON.stringify(logs, null, 2));
 
   } catch (error) {
     console.error("Tracking System Error:", error);

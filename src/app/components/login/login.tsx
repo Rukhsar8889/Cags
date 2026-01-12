@@ -3,8 +3,10 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import React from "react";
 import Link from "next/link";       
+
 export default function LoginPage() {
-  const [email, setEmail] = useState("");
+  // CHANGED: Renamed state from email to username
+  const [username, setUsername] = useState(""); 
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -16,9 +18,11 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
+      // This fetches the route we moved to /api/login
       const res = await fetch("/api/login", {
         method: "POST",
-        body: JSON.stringify({ email, password }),
+        // CHANGED: Sending 'username' instead of 'email'
+        body: JSON.stringify({ username, password }), 
         headers: { "Content-Type": "application/json" },
       });
 
@@ -40,20 +44,9 @@ export default function LoginPage() {
     <div style={styles.container}>
       <div style={styles.card}>
         <div style={styles.header}>
-             <Link 
-            href="/"
-            style={{ cursor: "pointer" }}
-            >
-           {/* Logo Section */}
+             <Link href="/" style={{ cursor: "pointer" }}>
             <div style={styles.logoWrapper}>
-           
-            <img 
-                src="/fav.png" 
-                alt="CAGS Logo" 
-                width={50} 
-                height={50}
-                />
-            
+            <img src="/fav.png" alt="CAGS Logo" width={50} height={50} />
             </div>
           <h1 style={styles.title}>CAGS</h1></Link>    
           <p style={styles.subtitle}>Secure Portal Access</p>
@@ -61,17 +54,18 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit} style={styles.form}>
           <div style={styles.inputGroup}>
-            <label style={styles.label}>Email Address</label>
+            {/* CHANGED: Label is now Username */}
+            <label style={styles.label}>Username</label> 
+            {/* CHANGED: Type is text, not email */}
             <input
-              type="email"
-              placeholder="name@company.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              type="text" 
+              placeholder="admin"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
               required
               style={styles.input}
             />
           </div>
-
           <div style={styles.inputGroup}>
             <label style={styles.label}>Password</label>
             <input
@@ -103,7 +97,6 @@ export default function LoginPage() {
   );
 }
 
-// Modern UI Styles
 const styles: { [key: string]: React.CSSProperties } = {
   container: {
     display: "flex",
@@ -112,25 +105,22 @@ const styles: { [key: string]: React.CSSProperties } = {
     minHeight: "100vh",
     padding: "20px",
     fontFamily: "'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    /* --- NEW ADDITIONS TO HIDE HEADER/FOOTER --- */
-    position: "fixed",    // Fixes it to the viewport
-    top: 0,               // Starts at the very top
-    left: 0,              // Starts at the very left
-    width: "100vw",       // Full screen width
-    height: "100vh",      // Full screen height
-    zIndex: 9999,         // Forces it above the Header and Footer
-    /* ------------------------------------------- */
-    /* Background Image with 60% Black Opacity Overlay */
+    position: "fixed",    
+    top: 0,               
+    left: 0,              
+    width: "100vw",       
+    height: "100vh",      
+    zIndex: 9999,         
     backgroundImage: "linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/fes7-2.jpg')",
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundAttachment: "fixed",
   },
   logoWrapper: {
-    display: "flex",           // Enables Flexbox
-    justifyContent: "center",  // Centers horizontally
-    alignItems: "center",      // Centers vertically
-    marginBottom: "20px",      // Space between logo and text
+    display: "flex",           
+    justifyContent: "center",  
+    alignItems: "center",      
+    marginBottom: "20px",      
   },
   card: {
     backgroundColor: "#ffffff",
@@ -178,6 +168,7 @@ const styles: { [key: string]: React.CSSProperties } = {
     outline: "none",
     boxSizing: "border-box",
     transition: "border-color 0.2s",
+    color: "#000",
   },
   errorBox: {
     backgroundColor: "#fff5f5",
@@ -191,7 +182,7 @@ const styles: { [key: string]: React.CSSProperties } = {
   button: {
     width: "100%",
     padding: "12px",
-    backgroundColor: "#1a1a1a", // Professional dark theme
+    backgroundColor: "#1a1a1a", 
     color: "#fff",
     border: "none",
     borderRadius: "6px",
