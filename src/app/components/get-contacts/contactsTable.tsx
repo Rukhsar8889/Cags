@@ -23,10 +23,11 @@ export default function ContactsTable() {
   const [isLoading, setIsLoading] = useState(true);
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
-  const [itemsPerPage, setItemsPerPage] = useState(12);
+  const [itemsPerPage, setItemsPerPage] = useState(15);
   
   // Track which specific ID is currently being deleted
   const [deletingId, setDeletingId] = useState<number | null>(null);
+  const [isBulkDeleting, setIsBulkDeleting] = useState(false);
 
   // --- PAGINATION STATE ---
   const [currentPage, setCurrentPage] = useState(1);
@@ -115,17 +116,69 @@ export default function ContactsTable() {
         body: JSON.stringify({ ids: [id] }),
       });
 
+      if (!res.ok) {
+        let errorMessage = `HTTP error! Status: ${res.status}`;
+        try {
+          const errorJson = await res.json();
+          errorMessage = errorJson.error || errorMessage;
+        } catch (e) {
+          // Not a JSON response
+        }
+        throw new Error(errorMessage);
+      }
+
       const json = await res.json();
       if (json.success) {
         setContacts((prev) => prev.filter((c) => c.id !== id));
         setSelectedIds((prev) => prev.filter((sid) => sid !== id));
       } else {
-        alert('Failed to delete: ' + json.error);
+        throw new Error(json.error || 'Failed to delete record due to an unknown server error.');
       }
     } catch (error) {
-      alert('Error deleting item');
+      console.error('Error deleting item:', error);
+      alert(`Error deleting item: ${error instanceof Error ? error.message : 'Unknown error'}`);
     } finally {
       setDeletingId(null);
+    }
+  };
+
+  const handleBulkDelete = async () => {
+    if (!confirm(`Are you sure you want to delete ${selectedIds.length} selected record(s)?`)) {
+      return;
+    }
+
+    setIsBulkDeleting(true);
+    try {
+      const res = await fetch('/api/get-contacts', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ids: selectedIds }),
+      });
+
+      if (!res.ok) {
+        let errorMessage = `HTTP error! Status: ${res.status}`;
+        try {
+          const errorJson = await res.json();
+          errorMessage = errorJson.error || errorMessage;
+        } catch (e) {
+          // Response was not JSON, do nothing extra
+        }
+        throw new Error(errorMessage);
+      }
+
+      const json = await res.json();
+      if (json.success) {
+        setContacts((prev) => prev.filter((c) => !selectedIds.includes(c.id)));
+        setSelectedIds([]);
+        alert(`Successfully deleted ${selectedIds.length} record(s).`);
+      } else {
+        throw new Error(json.error || 'Failed to delete records due to an unknown server error.');
+      }
+    } catch (error) {
+      console.error('An error occurred while deleting records:', error);
+      alert(`An error occurred while deleting records: ${error instanceof Error ? error.message : 'Unknown error'}`);
+    } finally {
+      setIsBulkDeleting(false);
     }
   };
 
@@ -294,15 +347,25 @@ export default function ContactsTable() {
                 Export All
               </button>
               {selectedIds.length > 0 && (
-                <button 
-                    onClick={handleBulkExport} 
-                    className="px-3 py-2 text-xs font-semibold bg-black text-white rounded 
-                    hover:bg-gray-800 
-                    transition flex items-center gap-1 whitespace-nowrap"
-                    title="Export selected records"
-                >
-                    Selected ({selectedIds.length})
-                </button>
+                <>
+                  <button 
+                      onClick={handleBulkExport} 
+                      className="px-3 py-2 text-xs font-semibold bg-black text-white rounded 
+                      hover:bg-gray-800 
+                      transition flex items-center gap-1 whitespace-nowrap"
+                      title="Export selected records"
+                  >
+                      Export Selected ({selectedIds.length})
+                  </button>
+                  <button
+                    onClick={handleBulkDelete}
+                    disabled={isBulkDeleting}
+                    className="px-3 py-2 text-xs font-semibold bg-red-600 text-white rounded hover:bg-red-700 transition flex items-center gap-1 whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
+                    title="Delete selected records"
+                  >
+                    {isBulkDeleting ? 'Deleting...' : `Delete Selected (${selectedIds.length})`}
+                  </button>
+                </>
               )}
             </div>
         </div>

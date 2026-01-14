@@ -30,36 +30,81 @@ export const metadata: Metadata = {
   },
  };
 
-// ✅ Helper Function: Get Real Location Data
-async function getVisitorGeoData(ip: string) {
+// Helper function to fetch from a URL with a timeout (increased to 8 seconds)
+async function fetchWithTimeout(url: string, timeout: number = 8000): Promise<{ success: boolean; data: any }> {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeout);
+  
   try {
-    // FIX 1: Use HTTP instead of HTTPS (Free tier only supports HTTP)
-    let apiUrl = `http://ip-api.com/json/${ip}`;
+    const response = await fetch(url, {
+      cache: 'no-store',
+      signal: controller.signal,
+    });
+    clearTimeout(timeoutId);
+    if (!response.ok) {
+      console.error(`Fetch failed for ${url} with status ${response.status}`);
+      return { success: false, data: null };
+    }
+    const data = await response.json();
+    return { success: true, data };
+  } catch (error) {
+    clearTimeout(timeoutId);
+    if (error instanceof Error && error.name === 'AbortError') {
+      console.error(`Fetch timed out: ${url}`);
+    } else {
+      console.error(`Fetch error for ${url}:`, error);
+    }
+    return { success: false, data: null };
+  }
+}
 
-    // If Localhost, query API without IP to get the machine's public location
+
+// ✅ Helper Function: Get Real Location Data (More Robust)
+async function getVisitorGeoData(ip: string): Promise<{ country: string | null; city: string | null; query: string | null } | null> {
+  try {
+    let finalIp = ip;
+    // For local testing, an empty IP string tells the APIs to use the request's IP
     if (ip === '::1' || ip === '127.0.0.1' || ip === 'Unknown IP') {
-      apiUrl = `http://ip-api.com/json/`; 
+      finalIp = ''; 
     }
 
-    // FIX 2: Add AbortController to prevent infinite hanging
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 2000); // 2 second timeout
+    // --- Attempt 1: ip-api.com ---
+    const ipApiUrl = `http://ip-api.com/json/${finalIp}`;
+    const { success: ipApiSuccess, data: ipApiData } = await fetchWithTimeout(ipApiUrl);
+    if (ipApiSuccess && ipApiData.status === 'success') {
+      return {
+        country: ipApiData.country,
+        city: ipApiData.city,
+        query: ipApiData.query,
+      };
+    }
 
-    const response = await fetch(apiUrl, { 
-        cache: 'no-store',
-        signal: controller.signal 
-    });
-    
-    clearTimeout(timeoutId);
+    // --- Attempt 2: freegeoip.app (Fallback) ---
+    const freeGeoIpUrl = `https://freegeoip.app/json/${finalIp}`;
+    const { success: freeGeoIpSuccess, data: freeGeoIpData } = await fetchWithTimeout(freeGeoIpUrl);
+    if (freeGeoIpSuccess && freeGeoIpData.country_name) {
+      return {
+        country: freeGeoIpData.country_name,
+        city: freeGeoIpData.city,
+        query: freeGeoIpData.ip,
+      };
+    }
 
-    if (!response.ok) return null;
-    
-    return await response.json();
+    // --- Attempt 3: ipapi.co (Second Fallback) ---
+    const ipApiCoUrl = `https://ipapi.co/${finalIp ? finalIp + '/' : ''}json/`;
+    const { success: ipApiCoSuccess, data: ipApiCoData } = await fetchWithTimeout(ipApiCoUrl);
+    if (ipApiCoSuccess && !ipApiCoData.error) {
+      return {
+        country: ipApiCoData.country_name,
+        city: ipApiCoData.city,
+        query: ipApiCoData.ip,
+      };
+    }
+
   } catch (error) {
-    // FIX 3: Catch fetch errors safely so the site loads even if API fails
-    console.error("Geo Fetch Error:", error);
-    return null;
+    console.error(`All GeoIP lookups failed for IP: ${ip}`, error);
   }
+  return null;
 }
 
 export default async function RootLayout({
@@ -72,7 +117,7 @@ export default async function RootLayout({
   
   // Initialize variables
   let finalIp = "Unknown IP";
-  let country = "Unknown Country";
+  let country = "Unknown";
   let city = "Unknown City";
   let userAgent = "Unknown Device";
   let isBlocked = false;
@@ -100,35 +145,39 @@ export default async function RootLayout({
       isBlocked = true;
     }
 
-    // 5. Save to File (Log even if blocked, so you know they tried to visit)
-    // FIX 4: Only write to file in DEVELOPMENT mode (prevents crash on Vercel)
-    if (process.env.NODE_ENV === 'development') {
-        const now = new Date();
-        const visitData = {
-        status: isBlocked ? "BLOCKED" : "ALLOWED", // Add status to log
-        ip: finalIp,
-        country: country,
-        city: city,
-        userAgent: userAgent,
-        date: now.toLocaleDateString(),
-        time: now.toLocaleTimeString(),
-        timestamp: now.toISOString()
-        };
+    // 5. Log the visit
+    const now = new Date();
+    const visitData = {
+      status: isBlocked ? "BLOCKED" : "ALLOWED",
+      ip: finalIp,
+      country: country,
+      city: city,
+      userAgent: userAgent,
+      date: now.toLocaleDateString(),
+      time: now.toLocaleTimeString(),
+      timestamp: now.toISOString()
+    };
 
-        const filePath = path.join(process.cwd(), 'visitor_logs.json');
-        let logs = [];
-        if (fs.existsSync(filePath)) {
+    // In development, save to a local JSON file. This is useful for quick debugging.
+    if (process.env.NODE_ENV === 'development') {
+      const filePath = path.join(process.cwd(), 'visitor_logs.json');
+      let logs = [];
+      if (fs.existsSync(filePath)) {
         const fileContent = fs.readFileSync(filePath, 'utf-8');
         if (fileContent) {
-            try { logs = JSON.parse(fileContent); } catch (_e) { logs = []; }
+          try { logs = JSON.parse(fileContent); } catch (_e) { logs = []; }
         }
-        }
-        logs.push(visitData);
-        fs.writeFileSync(filePath, JSON.stringify(logs, null, 2));
+      }
+      logs.push(visitData);
+      fs.writeFileSync(filePath, JSON.stringify(logs, null, 2));
     }
 
+    // TODO: In production (and optionally dev), save to your database here.
+    // This ensures data persists correctly, especially in serverless environments.
+    // Example: await db.logs.create({ data: visitData });
+
   } catch (error) {
-    console.error("Tracking System Error:", error);
+    console.error("Tracking System Error:", error instanceof Error ? error.message : error);
   }
   // --- VISITOR TRACKING & BLOCKING LOGIC END ---
 

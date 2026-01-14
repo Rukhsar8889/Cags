@@ -1,0 +1,61 @@
+{
+  "title": "Your SEO-Optimized Blog Post Title",
+  "slug": "your-seo-optimized-blog-post-title",
+  "metaDescription": "A concise and compelling description of your blog post (around 155-160 characters) that will appear in search engine results.",
+  "keywords": ["keyword1", "keyword2", "focus keyword"],
+  "author": "Author Name",
+  "publishedDate": "YYYY-MM-DD",
+  "featuredImage": {
+    "url": "/images/your-featured-image.jpg",
+    "alt": "A descriptive alt text for your featured image."
+  },
+  "content": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Your First Main Heading (H2)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Start your blog post with an engaging introduction. Use your focus keyword naturally in the first paragraph. This text can include line breaks using '\\n'."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "A Sub-heading for Structure (H3)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Use subheadings to break up your content and make it easier to read. You can also include links within your text, which your frontend can render from markdown or HTML. For example: <a href='https://example.com'>example link</a>."
+    },
+    {
+        "type": "heading",
+        "level": 4,
+        "text": "A Deeper Sub-heading (H4)"
+    },
+    {
+        "type": "paragraph",
+        "text": "Deeper headings can be used for more granular topics."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Your SEO-Optimized Blog Post Title",
+    "description": "A concise and compelling description of your blog post.",
+    "image": "/images/your-featured-image.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "Author Name"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Your Organization Name",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "/images/logo.png"
+        }
+    },
+    "datePublished": "YYYY-MM-DD"
+  }
+}

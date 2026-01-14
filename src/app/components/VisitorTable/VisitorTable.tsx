@@ -34,7 +34,7 @@ export default function VisitorTable({ initialLogs }: Props) {
 
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
-  const ITEMS_PER_PAGE = 5;
+  const ITEMS_PER_PAGE = 10;
 
   // --- DERIVED DATA ---
   
@@ -81,16 +81,67 @@ export default function VisitorTable({ initialLogs }: Props) {
     }
   }, [filteredLogs.length, currentPage]);
 
-  // Unique Countries for dropdown — exclude empty/unknown values
+  // Unique Countries for dropdown — exclude empty values
   const countries = Array.from(
     new Set(
       logs
         .map((log) => (typeof log.country === 'string' ? log.country.trim() : ''))
-        .filter((c) => c && !/unknown/i.test(c))
+        .filter((c) => c)
     )
   ).sort();
 
   // --- HANDLERS ---
+
+  const getBrowserName = (userAgent: string): string => {
+    if (!userAgent) return 'Unknown';
+
+    // The order of checks is important to avoid mis-identifying browsers
+    // like Chrome as Safari.
+    if (userAgent.includes('Firefox')) return 'Firefox';
+    if (userAgent.includes('Edg')) return 'Edge'; // Chromium Edge
+    if (userAgent.includes('Edge')) return 'Edge'; // Legacy Edge
+    if (userAgent.includes('Chrome') && !userAgent.includes('Chromium')) return 'Chrome';
+    if (userAgent.includes('Chromium')) return 'Chromium';
+    if (userAgent.includes('Safari') && !userAgent.includes('Chrome') && !userAgent.includes('Chromium')) return 'Safari';
+    if (userAgent.includes('MSIE') || userAgent.includes('Trident/')) return 'Internet Explorer';
+    if (userAgent.includes('Opera') || userAgent.includes('OPR')) return 'Opera';
+
+    // Fallback for bots or other clients
+    if (userAgent.toLowerCase().includes('bot')) return 'Bot';
+    if (userAgent.toLowerCase().includes('curl')) return 'cURL';
+    if (userAgent.toLowerCase().includes('wget')) return 'Wget';
+
+    return 'Other';
+  };
+
+  const getOsName = (userAgent: string): string => {
+    if (!userAgent) return 'Unknown';
+
+    if (userAgent.includes('Windows NT 10.0')) return 'Windows 10/11';
+    if (userAgent.includes('Windows NT 6.3')) return 'Windows 8.1';
+    if (userAgent.includes('Windows NT 6.2')) return 'Windows 8';
+    if (userAgent.includes('Windows NT 6.1')) return 'Windows 7';
+    if (userAgent.includes('Windows NT 6.0')) return 'Windows Vista';
+    if (userAgent.includes('Windows NT 5.1')) return 'Windows XP';
+    if (userAgent.includes('Windows')) return 'Windows';
+    if (userAgent.includes('Macintosh')) return 'macOS';
+    if (userAgent.includes('Android')) return 'Android';
+    if (userAgent.includes('iPhone') || userAgent.includes('iPad') || userAgent.includes('iPod')) return 'iOS';
+    if (userAgent.includes('Linux')) return 'Linux';
+    if (userAgent.includes('CrOS')) return 'Chrome OS';
+
+    return 'Other';
+  };
+
+  const formatDate = (dateString: string) => {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) return dateString; // Return original if invalid
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0'); // Month is 0-indexed
+    const year = date.getFullYear();
+    return `${day}/${month}/${year}`;
+  };
 
   const formatCsvValue = (value: string | undefined | null) => {
     const stringValue = value ?? "";
@@ -106,7 +157,7 @@ export default function VisitorTable({ initialLogs }: Props) {
 
     const header = ["Date", "Time", "Country", "City", "IP", "User Agent", "Status"];
     const rows = filteredLogs.map((log) => [
-      log.date || "",
+      formatDate(log.date) || "",
       log.time || "",
       log.country || "",
       log.city || "",
@@ -203,7 +254,7 @@ export default function VisitorTable({ initialLogs }: Props) {
   };
 
   return (
-    <div className="card shadow-lg border-0 h-full flex flex-col overflow-hidden bg-white m-0">
+    <div className="card shadow-lg border-0 h-100 flex flex-col overflow-hidden bg-white m-0">
       {/* HEADER WITH BULK ACTIONS */}
       <div className="card-header bg-white border-0 border-bottom d-flex flex-column
        flex-md-row align-items-start align-items-md-center
@@ -212,7 +263,7 @@ export default function VisitorTable({ initialLogs }: Props) {
           <h5 className="mb-1 fw-bold">Tracking</h5>
         </div>
 
-        <div className="d-flex flex-wrap gap-2 w-100 w-md-auto justify-content-start justify-content-md-end">
+        <div className="d-flex flex-wrap gap-2 w-100 w-md-auto justify-content-start justify-content-md-end mt-2 mt-md-0">
           {selectedIndices.length > 0 ? (
             <>
               <button className="btn btn-sm btn-outline-success flex-fill flex-md-grow-0" onClick={() => bulkStatusChange("ALLOWED")}>
@@ -226,18 +277,18 @@ export default function VisitorTable({ initialLogs }: Props) {
               </button>
             </>
           ) : (
-            <span className="badge text-bg-light fw-semibold px-3 py-2">
+            <span className="badge text-bg-light fw-600 text-muted text-lg px-2 py-2 border text-nowrap ">
               Total filtered logs: {filteredLogs.length}
             </span>
           )}
         </div>
       </div>
       
-      <div className="card-body d-flex flex-column overflow-hidden">
+      <div className="card-body d-flex flex-column overflow-hidden p-1">
         {/* FILTERS */}
-        <div className="row gy-3 gx-3 gx-lg-4 bg-light  rounded-3 ">
+        <div className="row  gx-3 p-2 bg-light rounded-3 border mx-0 my-0">
           <div className="col-12 col-md-4 col-xl-3">
-            <small className="text-muted text-uppercase fw-bold">Status</small>
+            <small className="text-muted text-uppercase fw-bold" style={{ fontSize: '0.7rem' }}>Status</small>
             <select className="form-select form-select-sm mt-1" value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}>
               <option value="">All</option>
               <option value="ALLOWED">Allowed</option>
@@ -245,53 +296,61 @@ export default function VisitorTable({ initialLogs }: Props) {
             </select>
           </div>
           <div className="col-12 col-md-4 col-xl-3">
-            <small className="text-muted text-uppercase fw-bold">Country</small>
+            <small className="text-muted text-uppercase fw-bold" style={{ fontSize: '0.7rem' }}>Country</small>
             <select className="form-select form-select-sm mt-1" value={filterCountry} onChange={(e) => setFilterCountry(e.target.value)}>
               <option value="">All</option>
               {countries.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
           <div className="col-12 col-md-4 col-xl-3">
-            <small className="text-muted text-uppercase fw-bold">Date</small>
-            <input type="date" className="form-control form-control-sm mt-1" value={filterDate} onChange={(e) => setFilterDate(e.target.value)} />
+            <small className="text-muted text-uppercase fw-bold" style={{ fontSize: '0.7rem' }}>Date</small>
+            <input
+              type={filterDate ? 'date' : 'text'}
+              onFocus={(e) => (e.target.type = 'date')}
+              className="form-control form-control-sm mt-1"
+              value={filterDate}
+              placeholder="DD/MM/YYYY"
+              onChange={(e) => setFilterDate(e.target.value)} />
           </div>
-          <div className="col-12 col-xl-3 d-flex flex-column flex-sm-row align-items-stretch align-items-sm-end gap-2">
+          <div className="col-12 col-xl-3 d-flex flex-row align-items-end gap-2">
             <button
               className="btn btn-sm btn-secondary w-100"
               onClick={() => { setFilterCountry(""); setFilterDate(""); setFilterStatus(""); }}
             >
-              Reset Filters
+              Reset
             </button>
             <button
-              className="btn btn-sm btn-primary w-100"
+              className="btn btn-sm btn-primary w-100 text-nowrap"
               onClick={exportToCsv}
             >
-              <i className="fa-solid fa-file-export me-1"></i>
-              Export CSV
+              <i className="fa-solid fa-file-export me-1"></i> Export
             </button>
           </div>
         </div>
 
         {/* TABLE */}
-        <div className="table-responsive w-full flex-grow-1 overflow-auto px-1">
-          <table className="table table-hover align-middle mb-0">
+        <div className="table-responsive flex-grow-1 border rounded">
+          <table className="table table-hover align-middle mb-0" style={{ minWidth: '600px' }}>
             <thead className="table-light">
-              <tr>
-                <th style={{ width: '40px' }}>
+              <tr className="text-uppercase" style={{ fontSize: '0.75rem' }}>
+                <th style={{ width: '20px' }}>
                   <input type="checkbox" className="form-check-input" 
                     checked={allVisibleSelected}
                     onChange={toggleSelectAll} 
                   />
                 </th>
-                <th>Status</th>
-                <th>Details</th>
-                <th>Location</th>
-                <th>IP / Device</th>
-                <th className="text-end">Actions</th>
+                <th style={{ width: '100px' }}>Status</th>
+                <th style={{ width: '120px' }}>Date</th>
+                <th style={{ width: '150px' }}>Time</th>
+                <th style={{ width: '120px' }}>Location</th>
+                <th style={{ width: '120px' }}>City</th>
+                <th style={{ width: '120px' }}>IP Address</th>
+                <th style={{ width: '120px' }}>Device / User Agent</th>
+                <th className="text-end" style={{ width: '120px' }}>Actions</th>
               </tr>
             </thead>
-            <tbody>
-              {currentLogs.map((log) => { // Paginated & newest first
+            <tbody style={{ fontSize: '0.85rem' }}>
+              {currentLogs.map((log) => { 
                 const isEditing = editingIndex === log.originalIndex;
                 const isSelected = selectedIndices.includes(log.originalIndex);
 
@@ -328,8 +387,14 @@ export default function VisitorTable({ initialLogs }: Props) {
 
                     {/* DETAILS (Date/Time) */}
                     <td>
-                      <div className="fw-bold">{log.date}</div>
-                      <small className="text-muted">{log.time}</small>
+                      <div className="d-flex align-items-center">
+                        <span className="text-normal text-lg">{formatDate(log.date)}</span>
+                      </div>
+                    </td>
+                    <td>
+                      <div className="d-flex align-items-center ">
+                        <span className="text-normal text-lg text-muted">{log.time}</span>
+                      </div>
                     </td>
 
                     {/* LOCATION (Country/City) */}
@@ -337,20 +402,35 @@ export default function VisitorTable({ initialLogs }: Props) {
                       {isEditing ? (
                         <div className="d-flex flex-column gap-1">
                           <input className="form-control form-control-sm" placeholder="Country" value={editFormData.country} onChange={(e) => setEditFormData({...editFormData, country: e.target.value})} />
+                        </div>
+                      ) : (
+                        <div className="d-flex align-items-center gap-2 text-lg">
+                          <span className="text-nowrap">{log.country || '-'}</span>
+                        </div>
+                      )}
+                    </td>
+                    <td>
+                      {isEditing ? (
+                        <div className="d-flex flex-column gap-1">
                           <input className="form-control form-control-sm" placeholder="City" value={editFormData.city} onChange={(e) => setEditFormData({...editFormData, city: e.target.value})} />
                         </div>
                       ) : (
-                        <div>
-                          <div>{log.country || '-'}</div>
-                          <small className="text-muted">{log.city || "-"}</small>
+                        <div className="d-flex align-items-center gap-2 text-lg">
+                          {log.city && <span className="text-muted text-truncate">{log.city}</span>}
                         </div>
                       )}
                     </td>
 
-                    {/* IP / DEVICE */}
+                    {/* IP  */}
                     <td>
-                       <code className="d-block text-dark">{log.ip}</code>
-                       <small className="text-muted d-block text-truncate" style={{maxWidth: '200px'}}>{log.userAgent}</small>
+                       <code className="text-black bg-light text-lg px-2 py-2 rounded border ">{log.ip}</code>
+                    </td>
+                    
+                    {/* DEVICE */}
+                    <td style={{ maxWidth: '300px' }}>
+                       <div className="text-truncate text-muted text-md" title={log.userAgent}>
+                          {getBrowserName(log.userAgent)} - {getOsName(log.userAgent)}
+                       </div>
                     </td>
 
                     {/* ACTIONS */}
@@ -381,8 +461,8 @@ export default function VisitorTable({ initialLogs }: Props) {
               
               {filteredLogs.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="text-center py-5 text-muted">
-                    No logs found.
+                  <td colSpan={7} className="text-center py-5 text-muted">
+                    No logs found matching your criteria.
                   </td>
                 </tr>
               )}
@@ -391,43 +471,45 @@ export default function VisitorTable({ initialLogs }: Props) {
         </div>
 
         {/* Pagination Controls */}
-        <div className="d-flex flex-column flex-lg-row align-items-lg-center 
-        justify-content-between">
-          <div className="text-muted small">Rows per page: <strong className="text-dark">5</strong></div>
-
-          <div className="text-muted small">
-            Showing <strong className="text-dark">{showingFrom}</strong>-
-            <strong className="text-dark">{showingTo}</strong> of{" "}
-            <strong className="text-dark">{filteredLogs.length}</strong>
+        <div className="mt-1 pt-1 border-top d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+          <div className="d-flex align-items-center gap-3">
+            <div className="text-muted small">Rows per page: <strong className="text-dark">10</strong></div>
+            <div className="text-muted small border-start ps-3">
+              Showing <strong className="text-dark">{showingFrom}</strong> to <strong className="text-dark">{showingTo}</strong> of <strong className="text-dark">{filteredLogs.length}</strong>
+            </div>
           </div>
 
           <div className="d-flex align-items-center gap-2">
             <button
-              className="btn btn-sm btn-outline-secondary"
+              className="btn btn-sm btn-outline-secondary px-3"
               disabled={currentPage === 1}
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
             >
-              Previous
+              <i className="fa-solid fa-chevron-left me-1"></i> Previous
             </button>
 
-            <select
-              className="form-select form-select-sm w-auto"
-              value={currentPage}
-              onChange={(e) => setCurrentPage(Number(e.target.value))}
-            >
-              {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((page) => (
-                <option key={page} value={page}>
-                  Page {page}
-                </option>
-              ))}
-            </select>
+            <div className="d-flex align-items-center gap-2 mx-1">
+              <span className="small text-muted">Page</span>
+              <select
+                className="form-select form-select-sm w-auto fw-bold"
+                value={currentPage}
+                onChange={(e) => setCurrentPage(Number(e.target.value))}
+              >
+                {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((page) => (
+                  <option key={page} value={page}>
+                    {page}
+                  </option>
+                ))}
+              </select>
+              <span className="small text-muted">of {totalPages}</span>
+            </div>
 
             <button
-              className="btn btn-sm btn-outline-secondary"
+              className="btn btn-sm btn-outline-secondary px-3"
               disabled={currentPage === totalPages || filteredLogs.length === 0}
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
             >
-              Next
+              Next <i className="fa-solid fa-chevron-right ms-1"></i>
             </button>
           </div>
         </div>

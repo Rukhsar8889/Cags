@@ -41,7 +41,7 @@ export default function Sidebar() {
         w-64 bg-[#1a1a1a] text-[#fff] transform 
         transition-transform duration-300 ease-in-out
         flex flex-col border-r border-white/5
-        max-h-screen md:min-h-screen
+        min-h-screen md:min-h-screen
         ${isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
       `}>
         

@@ -1,42 +1,9 @@
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import styles from '../blogs.module.css';
-import postsIndex from './data/blogPosts.json'; 
+import postsIndex from './data/blogPosts.json';
 import Footer from '@/app/components/Footer';
-
-// --- TYPES ---
-
-type ParagraphBlock = {
-  type: 'paragraph';
-  text: string;
-};
-
-type HeadingBlock = {
-  type: 'heading';
-  level: 2 | 3 | 4 | 5 | 6;
-  text: string;
-};
-
-type ImageBlock = {
-  type: 'image';
-  src: string;
-  alt: string;
-  caption?: string;
-};
-
-type VideoBlock = {
-  type: 'video';
-  src: string;
-  caption?: string;
-};
-
-// Added ListBlock based on your new JSON format
-type ListBlock = {
-  type: 'list';
-  items: string[];
-};
-
-type ContentBlock = ParagraphBlock | HeadingBlock | ImageBlock | VideoBlock | ListBlock;
+import { ContentBlock, renderContentBlocksToHtml } from '@/app/components/blogs/contentUtils';
 
 type PostMetadata = {
   id: string;
@@ -44,11 +11,11 @@ type PostMetadata = {
   title: string;
   image: string;
   category: string;
-  content: string; 
+  content: string;
   keywords: string[];
   published: boolean;
   date: string;
-  contentFile: string; 
+  contentFile: string;
 };
 
 type FullPost = PostMetadata & {
@@ -66,7 +33,7 @@ async function getPostData(slug: string): Promise<FullPost | undefined> {
   }
 
   const contentFileName = postMetadata.contentFile;
-  
+
   try {
     const detailedContentModule = await import(`./data/${contentFileName}`);
     const rawData = detailedContentModule.default;
@@ -86,66 +53,12 @@ async function getPostData(slug: string): Promise<FullPost | undefined> {
     }
 
     return {
-      ...postMetadata, 
+      ...postMetadata,
       fullContent: contentArray, 
     };
   } catch (error) {
     console.error(`Could not dynamically import content file: ${contentFileName}`, error);
     return undefined;
-  }
-}
-
-// --- HELPER FUNCTION TO RENDER BLOCKS ---
-function renderBlock(block: ContentBlock, index: number) {
-  switch (block.type) {
-    case 'heading':
-      switch (block.level) {
-        case 2: return <h2 key={index} className={styles.singlepostSecondHeading}>{block.text}</h2>;
-        case 3: return <h3 key={index} className={styles.singlepostThirdHeading}>{block.text}</h3>;
-        case 4: return <h4 key={index} className={styles.singlepostFourthHeading}>{block.text}</h4>;
-        case 5: return <h5 key={index} className={styles.singlepostFifthHeading}>{block.text}</h5>;
-        case 6: return <h6 key={index} className={styles.singlepostSixthHeading}>{block.text}</h6>;
-        default: return <h2 key={index} className={styles.singlepostSecondHeading}>{block.text}</h2>;
-      }
-    
-    case 'image':
-      return (
-        <figure key={index} className={styles.singlepostFigure}>
-          <img src={block.src} alt={block.alt} className={styles.singlepostMedia} />
-          {block.caption && <figcaption>{block.caption}</figcaption>}
-        </figure>
-      );
-
-    case 'video':
-      return (
-        <figure key={index} className={styles.singlepostFigure}>
-          <video controls src={block.src} className={styles.singlepostMedia} />
-          {block.caption && <figcaption>{block.caption}</figcaption>}
-        </figure>
-      );
-
-    // --- NEW: Handle Lists (found in your new JSONs) ---
-    case 'list':
-      return (
-        <ul key={index} className={styles.singlepostList}>
-          {block.items.map((item, i) => (
-             <li key={i} dangerouslySetInnerHTML={{ __html: item }} />
-          ))}
-        </ul>
-      );
-
-    case 'paragraph':
-    default:
-      // Safety check: ensure block.text exists before rendering
-      if (!('text' in block)) return null;
-      
-      return (
-        <p 
-          key={index} 
-          className={styles.singlepostParagraph} 
-          dangerouslySetInnerHTML={{ __html: block.text }}
-        />
-      );
   }
 }
 
@@ -194,7 +107,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
         <article className={styles.singlepostContent}>
           {/* Safe Navigation Check */}
           {post.fullContent && Array.isArray(post.fullContent) ? (
-             post.fullContent.map((block, index) => renderBlock(block, index))
+             <div dangerouslySetInnerHTML={{ __html: renderContentBlocksToHtml(post.fullContent) }} />
           ) : (
              <p>Error loading content.</p>
           )}

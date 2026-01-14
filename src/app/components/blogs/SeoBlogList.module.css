@@ -60,10 +60,11 @@
 }
 
 .titleLink {
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
   color: #0f172a;
   text-decoration: none;
+  display: flex;
 }
 
 .titleLink:hover {

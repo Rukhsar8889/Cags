@@ -1,34 +1,19 @@
-import fs from 'fs';
-import path from 'path';
-// Import your existing component
-import BlogpostUpload from '@/app/components/dashboard/uploads';
 import Sidebar from '@/app/components/dashboard/sidebar';
-import SeoBlogList from '@/app/components/blogs/SeoBlogList';
-export const dynamic = 'force-dynamic';
-
-export default function TrackingPage() {
-  const filePath = path.join(process.cwd(), 'visitor_logs.json');
+import SeoBlogList from './SeoBlogList'; // Import the SeoBlogList component
+import Uploads from '@/app/components/dashboard/uploads'; // Corrected import for default export and removed .tsx extension
+// --- THE MAIN PAGE COMPONENT ---
+export default function UploadsPage() {
+ 
+ 
+   return (
+      <div className="flex min-h-screen bg-gray-50 overflow-hidden">
+        <Sidebar />
   
-  // Logic to read the file stays here (Server Side)
-  let logs = [];
-  try {
-    if (fs.existsSync(filePath)) {
-      const fileContent = fs.readFileSync(filePath, 'utf-8');
-      logs = JSON.parse(fileContent);
-    }
-  } catch (e) {
-    logs = [];
-  }
-
-  return (
-    <div className="flex min-h-screen bg-gray-50">
-          <Sidebar />
-      
-      {/* Call your component here */}
-      <div className="w-full p-2">
-        <BlogpostUpload />
-        <SeoBlogList />
+        {/* Main content */} 
+        <div className="w-full h-full overflow-y-auto">
+          <Uploads />
+           <SeoBlogList />;
+        </div>
       </div>
-    </div>
-  );
+    );
 }

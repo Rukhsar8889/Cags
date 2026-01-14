@@ -203,7 +203,9 @@
 /* --- Closing Section --- */
 .closingSection {
   background-color: #f5f5f5;
-  padding: 80px 0 50px 0;
+  padding: 10px 0 50px 0;
+ /*  margin-top: 0; */
+  margin: -130px 0 -30 0;
 }
 
 .closingBox {
@@ -214,6 +216,12 @@
   opacity: 0;
   animation: fadeIn 0.8s ease-out forwards;
   animation-delay: 0.3s;
+}
+@media screen and (max-width: 768px) {
+  .closingSection {
+    text-align: center;
+    margin: 0px 0 0px 0;
+  }
 }
 
 /* --- Animation Keyframes --- */

@@ -6,26 +6,15 @@ import { useEffect, useMemo, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 
 import componentStyles from './SeoBlogList.module.css';
-
-export type BlogListPost = {
-  id: string;
-  slug: string;
-  title: string;
-  image: string;
-  category: string;
-  content: string;
-  keywords: string[];
-  published: boolean;
-  date: string;
-  readTime?: string;
-  excerpt?: string;
-  Canonical?: string;
-  author?: string;
-};
-
-type RawBlogPost = BlogListPost & {
-  contentFile?: string;
-};
+import {
+  type BlogListPost,
+  type RawBlogPost,
+  normalizePost,
+  calculateSeoInsights,
+  applyButtonStyles,
+} from './blogUtils';
+import { renderContentToHtml } from './blogUtils';
+import SingleBlogPostAnalysis from './SingleBlogPostAnalysis';
 
 type EditFormState = {
   title: string;
@@ -50,24 +39,6 @@ const defaultEditFormState: EditFormState = {
   published: false,
   author: '',
 };
-
-const makeExcerpt = (content?: string, limit = 140) => {
-
-  if (!content) return '';
-  const trimmed = content.trim();
-  if (trimmed.length <= limit) return trimmed;
-  return `${trimmed.slice(0, limit).trim()}…`;
-};
-
-const normalizePost = (post: RawBlogPost): BlogListPost => ({
-  ...post,
-  keywords: Array.isArray(post.keywords) ? post.keywords : [],
-  excerpt: post.excerpt ?? makeExcerpt(post.content),
-
-  content: post.content ?? '',
-  image: post.image ?? '',
-  category: post.category ?? '',
-});
 
 const surfaceStyles: CSSProperties = {
   border: '1px solid rgba(28, 36, 45, 0.08)',
@@ -129,28 +100,6 @@ const getScoreBadgeStyles = (score: number): CSSProperties => {
   return { ...scoreBadgeBase, background, color };
 };
 
-const getIndexedBadgeStyles = (status: 'Indexed' | 'Pending' | 'Needs fix'): CSSProperties => {
-  const palette: Record<typeof status, { background: string; color: string }> = {
-    Indexed: { background: 'rgba(16, 185, 129, 0.18)', color: '#065f46' },
-    Pending: { background: 'rgba(251, 191, 36, 0.2)', color: '#92400e' },
-    'Needs fix': { background: 'rgba(239, 68, 68, 0.18)', color: '#991b1b' },
-  };
-  const colors = palette[status];
-  return { ...scoreBadgeBase, background: colors.background, color: colors.color };
-};
-
-const applyButtonStyles: CSSProperties = {
-  padding: '0.45rem 1.25rem',
-  borderRadius: '999px',
-  border: '1px solid #1d4ed8',
-  background: 'linear-gradient(135deg, #1d4ed8, #312e81)',
-  color: '#fff',
-  fontWeight: 600,
-  fontSize: '0.9rem',
-  transition: 'opacity 0.2s ease, transform 0.2s ease',
-  cursor: 'pointer',
-};
-
 const actionCellStyles: CSSProperties = {
   display: 'flex',
   flexDirection: 'row',
@@ -175,44 +124,6 @@ const iconButtonBase: CSSProperties = {
 };
 
 const iconButtonStyles: CSSProperties = iconButtonBase;
-
-const iconLinkStyles: CSSProperties = {
-  ...iconButtonBase,
-  textDecoration: 'none',
-};
-
-const issueBadgeStyles: CSSProperties = {
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: '0.3rem',
-  padding: '0.2rem 0.75rem',
-  borderRadius: '999px',
-  fontSize: '0.8rem',
-  fontWeight: 600,
-  background: 'rgba(248, 113, 113, 0.15)',
-  color: '#b91c1c',
-};
-
-const resolvedBadgeStyles: CSSProperties = {
-  ...issueBadgeStyles,
-  background: 'rgba(16, 185, 129, 0.15)',
-  color: '#0d9488',
-};
-
-const detailsButtonStyles: CSSProperties = {
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: '0.4rem',
-  padding: '0.4rem 0.95rem',
-  borderRadius: '10px',
-  border: '1px solid rgba(15, 23, 42, 0.15)',
-  background: '#fff',
-  fontWeight: 600,
-  fontSize: '0.85rem',
-  color: '#0f172a',
-  cursor: 'pointer',
-  transition: 'border-color 0.2s ease, transform 0.2s ease',
-};
 
 const modalBackdropStyles: CSSProperties = {
   position: 'fixed',
@@ -300,175 +211,8 @@ const TableCell = ({ children, style }: { children: ReactNode; style?: CSSProper
   <div style={{ minWidth: 0, ...style }}>{children}</div>
 );
 
-const slugRegex = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-
-const clampScore = (score: number) => Math.max(0, Math.min(100, Math.round(score)));
-
-const computeReadabilityScore = (content: string) => {
-  if (!content) return 40;
-  const sentences = content.split(/[.!?]+/).filter((s) => s.trim().length > 0);
-  const words = content.split(/\s+/).filter(Boolean);
-  const averageSentenceLength = sentences.length ? words.length / sentences.length : words.length;
-  let score = 100;
-  if (words.length < 300) {
-    score -= 25;
-  } else if (words.length < 600) {
-    score -= 10;
-  }
-  if (averageSentenceLength > 22) {
-    score -= 25;
-  } else if (averageSentenceLength > 16) {
-    score -= 10;
-  }
-  const syllableHeavyWords = words.filter((word) => word.length > 12).length;
-  if (syllableHeavyWords / Math.max(words.length, 1) > 0.05) {
-    score -= 10;
-  }
-  return clampScore(score);
-};
-
-const computeCrawlScore = (post: BlogListPost) => {
-  let score = 100;
-  if (!slugRegex.test(post.slug)) {
-    score -= 20;
-  }
-  if (!post.image) {
-    score -= 15;
-  }
-  if (!post.content || post.content.length < 500) {
-    score -= 20;
-  }
-  const headingCount = (post.content.match(/<h[1-6]>/gi) || []).length;
-  if (headingCount < 2) {
-    score -= 10;
-  }
-  const linkCount = (post.content.match(/<a\s/gi) || []).length;
-  if (linkCount === 0) {
-    score -= 10;
-  }
-  return clampScore(score);
-};
-
-const computeIndexedStatus = (post: RawBlogPost): 'Indexed' | 'Pending' | 'Needs fix' => {
-  const publishedDate = new Date(post.date);
-  const daysSincePublish = (Date.now() - publishedDate.getTime()) / (1000 * 60 * 60 * 24);
-  if (!slugRegex.test(post.slug) || !post.Canonical) {
-    return 'Needs fix';
-  }
-  if (daysSincePublish < 3) {
-    return 'Pending';
-  }
-  return 'Indexed';
-};
-
-const calculateSeoInsights = (post: BlogListPost) => {
-  let technicalScore = 100;
-  if (post.title.length < 30 || post.title.length > 60) {
-    technicalScore -= 20;
-  }
-  const metaDescription = post.excerpt ?? makeExcerpt(post.content, 160);
-  if (metaDescription.length < 120) {
-    technicalScore -= 15;
-  } else if (metaDescription.length > 170) {
-    technicalScore -= 10;
-  }
-  if (!slugRegex.test(post.slug)) {
-    technicalScore -= 25;
-  }
-
-  let onPageScore = 100;
-  const wordCount = post.content?.split(/\s+/).length ?? 0;
-  if (wordCount < 300) {
-    onPageScore -= 25;
-  }
-  const mainKeyword = post.keywords?.[0];
-  if (mainKeyword) {
-    const keywordLower = mainKeyword.toLowerCase();
-    if (!post.title.toLowerCase().includes(keywordLower)) {
-      onPageScore -= 15;
-    }
-    const intro = post.content?.substring(0, 500).toLowerCase() ?? '';
-    if (!intro.includes(keywordLower)) {
-      onPageScore -= 15;
-    }
-  } else {
-    onPageScore -= 10;
-  }
-
-  const readabilityScore = computeReadabilityScore(post.content);
-  const crawlScore = computeCrawlScore(post);
-  const indexedStatus = computeIndexedStatus(post as RawBlogPost);
-
-  const keywordRanking = (() => {
-    const composite = (technicalScore + onPageScore + readabilityScore + crawlScore) / 4;
-    if (!mainKeyword) return 'Keyword missing';
-    if (composite >= 85) return 'Top 10 target';
-    if (composite >= 65) return 'Top 20 opportunity';
-    return 'Needs optimization';
-  })();
-
-  return {
-    technicalScore: clampScore(technicalScore),
-    onPageScore: clampScore(onPageScore),
-    readabilityScore,
-    crawlScore,
-    indexedStatus,
-    mainKeyword: mainKeyword ?? 'Not provided',
-    keywordRanking,
-  };
-};
-
-type SeoInsights = ReturnType<typeof calculateSeoInsights>;
-type SuggestionPriority = 'high' | 'medium' | 'low';
-type SeoSuggestion = { id: string; message: string; priority: SuggestionPriority };
-
-const priorityStyles: Record<SuggestionPriority, { background: string; color: string; label: string }> = {
-  high: { background: 'rgba(239, 68, 68, 0.18)', color: '#b91c1c', label: 'High priority' },
-  medium: { background: 'rgba(251, 191, 36, 0.2)', color: '#92400e', label: 'Medium priority' },
-  low: { background: 'rgba(59, 130, 246, 0.18)', color: '#1d4ed8', label: 'Low priority' },
-};
-
-const severityFromScore = (score: number): SuggestionPriority => {
-  if (score < 60) return 'high';
-  if (score < 80) return 'medium';
-  return 'low';
-};
-
-const buildSuggestions = (post: BlogListPost, insights: SeoInsights): SeoSuggestion[] => {
-  const suggestions: SeoSuggestion[] = [];
-  const wordCount = post.content?.split(/\s+/).filter(Boolean).length ?? 0;
-  const metaDescription = post.excerpt ?? makeExcerpt(post.content, 160);
-  const headings = (post.content.match(/<h[1-6]>/gi) || []).length;
-  const linkCount = (post.content.match(/<a\s/gi) || []).length;
-  const addSuggestion = (message: string, priority: SuggestionPriority) => {
-    suggestions.push({ id: `${post.id}-${suggestions.length}`, message, priority });
-  };
-
-  if (insights.indexedStatus !== 'Indexed') {
-    addSuggestion(`Indexing status is "${insights.indexedStatus}". Re-submit the URL in Search Console.`, 'medium');
-  }
-
-  if (insights.technicalScore < 80) {
-    addSuggestion('Improve your page title and meta description.', severityFromScore(insights.technicalScore));
-  }
-
-  if (insights.onPageScore < 80) {
-    addSuggestion('Improve your page content and structure.', severityFromScore(insights.onPageScore));
-  }
-
-  if (insights.readabilityScore < 80) {
-    addSuggestion('Improve your content readability.', severityFromScore(insights.readabilityScore));
-  }
-
-  if (insights.crawlScore < 80) {
-    addSuggestion('Improve your page crawlability.', severityFromScore(insights.crawlScore));
-  }
-
-  return suggestions;
-};
-
 const SeoBlogList = () => {
-  const PAGE_SIZE = 4;
+  const PAGE_SIZE = 10;
   const [currentPage, setCurrentPage] = useState(1);
   const [rawPosts, setRawPosts] = useState<RawBlogPost[]>([]);
   const [loading, setLoading] = useState(true);
@@ -476,6 +220,7 @@ const SeoBlogList = () => {
   const [flashMessage, setFlashMessage] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   const [editingPost, setEditingPost] = useState<BlogListPost | null>(null);
   const [editForm, setEditForm] = useState<EditFormState>(defaultEditFormState);
+  const [viewingPost, setViewingPost] = useState<BlogListPost | null>(null);
 
   const [savingEdit, setSavingEdit] = useState(false);
   const [editError, setEditError] = useState<string | null>(null);
@@ -538,6 +283,18 @@ const SeoBlogList = () => {
     return () => clearTimeout(timeout);
   }, [flashMessage]);
 
+  const handlePostUpdate = (updatedPost: BlogListPost) => {
+    setRawPosts((prev) =>
+      prev.map((p) => (p.slug === updatedPost.slug ? { ...p, ...updatedPost } : p))
+    );
+    setViewingPost(updatedPost);
+    setFlashMessage({ type: 'success', message: 'Post upgrades applied!' });
+  };
+
+  if (viewingPost) {
+    return <SingleBlogPostAnalysis post={viewingPost} onBack={() => setViewingPost(null)} onPostUpdate={handlePostUpdate} />;
+  }
+
   if (loading) {
     return <p style={{ textAlign: 'center', padding: '2rem 0' }}>Loading blog posts…</p>;
   }
@@ -560,7 +317,7 @@ const SeoBlogList = () => {
     setEditForm({
       title: post.title ?? '',
       category: post.category ?? '',
-      content: post.content ?? '',
+      content: post.content ? renderContentToHtml(post.content) : '',
       keywordsText: Array.isArray(post.keywords) ? post.keywords.join(', ') : '',
       image: post.image ?? '',
       Canonical: post.Canonical ?? '',
@@ -655,53 +412,53 @@ const SeoBlogList = () => {
         <div style={modalCardStyles}>
           <div style={modalHeaderStyles}>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.15rem' }}>Edit Blog Post</h3>
+              <h3 style={{ margin: 0, fontSize: '1.15rem',color:'black' }}>Edit Blog Post</h3>
               <p style={{ margin: '0.2rem 0 0', color: '#475569', fontSize: '0.9rem' }}>Slug: {editingPost.slug}</p>
             </div>
-            <button type="button" onClick={closeEditModal} style={closeButtonStyles}>
+            <button type="button" className='text-black border-black' onClick={closeEditModal} style={closeButtonStyles}>
               Close
             </button>
           </div>
           <form onSubmit={handleEditSubmit} style={{ display: 'flex', flexDirection: 'column' }}>
             <div style={{ padding: '1.5rem 1.75rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <label style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontWeight: 600 }}>
+              <label style={{ color:'black',display: 'flex', flexDirection: 'column', gap: '0.35rem', fontWeight: 500 }}>
                 Title
                 <input
                   type="text"
                   value={editForm.title}
                   onChange={(event) => handleEditFieldChange('title', event.target.value)}
-                  style={{ borderRadius: '10px', border: '1px solid rgba(15,23,42,0.15)', padding: '0.65rem' }}
+                  style={{ borderRadius: '10px',color:'black', border: '1px solid rgba(15,23,42,0.15)', padding: '0.65rem' }}
                   required
                 />
               </label>
-              <label style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontWeight: 600 }}>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontWeight: 500,color:'black' }}>
                 Category
                 <input
                   type="text"
                   value={editForm.category}
                   onChange={(event) => handleEditFieldChange('category', event.target.value)}
-                  style={{ borderRadius: '10px', border: '1px solid rgba(15,23,42,0.15)', padding: '0.65rem' }}
+                  style={{ borderRadius: '10px', border: '1px solid rgba(15,23,42,0.15)', padding: '0.65rem',color:'black' }}
                 />
               </label>
-              <label style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontWeight: 600 }}>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontWeight: 500,color:'black' }}>
                 Hero Image URL
                 <input
                   type="text"
                   value={editForm.image}
                   onChange={(event) => handleEditFieldChange('image', event.target.value)}
-                  style={{ borderRadius: '10px', border: '1px solid rgba(15,23,42,0.15)', padding: '0.65rem' }}
+                  style={{ borderRadius: '10px', border: '1px solid rgba(15,23,42,0.15)', padding: '0.65rem',color:'black' }}
                 />
               </label>
-              <label style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontWeight: 600 }}>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontWeight: 500,color:'black' }}>
                 Canonical URL
                 <input
                   type="text"
                   value={editForm.Canonical}
                   onChange={(event) => handleEditFieldChange('Canonical', event.target.value)}
-                  style={{ borderRadius: '10px', border: '1px solid rgba(15,23,42,0.15)', padding: '0.65rem' }}
+                  style={{ borderRadius: '10px', border: '1px solid rgba(15,23,42,0.15)', padding: '0.65rem',color:'black' }}
                 />
               </label>
-              <label style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontWeight: 600 }}>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontWeight: 500 ,color:'black'}}>
                 Content / Excerpt
                 <textarea
                   value={editForm.content}
@@ -712,10 +469,11 @@ const SeoBlogList = () => {
                     border: '1px solid rgba(15,23,42,0.15)',
                     padding: '0.65rem',
                     resize: 'vertical',
+                    color:'black',
                   }}
                 />
               </label>
-              <label style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontWeight: 600 }}>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontWeight: 500,color:'black' }}>
                 Keywords (comma separated)
                 <textarea
                   value={editForm.keywordsText}
@@ -726,19 +484,20 @@ const SeoBlogList = () => {
                     border: '1px solid rgba(15,23,42,0.15)',
                     padding: '0.65rem',
                     resize: 'vertical',
+                    color:'black',
                   }}
                 />
               </label>
-              <label style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontWeight: 600 }}>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontWeight: 500,color:'black' }}>
                 Publish Date (YYYY-MM-DD)
                 <input
                   type="text"
                   value={editForm.date}
                   onChange={(event) => handleEditFieldChange('date', event.target.value)}
-                  style={{ borderRadius: '10px', border: '1px solid rgba(15,23,42,0.15)', padding: '0.65rem' }}
+                  style={{ borderRadius: '10px', border: '1px solid rgba(15,23,42,0.15)', padding: '0.65rem',color:'black' }}
                 />
               </label>
-              <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 600 }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 500,color:'black' }}>
                 <input
                   type="checkbox"
                   checked={editForm.published}
@@ -751,14 +510,14 @@ const SeoBlogList = () => {
               )}
             </div>
             <div style={modalFooterStyles}>
-              <button type="button" style={closeButtonStyles} onClick={closeEditModal}>
+              <button type="button" className='text-black border-black' style={closeButtonStyles} onClick={closeEditModal}>
                 Cancel
               </button>
               <button
                 type="submit"
                 style={{
                   ...applyButtonStyles,
-                  background: savingEdit ? 'rgba(59,130,246,0.65)' : applyButtonStyles.background,
+                  background: savingEdit ? 'rgba(13, 13, 14, 0.65)' : applyButtonStyles.background,
                   opacity: savingEdit ? 0.8 : 1,
                 }}
                 disabled={savingEdit}
@@ -776,16 +535,16 @@ const SeoBlogList = () => {
       <div style={surfaceStyles}>
         {flashBanner}
 
-        <div style={listHeaderStyles}>
-          <span>Title</span>
+        <div style={listHeaderStyles} className="px-4 text-black stripped py-2">
+          <span className='w-[450px]'>Title</span>
           <span>Published</span>
-          <span>Main Keyword</span>
-          <span>Optimization</span>
+          <span className='w-[200px]'>Main Keyword</span>
+          <span className='text-center'>Score</span>
           <span>Actions</span>
         </div>
         <div>
           {paginatedPosts.map((post) => {
-            const seoInsights = calculateSeoInsights(post);
+            const seoInsights = calculateSeoInsights({ ...post, title: post.title ?? '', content: renderContentToHtml(post.content) });
             const optimizationScore = Math.round(
               (seoInsights.technicalScore +
                 seoInsights.onPageScore +
@@ -795,14 +554,14 @@ const SeoBlogList = () => {
             );
 
             return (
-              <div key={post.id} style={listRowStyles}>
-                <TableCell>
-                  <Link href={`/blogs/${post.slug}`} className={componentStyles.titleLink}>
+              <div key={post.id} style={listRowStyles} className="w-auto table-stripped px-4 py-1">
+                <TableCell style={{ width: '450px' }}>
+                  <Link href={`/blogs/${post.slug}`} className={`${componentStyles.titleLink}  w-full`}>
                     {post.title}
                   </Link>
                 </TableCell>
                 <TableCell>
-                  <time dateTime={post.date} style={{ color: '#475569' }}>
+                  <time dateTime={post.date} style={{ color: '#475569', fontSize: '12px' }}>
                     {new Date(post.date).toLocaleDateString('en-US', {
                       year: 'numeric',
                       month: 'short',
@@ -810,12 +569,13 @@ const SeoBlogList = () => {
                     })}
                   </time>
                 </TableCell>
-                <TableCell>
-                  <span style={{ fontWeight: 600, color: '#0f172a' }}>{seoInsights.mainKeyword}</span>
+                <TableCell style={{ width: '200px' }}>
+                  <span style={{ fontWeight: 500, color: '#0f172a', fontSize: '12px' }}>
+                    {seoInsights.mainKeyword}
+                  </span>
                 </TableCell>
-                <TableCell>
+                <TableCell style={{ textAlign: 'center' }}>
                   <div style={getScoreBadgeStyles(optimizationScore)}>
-                    <span>Optimization</span>
                     <strong>{optimizationScore}/100</strong>
                   </div>
                 </TableCell>
@@ -826,10 +586,14 @@ const SeoBlogList = () => {
                     onClick={() => openEditModal(post)}
                     aria-label={`Edit ${post.title}`}
                   >
-                    <Edit2 size={16} />
+                    <Edit2 size={14} />
                   </button>
-                  <Link href={`/blogs/${post.slug}`} style={iconLinkStyles} aria-label={`View ${post.title}`}>
-                    <Eye size={16} />
+                  <Link
+                    href={`/blogs/${post.slug}`}
+                    target="_blank" // Opens the blog post in a new tab
+                    style={iconButtonStyles} // Reuses the existing icon button styles
+                    aria-label={`View analysis for ${post.title}`}>
+                    <Eye size={14} />
                   </Link>
                 </TableCell>
               </div>
