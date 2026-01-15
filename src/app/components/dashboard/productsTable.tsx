@@ -134,11 +134,7 @@ export default function ProductsTable({ products }: ProductsTableProps) {
             type="button"
             onClick={handleExport}
             disabled={filteredProducts.length === 0}
-            className="rounded border border-grey-900 px-4 py-2 text-xs 
-            font-semibold 
-             uppercase tracking-wide text-white  bg-blue-900 transition hover:bg-gray-900 
-             hover:text-white disabled:cursor-not-allowed disabled:border-gray-200
-              disabled:text-gray-400"
+            className="whitespace-nowrap rounded border border-gray-900 bg-blue-900 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white transition hover:bg-gray-900 hover:text-white disabled:cursor-not-allowed disabled:border-gray-200 disabled:text-gray-400"
           >
             Export Excel
           </button>

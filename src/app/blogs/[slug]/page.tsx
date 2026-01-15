@@ -97,13 +97,17 @@ export default async function BlogPost({ params }: { params: { slug: string } })
     <div>
       <main className={styles.singlepostContainer}>
             <div className='flex items-center gap-4 mb-4 p-0'>
-            <a href="/blogs" aria-label="Back to blogs page">
+            <a href="/blogs" className='p-2' aria-label="Back to blogs page">
               <i className="fas fa-arrow-left" />
             </a>
-                    <div className='flex gap-2'> 
-                        <a href="/">Home</a> / <a href="/blogs"> Blogs</a> /  {post.title}
-                    </div>
+            <div className="flex items-center gap-2 text-sm">
+              <a href="/" className="text-black hover:underline">Home</a>
+              <span className="text-gray-500">/</span>
+              <a href="/blogs" className="text-black hover:underline">Blogs</a>
+              <span className="text-gray-500">/</span>
+              <span className="font-semibold text-gray-800">{post.title}</span>
             </div>
+        </div>
         <header className={styles.singlepostHeader}>
           {/* Ensure image path exists or use a placeholder if missing */}
           <img src={post.image || '/images/placeholder.jpg'} alt={post.title} className={styles.singlepostImage} />
