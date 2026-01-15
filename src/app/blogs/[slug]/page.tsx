@@ -4,6 +4,7 @@ import styles from '../blogs.module.css';
 import postsIndex from './data/blogPosts.json';
 import Footer from '@/app/components/Footer';
 import { ContentBlock, renderContentBlocksToHtml } from '@/app/components/blogs/contentUtils';
+import '@fortawesome/fontawesome-free/css/all.css';
 
 type PostMetadata = {
   id: string;
@@ -95,6 +96,14 @@ export default async function BlogPost({ params }: { params: { slug: string } })
   return (
     <div>
       <main className={styles.singlepostContainer}>
+            <div className='flex items-center gap-4 mb-4 p-0'>
+            <a href="/blogs" aria-label="Back to blogs page">
+              <i className="fas fa-arrow-left" />
+            </a>
+                    <div className='flex gap-2'> 
+                        <a href="/">Home</a> / <a href="/blogs"> Blogs</a> /  {post.title}
+                    </div>
+            </div>
         <header className={styles.singlepostHeader}>
           {/* Ensure image path exists or use a placeholder if missing */}
           <img src={post.image || '/images/placeholder.jpg'} alt={post.title} className={styles.singlepostImage} />

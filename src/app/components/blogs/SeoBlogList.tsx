@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Edit2, Eye } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, useRef } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 
 import componentStyles from './SeoBlogList.module.css';
@@ -15,6 +15,13 @@ import {
 } from './blogUtils';
 import { renderContentToHtml } from './blogUtils';
 import SingleBlogPostAnalysis from './SingleBlogPostAnalysis';
+
+type SeoInsights = ReturnType<typeof calculateSeoInsights>;
+
+type AnalyzedBlogListPost = BlogListPost & {
+  seoInsights: SeoInsights;
+  optimizationScore: number;
+};
 
 type EditFormState = {
   title: string;
@@ -218,10 +225,12 @@ const SeoBlogList = () => {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [flashMessage, setFlashMessage] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
-  const [editingPost, setEditingPost] = useState<BlogListPost | null>(null);
+  const [editingPost, setEditingPost] = useState<AnalyzedBlogListPost | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [editForm, setEditForm] = useState<EditFormState>(defaultEditFormState);
   const [viewingPost, setViewingPost] = useState<BlogListPost | null>(null);
 
+  const imageInputRef = useRef<HTMLInputElement>(null);
   const [savingEdit, setSavingEdit] = useState(false);
   const [editError, setEditError] = useState<string | null>(null);
 
@@ -257,7 +266,33 @@ const SeoBlogList = () => {
     };
   }, []);
 
-  const normalizedPosts = useMemo<BlogListPost[]>(() => rawPosts.map(normalizePost), [rawPosts]);
+  // Calculate SEO scores for all posts
+  const normalizedPosts = useMemo(() => {
+    return rawPosts.map((post) => {
+      const normalized = normalizePost(post);
+      // Calculate SEO insights for each post
+      const seoInsights = calculateSeoInsights({ 
+        ...normalized, 
+        title: normalized.title ?? '', 
+        content: renderContentToHtml(normalized.content) 
+      });
+      
+      // Calculate overall optimization score (average of all scores)
+      const optimizationScore = Math.round(
+        (seoInsights.technicalScore +
+          seoInsights.onPageScore +
+          seoInsights.readabilityScore +
+          seoInsights.crawlScore) /
+          4
+      );
+      
+      return {
+        ...normalized,
+        seoInsights,
+        optimizationScore
+      };
+    });
+  }, [rawPosts]);
 
   const totalPages = Math.max(1, Math.ceil(normalizedPosts.length / PAGE_SIZE));
 
@@ -311,9 +346,10 @@ const SeoBlogList = () => {
     return <p style={{ textAlign: 'center', padding: '2rem 0' }}>No blog posts available.</p>;
   }
 
-  const openEditModal = (post: BlogListPost) => {
+  const openEditModal = (post: AnalyzedBlogListPost) => {
     setEditingPost(post);
     setEditError(null);
+    setImagePreview(null);
     setEditForm({
       title: post.title ?? '',
       category: post.category ?? '',
@@ -331,11 +367,26 @@ const SeoBlogList = () => {
     setEditingPost(null);
     setEditError(null);
     setSavingEdit(false);
+    if (imagePreview?.startsWith('blob:')) {
+      URL.revokeObjectURL(imagePreview);
+    }
+    setImagePreview(null);
     setEditForm(defaultEditFormState);
   };
 
   const handleEditFieldChange = <K extends keyof EditFormState>(field: K, value: EditFormState[K]) => {
     setEditForm((prev: EditFormState) => ({ ...prev, [field]: value }));
+  };
+
+  const handleImageFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      if (imagePreview?.startsWith('blob:')) {
+        URL.revokeObjectURL(imagePreview);
+      }
+      const previewUrl = URL.createObjectURL(file);
+      setImagePreview(previewUrl);
+    }
   };
 
   const handleEditSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -440,15 +491,51 @@ const SeoBlogList = () => {
                   style={{ borderRadius: '10px', border: '1px solid rgba(15,23,42,0.15)', padding: '0.65rem',color:'black' }}
                 />
               </label>
-              <label style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontWeight: 500,color:'black' }}>
-                Hero Image URL
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                <label style={{ fontWeight: 500, color: 'black' }}>Hero Image</label>
+                <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                  <img
+                    src={imagePreview || editForm.image || '/images/placeholder.jpg'}
+                    alt="Hero preview"
+                    style={{ width: '120px', height: '80px', objectFit: 'cover', borderRadius: '8px', border: '1px solid rgba(15,23,42,0.1)' }}
+                  />
+                  <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                    <input
+                      type="text"
+                      placeholder="Enter image URL"
+                      value={editForm.image}
+                      onChange={(event) => handleEditFieldChange('image', event.target.value)}
+                      style={{ borderRadius: '10px', border: '1px solid rgba(15,23,42,0.15)', padding: '0.65rem', color: 'black', width: '100%' }}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => imageInputRef.current?.click()}
+                      style={{
+                        padding: '0.5rem 1rem',
+                        borderRadius: '8px',
+                        border: '1px solid rgba(15, 23, 42, 0.15)',
+                        background: '#f8fafc',
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                        textAlign: 'center',
+                        color: 'black'
+                      }}
+                    >
+                      Upload an Image
+                    </button>
+                  </div>
+                </div>
                 <input
-                  type="text"
-                  value={editForm.image}
-                  onChange={(event) => handleEditFieldChange('image', event.target.value)}
-                  style={{ borderRadius: '10px', border: '1px solid rgba(15,23,42,0.15)', padding: '0.65rem',color:'black' }}
+                  type="file"
+                  ref={imageInputRef}
+                  style={{ display: 'none' }}
+                  onChange={handleImageFileChange}
+                  accept="image/*"
                 />
-              </label>
+                <p style={{fontSize: '0.8rem', color: '#64748b', margin: '0.25rem 0 0'}}>
+                  Note: Uploading shows a preview. You must still provide a permanent URL to save.
+                </p>
+              </div>
               <label style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontWeight: 500,color:'black' }}>
                 Canonical URL
                 <input
@@ -539,22 +626,12 @@ const SeoBlogList = () => {
           <span className='w-[450px]'>Title</span>
           <span>Published</span>
           <span className='w-[200px]'>Main Keyword</span>
-          <span className='text-center'>Score</span>
+          {/* <span className='text-center'>Score</span> */}
           <span>Actions</span>
         </div>
         <div>
-          {paginatedPosts.map((post) => {
-            const seoInsights = calculateSeoInsights({ ...post, title: post.title ?? '', content: renderContentToHtml(post.content) });
-            const optimizationScore = Math.round(
-              (seoInsights.technicalScore +
-                seoInsights.onPageScore +
-                seoInsights.readabilityScore +
-                seoInsights.crawlScore) /
-                4
-            );
-
-            return (
-              <div key={post.id} style={listRowStyles} className="w-auto table-stripped px-4 py-1">
+          {paginatedPosts.map((post) => (
+            <div key={post.id} style={listRowStyles} className="w-auto table-stripped px-4 py-1">
                 <TableCell style={{ width: '450px' }}>
                   <Link href={`/blogs/${post.slug}`} className={`${componentStyles.titleLink}  w-full`}>
                     {post.title}
@@ -571,14 +648,14 @@ const SeoBlogList = () => {
                 </TableCell>
                 <TableCell style={{ width: '200px' }}>
                   <span style={{ fontWeight: 500, color: '#0f172a', fontSize: '12px' }}>
-                    {seoInsights.mainKeyword}
+                    {post.seoInsights.mainKeyword}
                   </span>
                 </TableCell>
-                <TableCell style={{ textAlign: 'center' }}>
-                  <div style={getScoreBadgeStyles(optimizationScore)}>
-                    <strong>{optimizationScore}/100</strong>
+                {/* <TableCell style={{ textAlign: 'center' }}>
+                  <div style={getScoreBadgeStyles(post.optimizationScore)}>
+                    <strong>{post.optimizationScore}/100</strong>
                   </div>
-                </TableCell>
+                </TableCell> */}
                 <TableCell style={actionCellStyles}>
                   <button
                     type="button"
@@ -596,9 +673,8 @@ const SeoBlogList = () => {
                     <Eye size={14} />
                   </Link>
                 </TableCell>
-              </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
         {totalPages > 1 && (
           <div className={componentStyles.pagination}>

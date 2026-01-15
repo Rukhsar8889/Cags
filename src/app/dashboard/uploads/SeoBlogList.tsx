@@ -212,6 +212,29 @@ const TableCell = ({ children, style, className }: { children: ReactNode; style?
   <div style={{ minWidth: 0, ...style }} className={className}>{children}</div>
 );
 
+const ScoreCircle = ({ score }: { score: number }) => {
+  let color = '#10b981'; // green for good
+  if (score < 70 && score >= 40) {
+    color = '#f59e0b'; // orange for medium
+  } else if (score < 40) {
+    color = '#ef4444'; // red for bad
+  }
+
+  const circleStyle: CSSProperties = {
+    display: 'inline-block',
+    width: 'full',
+    height: 'full',
+    borderRadius: '50%',
+    backgroundColor: color,
+    marginTop: '5%',
+    padding: '10%',
+    boxSizing: 'border-box',
+    textAlign: 'center',
+  };
+
+  return <span style={circleStyle} title={`SEO Score: ${score}/100`} />;
+};
+
 const SeoBlogList = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [rawPosts, setRawPosts] = useState<RawBlogPost[]>([]);
@@ -577,16 +600,13 @@ const SeoBlogList = () => {
                     {seoInsights.mainKeyword}
                   </span>
                 </TableCell> 
-                <TableCell style={{ textAlign: 'center' }}>
-                  <div style={getScoreBadgeStyles(optimizationScore)}>
-                    <strong>{optimizationScore}/100</strong>
-                  </div>
+                <TableCell style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                  <ScoreCircle score={optimizationScore} />
                 </TableCell>
                 <TableCell style={actionCellStyles}>
                   <button
                     type="button"
-                    style={{ ...iconButtonStyles, background: 'royalblue', color: 'white', border: '3px double white' }} // Reuses the existing icon button styles
-                    
+                    style={iconButtonStyles}
                     onClick={() => openEditModal(post)}
                     aria-label={`Edit ${post.title}`}
                   >
@@ -595,7 +615,7 @@ const SeoBlogList = () => {
                   <Link
                     href={`/blogs/${post.slug}`}
                     target="_blank" // Opens the blog post in a new tab
-                    style={{ ...iconButtonStyles, background: 'black', color: 'white', border: '3px double white' }} // Reuses the existing icon button styles
+                    style={iconButtonStyles}
                     aria-label={`View analysis for ${post.title}`}>
                     <Eye size={14} />
                   </Link>
