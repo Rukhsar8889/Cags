@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
@@ -39,3 +40,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 # Cags
 Complete Development in Node js 
 >>>>>>> 0827cd33001e80e16e3ad456c5263063a87fe872
+=======
+# Cags
+Under Neomoment company I did work on cags. I did its complete onpage and technical seo. The whole webaiste and its seo is done by me. 
+>>>>>>> 4e10c69a11b5962e6c531276803df9117b294545
